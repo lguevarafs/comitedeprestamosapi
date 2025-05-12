@@ -1,4 +1,4 @@
-package com.fenixtys.gestion.persistence;
+package com.fenixtys.gestion.persistence.repository;
 
 import com.fenixtys.gestion.persistence.crud.PersonaRolCrudRepository;
 import com.fenixtys.gestion.persistence.entity.PersonaRol;

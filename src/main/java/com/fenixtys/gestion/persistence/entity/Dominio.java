@@ -38,7 +38,7 @@ public class Dominio {
     @Column(name = "dom_activo")
     private Boolean domActivo;
 
-    @OneToMany(mappedBy = "perTipodocumentos")
+    @OneToMany(mappedBy = "perTipoDoc")
     private List<Persona> personas;
 
     @OneToMany(mappedBy = "proTipos")

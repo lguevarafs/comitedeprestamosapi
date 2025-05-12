@@ -22,7 +22,7 @@ public class Persona {
     private Long perId;
 
     @Column(name = "per_tipodocumento")
-    private Long perTipodocumento;
+    private Long perTipoDoc;
 
     @Column(name = "per_nombres")
     private String perNombres;
@@ -47,7 +47,7 @@ public class Persona {
 
     @ManyToOne
     @JoinColumn(name = "per_tipodocumento", referencedColumnName = "dom_id", insertable = false, updatable = false)
-    private Dominio perTipodocumentos;
+    private Dominio perTipoDocs;
 
     @ManyToOne
     @JoinColumn(name = "per_id", referencedColumnName = "seg_id", insertable = false, updatable = false)
@@ -125,16 +125,16 @@ public class Persona {
         this.perActivo = perActivo;
     }
 
-    public void setPerTipodocumento(Long perTipodocumento) {
-        this.perTipodocumento = perTipodocumento;
+    public void setperTipoDoc(Long perTipoDoc) {
+        this.perTipoDoc = perTipoDoc;
     }
 
-    public Dominio getPerTipodocumentos() {
-        return perTipodocumentos;
+    public Dominio getperTipoDocs() {
+        return perTipoDocs;
     }
 
-    public void setPerTipodocumentos(Dominio perTipodocumentos) {
-        this.perTipodocumentos = perTipodocumentos;
+    public void setperTipoDocs(Dominio perTipoDocs) {
+        this.perTipoDocs = perTipoDocs;
     }
 
     public SeguridadPersona getSeguridadPersona() {
@@ -145,12 +145,12 @@ public class Persona {
         this.seguridadPersona = seguridadPersona;
     }
 
-    public Dominio getPerTipodocumento() {
-        return perTipodocumentos;
+    public Dominio getperTipoDoc() {
+        return perTipoDocs;
     }
 
-    public void setPerTipodocumento(Dominio perTipodocumento) {
-        this.perTipodocumentos = perTipodocumento;
+    public void setperTipoDoc(Dominio perTipoDoc) {
+        this.perTipoDocs = perTipoDoc;
     }
 
 }

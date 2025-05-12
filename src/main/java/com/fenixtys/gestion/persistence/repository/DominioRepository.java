@@ -1,4 +1,4 @@
-package com.fenixtys.gestion.persistence;
+package com.fenixtys.gestion.persistence.repository;
 
 import com.fenixtys.gestion.persistence.crud.DominioCrudRepository;
 import com.fenixtys.gestion.persistence.entity.Dominio;
@@ -21,9 +21,11 @@ public class DominioRepository {
 
     public Optional<Dominio> findById(Long id) {
         return dominioCrudRepository.findById(id);
+
     }
 
     public Dominio save(Dominio dominio) {
         return dominioCrudRepository.save(dominio);
     }
+
 }

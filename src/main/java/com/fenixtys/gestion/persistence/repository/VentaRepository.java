@@ -1,4 +1,4 @@
-package com.fenixtys.gestion.persistence;
+package com.fenixtys.gestion.persistence.repository;
 
 import com.fenixtys.gestion.persistence.crud.VentaCrudRepository;
 import com.fenixtys.gestion.persistence.entity.Venta;
@@ -23,8 +23,8 @@ public class VentaRepository {
         return ventaCrudRepository.findById(id);
     }
 
-    public Venta save(Venta Venta) {
-        return ventaCrudRepository.save(Venta);
+    public Venta save(Venta venta) {
+        return ventaCrudRepository.save(venta);
     }
 
 }

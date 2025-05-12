@@ -1,4 +1,4 @@
-package com.fenixtys.gestion.persistence;
+package com.fenixtys.gestion.persistence.repository;
 
 import com.fenixtys.gestion.persistence.crud.DescunetosCrudRepository;
 import com.fenixtys.gestion.persistence.entity.Descuentos;
@@ -10,11 +10,12 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public class DescunetosRepository {
-    public DescunetosRepository() {
-        super();
-    }
 
-    private DescunetosCrudRepository descunetosCrudRepository;
+    private final DescunetosCrudRepository descunetosCrudRepository;
+
+    public DescunetosRepository(DescunetosCrudRepository descunetosCrudRepository) {
+        this.descunetosCrudRepository = descunetosCrudRepository;
+    }
 
     public List<Descuentos> findAll() {
         return (List<Descuentos>) descunetosCrudRepository.findAll();
@@ -31,5 +32,4 @@ public class DescunetosRepository {
     public Descuentos save(Descuentos descuentos) {
         return descunetosCrudRepository.save(descuentos);
     }
-
 }
