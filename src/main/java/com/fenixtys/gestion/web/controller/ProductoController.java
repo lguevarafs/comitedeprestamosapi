@@ -1,7 +1,7 @@
 package com.fenixtys.gestion.web.controller;
 
 import com.fenixtys.gestion.persistence.entity.Producto;
-import com.fenixtys.gestion.service.ProductoService;
+import com.fenixtys.gestion.persistence.service.ProductoService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;

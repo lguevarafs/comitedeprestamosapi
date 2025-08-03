@@ -1,123 +1,94 @@
 package com.fenixtys.gestion.persistence.entity;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.Id;
-import jakarta.persistence.JoinColumn;
-import jakarta.persistence.ManyToOne;
-import jakarta.persistence.OneToMany;
-
+import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.Setter;
 import java.time.LocalDateTime;
-import java.util.List;
-
-import jakarta.persistence.Column;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Table;
 
 @Entity
 @Table(name = "opciones")
+@Getter
+@Setter
 public class Opciones {
 
-    @Column(name = "ops_id")
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long opsId;
+    @Column(name = "ops_id")
+    private Long id;
 
-    @Column(name = "ops_id_padre")
-    private Long opsIdPadre;
+    @Column(name = "ops_id_padre", nullable = false)
+    private Long idPadre;
 
-    @Column(name = "ops_titulo")
-    private String opsTitulo;
+    @Column(name = "ops_titulo", nullable = false, length = 200)
+    private String titulo;
 
-    @Column(name = "ops_ruta")
-    private String opsRuta;
+    @Column(name = "ops_ruta", nullable = false, length = 200)
+    private String ruta;
 
-    @Column(name = "ops_crea")
-    private LocalDateTime opsCrea;
+    @Column(name = "ops_crea", nullable = false)
+    private LocalDateTime fechaCreacion;
 
-    @Column(name = "ops_modifica")
-    private LocalDateTime opsModifica;
+    @Column(name = "ops_modifica", nullable = false)
+    private LocalDateTime fechaModificacion;
 
     @Column(name = "ops_activo")
-    private Boolean opsActivo;
+    private Boolean activo;
 
-    @OneToMany(mappedBy = "rmeIdRol")
-    private List<RolMenu> rolMenu;
-
-    @ManyToOne
-    @JoinColumn(name = "ops_id", referencedColumnName = "rme_id_men", insertable = false, updatable = false)
-    private RolMenu opcionesMenus;
-
-    public Long getOpsId() {
-        return opsId;
+    public Long getId() {
+        return id;
     }
 
-    public void setOpsId(Long opsId) {
-        this.opsId = opsId;
+    public void setId(Long id) {
+        this.id = id;
     }
 
-    public Long getOpsIdPadre() {
-        return opsIdPadre;
+    public Long getIdPadre() {
+        return idPadre;
     }
 
-    public void setOpsIdPadre(Long opsIdPadre) {
-        this.opsIdPadre = opsIdPadre;
+    public void setIdPadre(Long idPadre) {
+        this.idPadre = idPadre;
     }
 
-    public String getOpsTitulo() {
-        return opsTitulo;
+    public String getTitulo() {
+        return titulo;
     }
 
-    public void setOpsTitulo(String opsTitulo) {
-        this.opsTitulo = opsTitulo;
+    public void setTitulo(String titulo) {
+        this.titulo = titulo;
     }
 
-    public String getOpsRuta() {
-        return opsRuta;
+    public String getRuta() {
+        return ruta;
     }
 
-    public void setOpsRuta(String opsRuta) {
-        this.opsRuta = opsRuta;
+    public void setRuta(String ruta) {
+        this.ruta = ruta;
     }
 
-    public LocalDateTime getOpsCrea() {
-        return opsCrea;
+    public LocalDateTime getFechaCreacion() {
+        return fechaCreacion;
     }
 
-    public void setOpsCrea(LocalDateTime opsCrea) {
-        this.opsCrea = opsCrea;
+    public void setFechaCreacion(LocalDateTime fechaCreacion) {
+        this.fechaCreacion = fechaCreacion;
     }
 
-    public LocalDateTime getOpsModifica() {
-        return opsModifica;
+    public LocalDateTime getFechaModificacion() {
+        return fechaModificacion;
     }
 
-    public void setOpsModifica(LocalDateTime opsModifica) {
-        this.opsModifica = opsModifica;
+    public void setFechaModificacion(LocalDateTime fechaModificacion) {
+        this.fechaModificacion = fechaModificacion;
     }
 
-    public Boolean getOpsActivo() {
-        return opsActivo;
+    public Boolean getActivo() {
+        return activo;
     }
 
-    public void setOpsActivo(Boolean opsActivo) {
-        this.opsActivo = opsActivo;
+    public void setActivo(Boolean activo) {
+        this.activo = activo;
     }
-
-    public List<RolMenu> getRolMenu() {
-        return rolMenu;
-    }
-
-    public void setRolMenu(List<RolMenu> rolMenu) {
-        this.rolMenu = rolMenu;
-    }
-
-    public RolMenu getOpcionesMenus() {
-        return opcionesMenus;
-    }
-
-    public void setOpcionesMenus(RolMenu opcionesMenus) {
-        this.opcionesMenus = opcionesMenus;
-    }
-
+    
+    
 }

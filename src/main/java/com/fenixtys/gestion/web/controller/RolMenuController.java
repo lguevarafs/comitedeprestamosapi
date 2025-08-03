@@ -1,46 +1,47 @@
 package com.fenixtys.gestion.web.controller;
 
 import com.fenixtys.gestion.persistence.entity.RolMenu;
-import com.fenixtys.gestion.service.RolMenuService;
-import org.springframework.beans.factory.annotation.Autowired;
+import com.fenixtys.gestion.persistence.service.RolMenuService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-import java.util.Optional;
 
 @RestController
-@RequestMapping("/api/rolmenu")
+@RequestMapping("/api/rol-menu")
 public class RolMenuController {
 
-    private final RolMenuService rolMenuService;
+    private final RolMenuService service;
 
-    @Autowired
-    public RolMenuController(RolMenuService rolMenuService) {
-        this.rolMenuService = rolMenuService;
+    public RolMenuController(RolMenuService service) {
+        this.service = service;
     }
 
     @GetMapping
-    public ResponseEntity<List<RolMenu>> getAll() {
-        return ResponseEntity.ok(rolMenuService.getAll());
-    }
-
-    @GetMapping("/disponibles")
-    public ResponseEntity<List<RolMenu>> getDisponibles() {
-        return rolMenuService.getDisponibles()
-                .map(ResponseEntity::ok)
-                .orElse(ResponseEntity.noContent().build());
+    public List<RolMenu> getAll() {
+        return service.getAll();
     }
 
     @GetMapping("/{id}")
     public ResponseEntity<RolMenu> getById(@PathVariable Long id) {
-        return rolMenuService.getById(id)
+        return service.getById(id)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
     }
 
     @PostMapping
-    public ResponseEntity<RolMenu> save(@RequestBody RolMenu rolMenu) {
-        return ResponseEntity.ok(rolMenuService.save(rolMenu));
+    public RolMenu create(@RequestBody RolMenu rolMenu) {
+        return service.save(rolMenu);
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<RolMenu> update(@PathVariable Long id, @RequestBody RolMenu rolMenu) {
+        return ResponseEntity.ok(service.update(id, rolMenu));
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> delete(@PathVariable Long id) {
+        service.delete(id);
+        return ResponseEntity.noContent().build();
     }
 }

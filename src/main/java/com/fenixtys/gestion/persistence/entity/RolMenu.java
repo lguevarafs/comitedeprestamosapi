@@ -1,109 +1,85 @@
 package com.fenixtys.gestion.persistence.entity;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.Id;
-import jakarta.persistence.OneToMany;
-
+import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.Setter;
 import java.time.LocalDateTime;
-import java.util.List;
-
-import jakarta.persistence.Column;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Table;
 
 @Entity
 @Table(name = "rolmenu")
+@Getter
+@Setter
 public class RolMenu {
 
-    @Column(name = "rme_id")
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long rmeId;
+    @Column(name = "rme_id")
+    private Long id;
 
-    @Column(name = "rme_id_men")
-    private Long rmeIdMen;
+    @ManyToOne
+    @JoinColumn(name = "rme_id_men", nullable = false)
+    private Opciones menu;
 
-    @Column(name = "rme_id_rol")
-    private Long rmeIdRol;
+    @ManyToOne
+    @JoinColumn(name = "rme_id_rol", nullable = false)
+    private Dominio rol;
 
-    @Column(name = "rme_crea")
-    private LocalDateTime rmeCrea;
+    @Column(name = "rme_crea", nullable = false)
+    private LocalDateTime fechaCreacion;
 
-    @Column(name = "rme_modifica")
-    private LocalDateTime rmeModifica;
+    @Column(name = "rme_modifica", nullable = false)
+    private LocalDateTime fechaModificacion;
 
     @Column(name = "rme_activo")
-    private Boolean rmeActivo;
+    private Boolean activo;
 
-    @OneToMany(mappedBy = "rolMenus")
-    private List<Dominio> rolMenus;
-
-    @OneToMany(mappedBy = "opcionesMenus")
-    private List<Opciones> opcionesMenus;
-
-    public Long getRmeId() {
-        return rmeId;
+    public Long getId() {
+        return id;
     }
 
-    public void setRmeId(Long rmeId) {
-        this.rmeId = rmeId;
+    public void setId(Long id) {
+        this.id = id;
     }
 
-    public Long getRmeIdMen() {
-        return rmeIdMen;
+    public Opciones getMenu() {
+        return menu;
     }
 
-    public void setRmeIdMen(Long rmeIdMen) {
-        this.rmeIdMen = rmeIdMen;
+    public void setMenu(Opciones menu) {
+        this.menu = menu;
     }
 
-    public Long getRmeIdRol() {
-        return rmeIdRol;
+    public Dominio getRol() {
+        return rol;
     }
 
-    public void setRmeIdRol(Long rmeIdRol) {
-        this.rmeIdRol = rmeIdRol;
+    public void setRol(Dominio rol) {
+        this.rol = rol;
     }
 
-    public LocalDateTime getRmeCrea() {
-        return rmeCrea;
+    public LocalDateTime getFechaCreacion() {
+        return fechaCreacion;
     }
 
-    public void setRmeCrea(LocalDateTime rmeCrea) {
-        this.rmeCrea = rmeCrea;
+    public void setFechaCreacion(LocalDateTime fechaCreacion) {
+        this.fechaCreacion = fechaCreacion;
     }
 
-    public LocalDateTime getRmeModifica() {
-        return rmeModifica;
+    public LocalDateTime getFechaModificacion() {
+        return fechaModificacion;
     }
 
-    public void setRmeModifica(LocalDateTime rmeModifica) {
-        this.rmeModifica = rmeModifica;
+    public void setFechaModificacion(LocalDateTime fechaModificacion) {
+        this.fechaModificacion = fechaModificacion;
     }
 
-    public Boolean getRmeActivo() {
-        return rmeActivo;
+    public Boolean getActivo() {
+        return activo;
     }
 
-    public void setRmeActivo(Boolean rmeActivo) {
-        this.rmeActivo = rmeActivo;
+    public void setActivo(Boolean activo) {
+        this.activo = activo;
     }
-
-    public List<Dominio> getRolMenus() {
-        return rolMenus;
-    }
-
-    public void setRolMenus(List<Dominio> rolMenus) {
-        this.rolMenus = rolMenus;
-    }
-
-    public List<Opciones> getOpcionesMenus() {
-        return opcionesMenus;
-    }
-
-    public void setOpcionesMenus(List<Opciones> opcionesMenus) {
-        this.opcionesMenus = opcionesMenus;
-    }
-
+    
+    
 }

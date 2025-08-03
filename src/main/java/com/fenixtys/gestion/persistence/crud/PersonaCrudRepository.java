@@ -1,10 +1,11 @@
 package com.fenixtys.gestion.persistence.crud;
 
-import java.util.List;
-import java.util.Optional;
-import org.springframework.data.repository.CrudRepository;
 import com.fenixtys.gestion.persistence.entity.Persona;
+import org.springframework.data.jpa.repository.JpaRepository;
 
-public interface PersonaCrudRepository extends CrudRepository<Persona, Long> {
-    Optional<List<Persona>> findByPerActivo(boolean b);
+import java.util.List;
+
+public interface PersonaCrudRepository extends JpaRepository<Persona, Long> {
+    List<Persona> findByActivo(Boolean activo);
+    Persona findByEmail(String email);
 }

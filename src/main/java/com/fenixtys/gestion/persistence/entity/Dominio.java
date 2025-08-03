@@ -1,135 +1,83 @@
 package com.fenixtys.gestion.persistence.entity;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.Id;
-import jakarta.persistence.JoinColumn;
-import jakarta.persistence.ManyToOne;
-import jakarta.persistence.OneToMany;
-
+import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.Setter;
 import java.time.LocalDateTime;
-import java.util.List;
-
-import jakarta.persistence.Column;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Table;
 
 @Entity
 @Table(name = "dominio")
+@Getter
+@Setter
 public class Dominio {
 
-    @Column(name = "dom_id")
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long domId;
+    @Column(name = "dom_id")
+    private Long id;
 
-    @Column(name = "dom_agrupador")
-    private String domAgrupador;
+    @Column(name = "dom_agrupador", nullable = false, length = 120)
+    private String agrupador;
 
-    @Column(name = "dom_valor")
-    private String domValor;
+    @Column(name = "dom_valor", nullable = false, length = 200)
+    private String valor;
 
-    @Column(name = "dom_crea")
-    private LocalDateTime domCrea;
+    @Column(name = "dom_crea", nullable = false)
+    private LocalDateTime fechaCreacion;
 
-    @Column(name = "dom_modifica")
-    private LocalDateTime domModifica;
+    @Column(name = "dom_modifica", nullable = false)
+    private LocalDateTime fechaModificacion;
 
     @Column(name = "dom_activo")
-    private Boolean domActivo;
+    private Boolean activo;
 
-    @OneToMany(mappedBy = "perTipoDoc")
-    private List<Persona> personas;
-
-    @OneToMany(mappedBy = "proTipos")
-    private List<Producto> proTipos;
-
-    @ManyToOne
-    @JoinColumn(name = "dom_id", referencedColumnName = "prl_id_rol", insertable = false, updatable = false)
-    private PersonaRol prlIdRols;
-
-    @ManyToOne
-    @JoinColumn(name = "dom_id", referencedColumnName = "rme_id_rol", insertable = false, updatable = false)
-    private RolMenu rolMenus;
-
-    public Long getDomId() {
-        return domId;
+    public Long getId() {
+        return id;
     }
 
-    public void setDomId(Long domId) {
-        this.domId = domId;
+    public void setId(Long id) {
+        this.id = id;
     }
 
-    public String getDomAgrupador() {
-        return domAgrupador;
+    public String getAgrupador() {
+        return agrupador;
     }
 
-    public void setDomAgrupador(String domAgrupador) {
-        this.domAgrupador = domAgrupador;
+    public void setAgrupador(String agrupador) {
+        this.agrupador = agrupador;
     }
 
-    public String getDomValor() {
-        return domValor;
+    public String getValor() {
+        return valor;
     }
 
-    public void setDomValor(String domValor) {
-        this.domValor = domValor;
+    public void setValor(String valor) {
+        this.valor = valor;
     }
 
-    public LocalDateTime getDomCrea() {
-        return domCrea;
+    public LocalDateTime getFechaCreacion() {
+        return fechaCreacion;
     }
 
-    public void setDomCrea(LocalDateTime domCrea) {
-        this.domCrea = domCrea;
+    public void setFechaCreacion(LocalDateTime fechaCreacion) {
+        this.fechaCreacion = fechaCreacion;
     }
 
-    public LocalDateTime getDomModifica() {
-        return domModifica;
+    public LocalDateTime getFechaModificacion() {
+        return fechaModificacion;
     }
 
-    public void setDomModifica(LocalDateTime domModifica) {
-        this.domModifica = domModifica;
+    public void setFechaModificacion(LocalDateTime fechaModificacion) {
+        this.fechaModificacion = fechaModificacion;
     }
 
-    public Boolean getDomActivo() {
-        return domActivo;
+    public Boolean getActivo() {
+        return activo;
     }
 
-    public void setDomActivo(Boolean domActivo) {
-        this.domActivo = domActivo;
+    public void setActivo(Boolean activo) {
+        this.activo = activo;
     }
-
-    public List<Persona> getPersonas() {
-        return personas;
-    }
-
-    public void setPersonas(List<Persona> personas) {
-        this.personas = personas;
-    }
-
-    public List<Producto> getProTipos() {
-        return proTipos;
-    }
-
-    public void setProTipos(List<Producto> proTipos) {
-        this.proTipos = proTipos;
-    }
-
-    public PersonaRol getPrlIdRols() {
-        return prlIdRols;
-    }
-
-    public void setPrlIdRols(PersonaRol prlIdRols) {
-        this.prlIdRols = prlIdRols;
-    }
-
-    public RolMenu getRolMenus() {
-        return rolMenus;
-    }
-
-    public void setRolMenus(RolMenu rolMenus) {
-        this.rolMenus = rolMenus;
-    }
-
+    
+    
 }

@@ -44,9 +44,9 @@ public class Producto {
     private Dominio proTipos;
 
     // @OneToMany(mappedBy = "producto")
-    @ManyToOne
-    @JoinColumn(name = "pro_id", referencedColumnName = "inv_producto", insertable = false, updatable = false)
-    private Inventario productos;
+  //  @ManyToOne
+  //  @JoinColumn(name = "pro_id", referencedColumnName = "inv_producto", insertable = false, updatable = false)
+  //  private Inventario productos;
 
     public Long getProId() {
         return proId;

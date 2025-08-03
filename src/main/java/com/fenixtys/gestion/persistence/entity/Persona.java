@@ -1,156 +1,131 @@
 package com.fenixtys.gestion.persistence.entity;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.Id;
-import jakarta.persistence.JoinColumn;
-import jakarta.persistence.ManyToOne;
+import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.Setter;
 
 import java.time.LocalDateTime;
-
-import jakarta.persistence.Column;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Table;
+import java.util.List;
 
 @Entity
 @Table(name = "persona")
+@Getter
+@Setter
 public class Persona {
 
-    @Column(name = "per_id")
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long perId;
+    @Column(name = "per_id")
+    private Long id;
 
-    @Column(name = "per_tipodocumento")
-    private Long perTipoDoc;
+    @Column(name = "per_nombres", nullable = false, length = 120)
+    private String nombres;
 
-    @Column(name = "per_nombres")
-    private String perNombres;
+    @Column(name = "per_apellidos", nullable = false, length = 200)
+    private String apellidos;
 
-    @Column(name = "per_apellidos")
-    private String perApellidos;
+    @ManyToOne
+    @JoinColumn(name = "per_tipodocumento", nullable = false)
+    private Dominio tipoDocumento;
 
-    @Column(name = "per_email")
-    private String perEmail;
+    @Column(name = "per_numerodocumento", nullable = false)
+    private Long numeroDocumento;
 
-    @Column(name = "per_numerodocumento")
-    private Long perNumerodocumento;
+    @Column(name = "per_email", nullable = false, unique = true, length = 200)
+    private String email;
 
-    @Column(name = "per_crea")
-    private LocalDateTime domCrea;
+    @Column(name = "per_crea", nullable = false)
+    private LocalDateTime fechaCreacion;
 
-    @Column(name = "per_modifica")
-    private LocalDateTime domModifica;
+    @Column(name = "per_modifica", nullable = false)
+    private LocalDateTime fechaModificacion;
 
     @Column(name = "per_activo")
-    private Boolean perActivo;
+    private Boolean activo;
 
-    @ManyToOne
-    @JoinColumn(name = "per_tipodocumento", referencedColumnName = "dom_id", insertable = false, updatable = false)
-    private Dominio perTipoDocs;
+    // Relación uno a muchos con SeguridadPersona
+    @OneToMany(mappedBy = "persona")
+    private List<SeguridadPersona> seguridades;
 
-    @ManyToOne
-    @JoinColumn(name = "per_id", referencedColumnName = "seg_id", insertable = false, updatable = false)
-    private SeguridadPersona seguridadPersona;
-
-    @ManyToOne
-    @JoinColumn(name = "per_id", referencedColumnName = "ven_cliente", insertable = false, updatable = false)
-    private Venta ventaCliente;
-
-    @ManyToOne
-    @JoinColumn(name = "per_id", referencedColumnName = "prl_id_per", insertable = false, updatable = false)
-    private PersonaRol personaRol;
-
-    public Long getPerId() {
-        return perId;
+    public Long getId() {
+        return id;
     }
 
-    public void setPerId(Long perId) {
-        this.perId = perId;
+    public void setId(Long id) {
+        this.id = id;
     }
 
-    public String getPerNombres() {
-        return perNombres;
+    public String getNombres() {
+        return nombres;
     }
 
-    public void setPerNombres(String perNombres) {
-        this.perNombres = perNombres;
+    public void setNombres(String nombres) {
+        this.nombres = nombres;
     }
 
-    public String getPerApellidos() {
-        return perApellidos;
+    public String getApellidos() {
+        return apellidos;
     }
 
-    public void setPerApellidos(String perApellidos) {
-        this.perApellidos = perApellidos;
+    public void setApellidos(String apellidos) {
+        this.apellidos = apellidos;
     }
 
-    public String getPerEmail() {
-        return perEmail;
+    public Dominio getTipoDocumento() {
+        return tipoDocumento;
     }
 
-    public void setPerEmail(String perEmail) {
-        this.perEmail = perEmail;
+    public void setTipoDocumento(Dominio tipoDocumento) {
+        this.tipoDocumento = tipoDocumento;
     }
 
-    public Long getPerNumerodocumento() {
-        return perNumerodocumento;
+    public Long getNumeroDocumento() {
+        return numeroDocumento;
     }
 
-    public void setPerNumerodocumento(Long perNumerodocumento) {
-        this.perNumerodocumento = perNumerodocumento;
+    public void setNumeroDocumento(Long numeroDocumento) {
+        this.numeroDocumento = numeroDocumento;
     }
 
-    public LocalDateTime getDomCrea() {
-        return domCrea;
+    public String getEmail() {
+        return email;
     }
 
-    public void setDomCrea(LocalDateTime domCrea) {
-        this.domCrea = domCrea;
+    public void setEmail(String email) {
+        this.email = email;
     }
 
-    public LocalDateTime getDomModifica() {
-        return domModifica;
+    public LocalDateTime getFechaCreacion() {
+        return fechaCreacion;
     }
 
-    public void setDomModifica(LocalDateTime domModifica) {
-        this.domModifica = domModifica;
+    public void setFechaCreacion(LocalDateTime fechaCreacion) {
+        this.fechaCreacion = fechaCreacion;
     }
 
-    public Boolean getPerActivo() {
-        return perActivo;
+    public LocalDateTime getFechaModificacion() {
+        return fechaModificacion;
     }
 
-    public void setPerActivo(Boolean perActivo) {
-        this.perActivo = perActivo;
+    public void setFechaModificacion(LocalDateTime fechaModificacion) {
+        this.fechaModificacion = fechaModificacion;
     }
 
-    public void setperTipoDoc(Long perTipoDoc) {
-        this.perTipoDoc = perTipoDoc;
+    public Boolean getActivo() {
+        return activo;
     }
 
-    public Dominio getperTipoDocs() {
-        return perTipoDocs;
+    public void setActivo(Boolean activo) {
+        this.activo = activo;
     }
 
-    public void setperTipoDocs(Dominio perTipoDocs) {
-        this.perTipoDocs = perTipoDocs;
+    public List<SeguridadPersona> getSeguridades() {
+        return seguridades;
     }
 
-    public SeguridadPersona getSeguridadPersona() {
-        return seguridadPersona;
+    public void setSeguridades(List<SeguridadPersona> seguridades) {
+        this.seguridades = seguridades;
     }
-
-    public void setSeguridadPersona(SeguridadPersona seguridadPersona) {
-        this.seguridadPersona = seguridadPersona;
-    }
-
-    public Dominio getperTipoDoc() {
-        return perTipoDocs;
-    }
-
-    public void setperTipoDoc(Dominio perTipoDoc) {
-        this.perTipoDocs = perTipoDoc;
-    }
-
+    
+    
 }

@@ -1,109 +1,86 @@
 package com.fenixtys.gestion.persistence.entity;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.Id;
-import jakarta.persistence.OneToMany;
+import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.Setter;
 
 import java.time.LocalDateTime;
-import java.util.List;
-
-import jakarta.persistence.Column;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Table;
 
 @Entity
 @Table(name = "personarol")
+@Getter
+@Setter
 public class PersonaRol {
 
-    @Column(name = "prl_id")
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long prlId;
+    @Column(name = "prl_id")
+    private Long id;
 
-    @Column(name = "prl_id_per")
-    private Long prlIdPer;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "prl_id_per", nullable = false)
+    private Persona persona;
 
-    @Column(name = "prl_id_rol")
-    private Long prlIdRol;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "prl_id_rol", nullable = false)
+    private Dominio rol;
 
-    @Column(name = "prl_crea")
-    private LocalDateTime prlCrea;
+    @Column(name = "per_crea", nullable = false)
+    private LocalDateTime fechaCreacion;
 
-    @Column(name = "prl_modifica")
-    private LocalDateTime prlModifica;
+    @Column(name = "per_modifica", nullable = false)
+    private LocalDateTime fechaModificacion;
 
-    @Column(name = "prl_activo")
-    private Boolean prlActivo;
+    @Column(name = "per_activo")
+    private Boolean activo;
 
-    @OneToMany(mappedBy = "personaRol")
-    private List<Persona> personas;
-
-    @OneToMany(mappedBy = "prlIdRols")
-    private List<Dominio> prlIdRols;
-
-    public Long getPrlId() {
-        return prlId;
+    public Long getId() {
+        return id;
     }
 
-    public void setPrlId(Long prlId) {
-        this.prlId = prlId;
+    public void setId(Long id) {
+        this.id = id;
     }
 
-    public Long getPrlIdPer() {
-        return prlIdPer;
+    public Persona getPersona() {
+        return persona;
     }
 
-    public void setPrlIdPer(Long prlIdPer) {
-        this.prlIdPer = prlIdPer;
+    public void setPersona(Persona persona) {
+        this.persona = persona;
     }
 
-    public Long getPrlIdRol() {
-        return prlIdRol;
+    public Dominio getRol() {
+        return rol;
     }
 
-    public void setPrlIdRol(Long prlIdRol) {
-        this.prlIdRol = prlIdRol;
+    public void setRol(Dominio rol) {
+        this.rol = rol;
     }
 
-    public LocalDateTime getPrlCrea() {
-        return prlCrea;
+    public LocalDateTime getFechaCreacion() {
+        return fechaCreacion;
     }
 
-    public void setPrlCrea(LocalDateTime prlCrea) {
-        this.prlCrea = prlCrea;
+    public void setFechaCreacion(LocalDateTime fechaCreacion) {
+        this.fechaCreacion = fechaCreacion;
     }
 
-    public LocalDateTime getPrlModifica() {
-        return prlModifica;
+    public LocalDateTime getFechaModificacion() {
+        return fechaModificacion;
     }
 
-    public void setPrlModifica(LocalDateTime prlModifica) {
-        this.prlModifica = prlModifica;
+    public void setFechaModificacion(LocalDateTime fechaModificacion) {
+        this.fechaModificacion = fechaModificacion;
     }
 
-    public Boolean getPrlActivo() {
-        return prlActivo;
+    public Boolean getActivo() {
+        return activo;
     }
 
-    public void setPrlActivo(Boolean prlActivo) {
-        this.prlActivo = prlActivo;
+    public void setActivo(Boolean activo) {
+        this.activo = activo;
     }
-
-    public List<Persona> getPersonas() {
-        return personas;
-    }
-
-    public void setPersonas(List<Persona> personas) {
-        this.personas = personas;
-    }
-
-    public List<Dominio> getPrlIdRols() {
-        return prlIdRols;
-    }
-
-    public void setPrlIdRols(List<Dominio> prlIdRols) {
-        this.prlIdRols = prlIdRols;
-    }
-
+    
+    
 }

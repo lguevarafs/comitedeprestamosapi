@@ -1,11 +1,10 @@
 package com.fenixtys.gestion.persistence.crud;
 
-import java.util.List;
-import java.util.Optional;
-
-import org.springframework.data.repository.CrudRepository;
 import com.fenixtys.gestion.persistence.entity.Opciones;
+import org.springframework.data.jpa.repository.JpaRepository;
 
-public interface OpcionesCrudRepository extends CrudRepository<Opciones, Long> {
-    Optional<List<Opciones>> findByOpsActivo(boolean b);
+import java.util.List;
+
+public interface OpcionesCrudRepository extends JpaRepository<Opciones, Long> {
+    List<Opciones> findByActivo(Boolean activo);
 }

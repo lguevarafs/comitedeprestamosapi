@@ -1,97 +1,84 @@
 package com.fenixtys.gestion.persistence.entity;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.Id;
-import jakarta.persistence.OneToMany;
-
+import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.Setter;
 import java.time.LocalDateTime;
-import java.util.List;
-
-import jakarta.persistence.Column;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Table;
 
 @Entity
 @Table(name = "seguridadpersona")
+@Getter
+@Setter
 public class SeguridadPersona {
-    @Column(name = "seg_id")
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long segId;
+    @Column(name = "seg_id")
+    private Long id;
 
-    @Column(name = "seg_id_persona")
-    private Long segIdPersona;
+    @ManyToOne
+    @JoinColumn(name = "seg_id_persona", nullable = false)
+    private Persona persona;
 
-    @Column(name = "seg_password")
-    private String segPassword;
+    @Column(name = "seg_password", nullable = false, length = 200)
+    private String password;
 
-    @Column(name = "seg_crea")
-    private LocalDateTime segCrea;
+    @Column(name = "seg_crea", nullable = false)
+    private LocalDateTime fechaCreacion;
 
-    @Column(name = "seg_modifica")
-    private LocalDateTime segModifica;
+    @Column(name = "seg_modifica", nullable = false)
+    private LocalDateTime fechaModificacion;
 
     @Column(name = "seg_activo")
-    private Boolean segActivo;
+    private Boolean activo;
 
-    @OneToMany(mappedBy = "seguridadPersona")
-    private List<Persona> seguridadPersona;
-
-    public Long getSegId() {
-        return segId;
+    public Long getId() {
+        return id;
     }
 
-    public void setSegId(Long segId) {
-        this.segId = segId;
+    public void setId(Long id) {
+        this.id = id;
     }
 
-    public Long getSegIdPersona() {
-        return segIdPersona;
+    public Persona getPersona() {
+        return persona;
     }
 
-    public void setSegIdPersona(Long segIdPersona) {
-        this.segIdPersona = segIdPersona;
+    public void setPersona(Persona persona) {
+        this.persona = persona;
     }
 
-    public String getSegPassword() {
-        return segPassword;
+    public String getPassword() {
+        return password;
     }
 
-    public void setSegPassword(String segPassword) {
-        this.segPassword = segPassword;
+    public void setPassword(String password) {
+        this.password = password;
     }
 
-    public LocalDateTime getSegCrea() {
-        return segCrea;
+    public LocalDateTime getFechaCreacion() {
+        return fechaCreacion;
     }
 
-    public void setSegCrea(LocalDateTime segCrea) {
-        this.segCrea = segCrea;
+    public void setFechaCreacion(LocalDateTime fechaCreacion) {
+        this.fechaCreacion = fechaCreacion;
     }
 
-    public LocalDateTime getSegModifica() {
-        return segModifica;
+    public LocalDateTime getFechaModificacion() {
+        return fechaModificacion;
     }
 
-    public void setSegModifica(LocalDateTime segModifica) {
-        this.segModifica = segModifica;
+    public void setFechaModificacion(LocalDateTime fechaModificacion) {
+        this.fechaModificacion = fechaModificacion;
     }
 
-    public Boolean getSegActivo() {
-        return segActivo;
+    public Boolean getActivo() {
+        return activo;
     }
 
-    public void setSegActivo(Boolean segActivo) {
-        this.segActivo = segActivo;
+    public void setActivo(Boolean activo) {
+        this.activo = activo;
     }
-
-    public List<Persona> getSeguridadPersona() {
-        return seguridadPersona;
-    }
-
-    public void setSeguridadPersona(List<Persona> seguridadPersona) {
-        this.seguridadPersona = seguridadPersona;
-    }
-
+    
+    
 }

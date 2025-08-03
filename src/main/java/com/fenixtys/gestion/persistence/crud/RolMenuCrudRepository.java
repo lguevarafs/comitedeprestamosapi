@@ -1,12 +1,10 @@
 package com.fenixtys.gestion.persistence.crud;
 
-import java.util.List;
-import java.util.Optional;
-
-import org.springframework.data.repository.CrudRepository;
-
 import com.fenixtys.gestion.persistence.entity.RolMenu;
+import org.springframework.data.jpa.repository.JpaRepository;
 
-public interface RolMenuCrudRepository extends CrudRepository<RolMenu, Long> {
-    Optional<List<RolMenu>> findByRmeActivo(boolean b);
+import java.util.List;
+
+public interface RolMenuCrudRepository extends JpaRepository<RolMenu, Long> {
+    List<RolMenu> findByActivo(Boolean activo);
 }

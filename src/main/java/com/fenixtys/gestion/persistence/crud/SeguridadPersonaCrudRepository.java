@@ -1,14 +1,13 @@
 package com.fenixtys.gestion.persistence.crud;
 
+import com.fenixtys.gestion.persistence.entity.SeguridadPersona;
+import org.springframework.data.jpa.repository.JpaRepository;
+
 import java.util.List;
 import java.util.Optional;
 
-import org.springframework.data.repository.CrudRepository;
-
-import com.fenixtys.gestion.persistence.entity.SeguridadPersona;
-
-public interface SeguridadPersonaCrudRepository extends CrudRepository<SeguridadPersona, Long> {
-    Optional<List<SeguridadPersona>> findBySegActivo(boolean b);
-
-    Optional<List<SeguridadPersona>> findBySegIdPersonaAndSegActivo(Long segIdPersona, boolean b);
+public interface SeguridadPersonaCrudRepository extends JpaRepository<SeguridadPersona, Long> {
+    List<SeguridadPersona> findByActivo(Boolean activo);
+    Optional<SeguridadPersona> findByPersona_EmailAndActivoTrueAndPersona_ActivoTrue(String email);
+   
 }

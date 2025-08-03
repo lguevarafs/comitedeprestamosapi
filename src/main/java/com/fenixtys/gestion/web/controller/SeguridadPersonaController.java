@@ -1,53 +1,47 @@
 package com.fenixtys.gestion.web.controller;
 
 import com.fenixtys.gestion.persistence.entity.SeguridadPersona;
-import com.fenixtys.gestion.service.SeguridadPersonaService;
-import org.springframework.beans.factory.annotation.Autowired;
+import com.fenixtys.gestion.persistence.service.SeguridadPersonaService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-import java.util.Optional;
 
 @RestController
 @RequestMapping("/api/seguridad-persona")
 public class SeguridadPersonaController {
 
-    private final SeguridadPersonaService seguridadPersonaService;
+    private final SeguridadPersonaService service;
 
-    @Autowired
-    public SeguridadPersonaController(SeguridadPersonaService seguridadPersonaService) {
-        this.seguridadPersonaService = seguridadPersonaService;
+    public SeguridadPersonaController(SeguridadPersonaService service) {
+        this.service = service;
     }
 
     @GetMapping
-    public ResponseEntity<List<SeguridadPersona>> getAll() {
-        return ResponseEntity.ok(seguridadPersonaService.getAll());
-    }
-
-    @GetMapping("/disponibles")
-    public ResponseEntity<List<SeguridadPersona>> getDisponibles() {
-        return seguridadPersonaService.getDisponibles()
-                .map(ResponseEntity::ok)
-                .orElse(ResponseEntity.noContent().build());
-    }
-
-    @GetMapping("/persona-activa/{idPersona}")
-    public ResponseEntity<List<SeguridadPersona>> getPersonaActiva(@PathVariable Long idPersona) {
-        return seguridadPersonaService.getPersonaActiva(idPersona)
-                .map(ResponseEntity::ok)
-                .orElse(ResponseEntity.noContent().build());
+    public List<SeguridadPersona> getAll() {
+        return service.getAll();
     }
 
     @GetMapping("/{id}")
     public ResponseEntity<SeguridadPersona> getById(@PathVariable Long id) {
-        return seguridadPersonaService.getById(id)
+        return service.getById(id)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
     }
 
     @PostMapping
-    public ResponseEntity<SeguridadPersona> save(@RequestBody SeguridadPersona seguridadPersona) {
-        return ResponseEntity.ok(seguridadPersonaService.save(seguridadPersona));
+    public SeguridadPersona create(@RequestBody SeguridadPersona seguridadPersona) {
+        return service.save(seguridadPersona);
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<SeguridadPersona> update(@PathVariable Long id, @RequestBody SeguridadPersona seguridadPersona) {
+        return ResponseEntity.ok(service.update(id, seguridadPersona));
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> delete(@PathVariable Long id) {
+        service.delete(id);
+        return ResponseEntity.noContent().build();
     }
 }
