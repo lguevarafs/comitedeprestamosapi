@@ -9,7 +9,7 @@ import java.time.LocalDateTime;
 @Table(name = "documento")
 @Getter
 @Setter
-public class Documento {
+public class DocumentoEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -18,11 +18,11 @@ public class Documento {
 
     @ManyToOne
     @JoinColumn(name = "doc_tipo", nullable = false)
-    private Dominio tipo;
+    private DominioEntity tipo;
 
     @ManyToOne
     @JoinColumn(name = "doc_pry_id", nullable = false)
-    private Proyecto proyecto;
+    private ProyectoEntity proyecto;
 
     @Column(name = "doc_descripcion", nullable = false, length = 1000)
     private String descripcion;
@@ -47,19 +47,19 @@ public class Documento {
         this.id = id;
     }
 
-    public Dominio getTipo() {
+    public DominioEntity getTipo() {
         return tipo;
     }
 
-    public void setTipo(Dominio tipo) {
+    public void setTipo(DominioEntity tipo) {
         this.tipo = tipo;
     }
 
-    public Proyecto getProyecto() {
+    public ProyectoEntity getProyecto() {
         return proyecto;
     }
 
-    public void setProyecto(Proyecto proyecto) {
+    public void setProyecto(ProyectoEntity proyecto) {
         this.proyecto = proyecto;
     }
 

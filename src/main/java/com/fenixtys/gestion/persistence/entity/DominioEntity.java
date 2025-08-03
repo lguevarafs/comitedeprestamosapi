@@ -6,30 +6,29 @@ import lombok.Setter;
 import java.time.LocalDateTime;
 
 @Entity
-@Table(name = "seguridadpersona")
+@Table(name = "dominio")
 @Getter
 @Setter
-public class SeguridadPersona {
+public class DominioEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "seg_id")
+    @Column(name = "dom_id")
     private Long id;
 
-    @ManyToOne
-    @JoinColumn(name = "seg_id_persona", nullable = false)
-    private Persona persona;
+    @Column(name = "dom_agrupador", nullable = false, length = 120)
+    private String agrupador;
 
-    @Column(name = "seg_password", nullable = false, length = 200)
-    private String password;
+    @Column(name = "dom_valor", nullable = false, length = 200)
+    private String valor;
 
-    @Column(name = "seg_crea", nullable = false)
+    @Column(name = "dom_crea", nullable = false)
     private LocalDateTime fechaCreacion;
 
-    @Column(name = "seg_modifica", nullable = false)
+    @Column(name = "dom_modifica", nullable = false)
     private LocalDateTime fechaModificacion;
 
-    @Column(name = "seg_activo")
+    @Column(name = "dom_activo")
     private Boolean activo;
 
     public Long getId() {
@@ -40,20 +39,20 @@ public class SeguridadPersona {
         this.id = id;
     }
 
-    public Persona getPersona() {
-        return persona;
+    public String getAgrupador() {
+        return agrupador;
     }
 
-    public void setPersona(Persona persona) {
-        this.persona = persona;
+    public void setAgrupador(String agrupador) {
+        this.agrupador = agrupador;
     }
 
-    public String getPassword() {
-        return password;
+    public String getValor() {
+        return valor;
     }
 
-    public void setPassword(String password) {
-        this.password = password;
+    public void setValor(String valor) {
+        this.valor = valor;
     }
 
     public LocalDateTime getFechaCreacion() {

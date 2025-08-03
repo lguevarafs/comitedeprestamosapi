@@ -4,8 +4,8 @@
  */
 package com.fenixtys.gestion.persistence.service;
 
-import com.fenixtys.gestion.persistence.entity.Persona;
-import com.fenixtys.gestion.persistence.entity.SeguridadPersona;
+import com.fenixtys.gestion.persistence.entity.PersonaEntity;
+import com.fenixtys.gestion.persistence.entity.SeguridadPersonaEntity;
 import com.fenixtys.gestion.persistence.repository.PersonaRepository;
 import com.fenixtys.gestion.persistence.repository.SeguridadPersonaRepository;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -37,10 +37,10 @@ public class AuthService {
         }
 
         // --- LOGIN NORMAL CON BASE DE DATOS ---
-        Persona persona = personaRepository.findByEmailAndActivoTrue(email)
+        PersonaEntity persona = personaRepository.findByEmailAndActivoTrue(email)
                 .orElseThrow(() -> new RuntimeException("Usuario no encontrado o inactivo"));
 
-        SeguridadPersona seguridad = seguridadPersonaRepository.findByPersonaAndActivoTrue(persona)
+        SeguridadPersonaEntity seguridad = seguridadPersonaRepository.findByPersonaAndActivoTrue(persona)
                 .orElseThrow(() -> new RuntimeException("No hay credenciales activas para este usuario"));
 
         if (!passwordEncoder.matches(rawPassword, seguridad.getPassword())) {

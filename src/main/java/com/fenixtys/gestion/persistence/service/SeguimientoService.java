@@ -1,6 +1,6 @@
 package com.fenixtys.gestion.persistence.service;
 
-import com.fenixtys.gestion.persistence.entity.Seguimiento;
+import com.fenixtys.gestion.persistence.entity.SeguimientoEntity;
 import com.fenixtys.gestion.persistence.repository.SeguimientoRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -19,19 +19,19 @@ public class SeguimientoService {
     }
 
     // Crear o actualizar un seguimiento
-    public Seguimiento guardar(Seguimiento seguimiento) {
+    public SeguimientoEntity guardar(SeguimientoEntity seguimiento) {
         return seguimientoRepository.save(seguimiento);
     }
 
     // Obtener un seguimiento por ID
     @Transactional(readOnly = true)
-    public Optional<Seguimiento> obtenerPorId(Long id) {
+    public Optional<SeguimientoEntity> obtenerPorId(Long id) {
         return seguimientoRepository.findById(id);
     }
 
     // Listar todos los seguimientos
     @Transactional(readOnly = true)
-    public List<Seguimiento> listarTodos() {
+    public List<SeguimientoEntity> listarTodos() {
         return seguimientoRepository.findAll();
     }
 
@@ -42,13 +42,13 @@ public class SeguimientoService {
 
     // Buscar seguimientos por persona
     @Transactional(readOnly = true)
-    public List<Seguimiento> buscarPorPersona(Long personaId) {
+    public List<SeguimientoEntity> buscarPorPersona(Long personaId) {
         return seguimientoRepository.findByPersona_Id(personaId);
     }
 
     // Buscar seguimientos por documento
     @Transactional(readOnly = true)
-    public List<Seguimiento> buscarPorDocumento(Long documentoId) {
+    public List<SeguimientoEntity> buscarPorDocumento(Long documentoId) {
         return seguimientoRepository.findByDocumento_Id(documentoId);
     }
 }

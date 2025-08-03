@@ -1,7 +1,7 @@
 package com.fenixtys.gestion.persistence.service;
 
 import com.fenixtys.gestion.persistence.crud.DocumentoCrudRepository;
-import com.fenixtys.gestion.persistence.entity.Documento;
+import com.fenixtys.gestion.persistence.entity.DocumentoEntity;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -16,19 +16,19 @@ public class DocumentoService {
         this.repository = repository;
     }
 
-    public List<Documento> getAll() {
+    public List<DocumentoEntity> getAll() {
         return repository.findAll();
     }
 
-    public Optional<Documento> getById(Long id) {
+    public Optional<DocumentoEntity> getById(Long id) {
         return repository.findById(id);
     }
 
-    public Documento save(Documento documento) {
+    public DocumentoEntity save(DocumentoEntity documento) {
         return repository.save(documento);
     }
 
-    public Documento update(Long id, Documento documento) {
+    public DocumentoEntity update(Long id, DocumentoEntity documento) {
         return repository.findById(id).map(existing -> {
             existing.setDescripcion(documento.getDescripcion());
             existing.setTexto(documento.getTexto());

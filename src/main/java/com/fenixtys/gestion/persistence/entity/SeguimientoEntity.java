@@ -3,32 +3,39 @@ package com.fenixtys.gestion.persistence.entity;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
+
 import java.time.LocalDateTime;
 
 @Entity
-@Table(name = "proyecto")
+@Table(name = "seguimiento")
 @Getter
 @Setter
-public class Proyecto {
+public class SeguimientoEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "pry_id")
+    @Column(name = "seg_id")
     private Long id;
 
-    @Column(name = "pry_padre")
-    private Long padre;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "seg_tipo", nullable = false)
+    private DominioEntity tipo;
 
-    @Column(name = "pry_nombres", nullable = false, length = 520)
-    private String nombres;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "seg_doc_id", nullable = false)
+    private DocumentoEntity documento;
 
-    @Column(name = "pry_crea", nullable = false)
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "seg_per_id", nullable = false)
+    private PersonaEntity persona;
+
+    @Column(name = "seg_crea", nullable = false)
     private LocalDateTime fechaCreacion;
 
-    @Column(name = "pry_modifica", nullable = false)
+    @Column(name = "seg_modifica", nullable = false)
     private LocalDateTime fechaModificacion;
 
-    @Column(name = "pry_activo")
+    @Column(name = "seg_activo")
     private Boolean activo;
 
     public Long getId() {
@@ -39,20 +46,28 @@ public class Proyecto {
         this.id = id;
     }
 
-    public Long getPadre() {
-        return padre;
+    public DominioEntity getTipo() {
+        return tipo;
     }
 
-    public void setPadre(Long padre) {
-        this.padre = padre;
+    public void setTipo(DominioEntity tipo) {
+        this.tipo = tipo;
     }
 
-    public String getNombres() {
-        return nombres;
+    public DocumentoEntity getDocumento() {
+        return documento;
     }
 
-    public void setNombres(String nombres) {
-        this.nombres = nombres;
+    public void setDocumento(DocumentoEntity documento) {
+        this.documento = documento;
+    }
+
+    public PersonaEntity getPersona() {
+        return persona;
+    }
+
+    public void setPersona(PersonaEntity persona) {
+        this.persona = persona;
     }
 
     public LocalDateTime getFechaCreacion() {
@@ -78,6 +93,5 @@ public class Proyecto {
     public void setActivo(Boolean activo) {
         this.activo = activo;
     }
-    
     
 }

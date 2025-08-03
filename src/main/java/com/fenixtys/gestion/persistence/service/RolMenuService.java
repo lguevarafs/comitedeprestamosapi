@@ -1,7 +1,7 @@
 package com.fenixtys.gestion.persistence.service;
 
 import com.fenixtys.gestion.persistence.crud.RolMenuCrudRepository;
-import com.fenixtys.gestion.persistence.entity.RolMenu;
+import com.fenixtys.gestion.persistence.entity.RolMenuEntity;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -16,19 +16,19 @@ public class RolMenuService {
         this.repository = repository;
     }
 
-    public List<RolMenu> getAll() {
+    public List<RolMenuEntity> getAll() {
         return repository.findAll();
     }
 
-    public Optional<RolMenu> getById(Long id) {
+    public Optional<RolMenuEntity> getById(Long id) {
         return repository.findById(id);
     }
 
-    public RolMenu save(RolMenu rolMenu) {
+    public RolMenuEntity save(RolMenuEntity rolMenu) {
         return repository.save(rolMenu);
     }
 
-    public RolMenu update(Long id, RolMenu rolMenu) {
+    public RolMenuEntity update(Long id, RolMenuEntity rolMenu) {
         return repository.findById(id).map(existing -> {
             existing.setMenu(rolMenu.getMenu());
             existing.setRol(rolMenu.getRol());

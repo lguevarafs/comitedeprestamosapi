@@ -1,6 +1,6 @@
 package com.fenixtys.gestion.web.controller;
 
-import com.fenixtys.gestion.persistence.entity.Opciones;
+import com.fenixtys.gestion.persistence.entity.OpcionesEntity;
 import com.fenixtys.gestion.persistence.service.OpcionesService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -18,30 +18,32 @@ public class OpcionesController {
     }
 
     @GetMapping
-    public List<Opciones> getAll() {
+    public List<OpcionesEntity> getAll() {
         return service.getAll();
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Opciones> getById(@PathVariable Long id) {
+    public ResponseEntity<OpcionesEntity> getById(@PathVariable Long id) {
         return service.getById(id)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
     }
 
     @PostMapping
-    public Opciones create(@RequestBody Opciones opciones) {
+    public OpcionesEntity create(@RequestBody OpcionesEntity opciones) {
         return service.save(opciones);
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Opciones> update(@PathVariable Long id, @RequestBody Opciones opciones) {
+    public ResponseEntity<OpcionesEntity> update(@PathVariable Long id, @RequestBody OpcionesEntity opciones) {
         return ResponseEntity.ok(service.update(id, opciones));
     }
 
+    /*
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> delete(@PathVariable Long id) {
         service.delete(id);
         return ResponseEntity.noContent().build();
     }
+    */
 }

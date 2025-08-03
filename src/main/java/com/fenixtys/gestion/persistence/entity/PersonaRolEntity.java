@@ -7,35 +7,31 @@ import lombok.Setter;
 import java.time.LocalDateTime;
 
 @Entity
-@Table(name = "seguimiento")
+@Table(name = "personarol")
 @Getter
 @Setter
-public class Seguimiento {
+public class PersonaRolEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "seg_id")
+    @Column(name = "prl_id")
     private Long id;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "seg_tipo", nullable = false)
-    private Dominio tipo;
+    @JoinColumn(name = "prl_id_per", nullable = false)
+    private PersonaEntity persona;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "seg_doc_id", nullable = false)
-    private Documento documento;
+    @JoinColumn(name = "prl_id_rol", nullable = false)
+    private DominioEntity rol;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "seg_per_id", nullable = false)
-    private Persona persona;
-
-    @Column(name = "seg_crea", nullable = false)
+    @Column(name = "per_crea", nullable = false)
     private LocalDateTime fechaCreacion;
 
-    @Column(name = "seg_modifica", nullable = false)
+    @Column(name = "per_modifica", nullable = false)
     private LocalDateTime fechaModificacion;
 
-    @Column(name = "seg_activo")
+    @Column(name = "per_activo")
     private Boolean activo;
 
     public Long getId() {
@@ -46,28 +42,20 @@ public class Seguimiento {
         this.id = id;
     }
 
-    public Dominio getTipo() {
-        return tipo;
-    }
-
-    public void setTipo(Dominio tipo) {
-        this.tipo = tipo;
-    }
-
-    public Documento getDocumento() {
-        return documento;
-    }
-
-    public void setDocumento(Documento documento) {
-        this.documento = documento;
-    }
-
-    public Persona getPersona() {
+    public PersonaEntity getPersona() {
         return persona;
     }
 
-    public void setPersona(Persona persona) {
+    public void setPersona(PersonaEntity persona) {
         this.persona = persona;
+    }
+
+    public DominioEntity getRol() {
+        return rol;
+    }
+
+    public void setRol(DominioEntity rol) {
+        this.rol = rol;
     }
 
     public LocalDateTime getFechaCreacion() {
@@ -93,5 +81,6 @@ public class Seguimiento {
     public void setActivo(Boolean activo) {
         this.activo = activo;
     }
+    
     
 }

@@ -1,6 +1,6 @@
 package com.fenixtys.gestion.web.controller;
 
-import com.fenixtys.gestion.persistence.entity.Dominio;
+import com.fenixtys.gestion.persistence.entity.DominioEntity;
 import com.fenixtys.gestion.persistence.service.DominioService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -18,30 +18,31 @@ public class DominioController {
     }
 
     @GetMapping
-    public List<Dominio> getAll() {
+    public List<DominioEntity> getAll() {
         return service.getAll();
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Dominio> getById(@PathVariable Long id) {
+    public ResponseEntity<DominioEntity> getById(@PathVariable Long id) {
         return service.getById(id)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
     }
 
     @PostMapping
-    public Dominio create(@RequestBody Dominio dominio) {
+    public DominioEntity create(@RequestBody DominioEntity dominio) {
         return service.save(dominio);
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Dominio> update(@PathVariable Long id, @RequestBody Dominio dominio) {
+    public ResponseEntity<DominioEntity> update(@PathVariable Long id, @RequestBody DominioEntity dominio) {
         return ResponseEntity.ok(service.update(id, dominio));
     }
-
+    /*
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> delete(@PathVariable Long id) {
         service.delete(id);
         return ResponseEntity.noContent().build();
     }
+    */
 }

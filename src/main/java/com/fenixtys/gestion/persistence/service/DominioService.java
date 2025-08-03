@@ -1,7 +1,7 @@
 package com.fenixtys.gestion.persistence.service;
 
 import com.fenixtys.gestion.persistence.crud.DominioCrudRepository;
-import com.fenixtys.gestion.persistence.entity.Dominio;
+import com.fenixtys.gestion.persistence.entity.DominioEntity;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -16,19 +16,19 @@ public class DominioService {
         this.repository = repository;
     }
 
-    public List<Dominio> getAll() {
+    public List<DominioEntity> getAll() {
         return repository.findAll();
     }
 
-    public Optional<Dominio> getById(Long id) {
+    public Optional<DominioEntity> getById(Long id) {
         return repository.findById(id);
     }
 
-    public Dominio save(Dominio dominio) {
+    public DominioEntity save(DominioEntity dominio) {
         return repository.save(dominio);
     }
 
-    public Dominio update(Long id, Dominio dominio) {
+    public DominioEntity update(Long id, DominioEntity dominio) {
         return repository.findById(id).map(existing -> {
             existing.setAgrupador(dominio.getAgrupador());
             existing.setValor(dominio.getValor());

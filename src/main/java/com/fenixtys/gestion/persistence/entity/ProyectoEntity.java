@@ -3,35 +3,32 @@ package com.fenixtys.gestion.persistence.entity;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
-
 import java.time.LocalDateTime;
 
 @Entity
-@Table(name = "proyectopersona")
+@Table(name = "proyecto")
 @Getter
 @Setter
-public class ProyectoPersona {
+public class ProyectoEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "prp_id")
+    @Column(name = "pry_id")
     private Long id;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "prp_per_id", nullable = false)
-    private Persona persona;
+    @Column(name = "pry_padre")
+    private Long padre;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "prp_pry_id", nullable = false)
-    private Proyecto proyecto;
+    @Column(name = "pry_nombres", nullable = false, length = 520)
+    private String nombres;
 
-    @Column(name = "prp_crea", nullable = false)
+    @Column(name = "pry_crea", nullable = false)
     private LocalDateTime fechaCreacion;
 
-    @Column(name = "prp_modifica", nullable = false)
+    @Column(name = "pry_modifica", nullable = false)
     private LocalDateTime fechaModificacion;
 
-    @Column(name = "prp_activo")
+    @Column(name = "pry_activo")
     private Boolean activo;
 
     public Long getId() {
@@ -42,20 +39,20 @@ public class ProyectoPersona {
         this.id = id;
     }
 
-    public Persona getPersona() {
-        return persona;
+    public Long getPadre() {
+        return padre;
     }
 
-    public void setPersona(Persona persona) {
-        this.persona = persona;
+    public void setPadre(Long padre) {
+        this.padre = padre;
     }
 
-    public Proyecto getProyecto() {
-        return proyecto;
+    public String getNombres() {
+        return nombres;
     }
 
-    public void setProyecto(Proyecto proyecto) {
-        this.proyecto = proyecto;
+    public void setNombres(String nombres) {
+        this.nombres = nombres;
     }
 
     public LocalDateTime getFechaCreacion() {

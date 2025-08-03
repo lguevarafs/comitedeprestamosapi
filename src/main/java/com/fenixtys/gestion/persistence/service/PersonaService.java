@@ -1,7 +1,7 @@
 package com.fenixtys.gestion.persistence.service;
 
 import com.fenixtys.gestion.persistence.crud.PersonaCrudRepository;
-import com.fenixtys.gestion.persistence.entity.Persona;
+import com.fenixtys.gestion.persistence.entity.PersonaEntity;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -16,19 +16,19 @@ public class PersonaService {
         this.repository = repository;
     }
 
-    public List<Persona> getAll() {
+    public List<PersonaEntity> getAll() {
         return repository.findAll();
     }
 
-    public Optional<Persona> getById(Long id) {
+    public Optional<PersonaEntity> getById(Long id) {
         return repository.findById(id);
     }
 
-    public Persona save(Persona persona) {
+    public PersonaEntity save(PersonaEntity persona) {
         return repository.save(persona);
     }
 
-    public Persona update(Long id, Persona persona) {
+    public PersonaEntity update(Long id, PersonaEntity persona) {
         return repository.findById(id).map(existing -> {
             existing.setNombres(persona.getNombres());
             existing.setApellidos(persona.getApellidos());

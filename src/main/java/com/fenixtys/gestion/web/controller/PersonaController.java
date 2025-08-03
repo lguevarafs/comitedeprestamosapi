@@ -1,6 +1,6 @@
 package com.fenixtys.gestion.web.controller;
 
-import com.fenixtys.gestion.persistence.entity.Persona;
+import com.fenixtys.gestion.persistence.entity.PersonaEntity;
 import com.fenixtys.gestion.persistence.service.PersonaService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -18,30 +18,32 @@ public class PersonaController {
     }
 
     @GetMapping
-    public List<Persona> getAll() {
+    public List<PersonaEntity> getAll() {
         return service.getAll();
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Persona> getById(@PathVariable Long id) {
+    public ResponseEntity<PersonaEntity> getById(@PathVariable Long id) {
         return service.getById(id)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
     }
 
     @PostMapping
-    public Persona create(@RequestBody Persona persona) {
+    public PersonaEntity create(@RequestBody PersonaEntity persona) {
         return service.save(persona);
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Persona> update(@PathVariable Long id, @RequestBody Persona persona) {
+    public ResponseEntity<PersonaEntity> update(@PathVariable Long id, @RequestBody PersonaEntity persona) {
         return ResponseEntity.ok(service.update(id, persona));
     }
-
+ 
+    /*
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> delete(@PathVariable Long id) {
         service.delete(id);
         return ResponseEntity.noContent().build();
     }
+    */
 }

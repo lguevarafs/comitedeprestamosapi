@@ -1,6 +1,6 @@
 package com.fenixtys.gestion.web.controller;
 
-import com.fenixtys.gestion.persistence.entity.RolMenu;
+import com.fenixtys.gestion.persistence.entity.RolMenuEntity;
 import com.fenixtys.gestion.persistence.service.RolMenuService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -18,30 +18,32 @@ public class RolMenuController {
     }
 
     @GetMapping
-    public List<RolMenu> getAll() {
+    public List<RolMenuEntity> getAll() {
         return service.getAll();
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<RolMenu> getById(@PathVariable Long id) {
+    public ResponseEntity<RolMenuEntity> getById(@PathVariable Long id) {
         return service.getById(id)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
     }
 
     @PostMapping
-    public RolMenu create(@RequestBody RolMenu rolMenu) {
+    public RolMenuEntity create(@RequestBody RolMenuEntity rolMenu) {
         return service.save(rolMenu);
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<RolMenu> update(@PathVariable Long id, @RequestBody RolMenu rolMenu) {
+    public ResponseEntity<RolMenuEntity> update(@PathVariable Long id, @RequestBody RolMenuEntity rolMenu) {
         return ResponseEntity.ok(service.update(id, rolMenu));
     }
 
+    /*
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> delete(@PathVariable Long id) {
         service.delete(id);
         return ResponseEntity.noContent().build();
     }
+   */
 }

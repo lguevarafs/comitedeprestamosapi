@@ -6,32 +6,30 @@ import lombok.Setter;
 import java.time.LocalDateTime;
 
 @Entity
-@Table(name = "opciones")
+@Table(name = "seguridadpersona")
 @Getter
 @Setter
-public class Opciones {
+public class SeguridadPersonaEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "ops_id")
+    @Column(name = "seg_id")
     private Long id;
 
-    @Column(name = "ops_id_padre", nullable = false)
-    private Long idPadre;
+    @ManyToOne
+    @JoinColumn(name = "seg_id_persona", nullable = false)
+    private PersonaEntity persona;
 
-    @Column(name = "ops_titulo", nullable = false, length = 200)
-    private String titulo;
+    @Column(name = "seg_password", nullable = false, length = 200)
+    private String password;
 
-    @Column(name = "ops_ruta", nullable = false, length = 200)
-    private String ruta;
-
-    @Column(name = "ops_crea", nullable = false)
+    @Column(name = "seg_crea", nullable = false)
     private LocalDateTime fechaCreacion;
 
-    @Column(name = "ops_modifica", nullable = false)
+    @Column(name = "seg_modifica", nullable = false)
     private LocalDateTime fechaModificacion;
 
-    @Column(name = "ops_activo")
+    @Column(name = "seg_activo")
     private Boolean activo;
 
     public Long getId() {
@@ -42,28 +40,20 @@ public class Opciones {
         this.id = id;
     }
 
-    public Long getIdPadre() {
-        return idPadre;
+    public PersonaEntity getPersona() {
+        return persona;
     }
 
-    public void setIdPadre(Long idPadre) {
-        this.idPadre = idPadre;
+    public void setPersona(PersonaEntity persona) {
+        this.persona = persona;
     }
 
-    public String getTitulo() {
-        return titulo;
+    public String getPassword() {
+        return password;
     }
 
-    public void setTitulo(String titulo) {
-        this.titulo = titulo;
-    }
-
-    public String getRuta() {
-        return ruta;
-    }
-
-    public void setRuta(String ruta) {
-        this.ruta = ruta;
+    public void setPassword(String password) {
+        this.password = password;
     }
 
     public LocalDateTime getFechaCreacion() {

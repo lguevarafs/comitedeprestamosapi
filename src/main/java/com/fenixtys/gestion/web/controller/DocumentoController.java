@@ -1,6 +1,6 @@
 package com.fenixtys.gestion.web.controller;
 
-import com.fenixtys.gestion.persistence.entity.Documento;
+import com.fenixtys.gestion.persistence.entity.DocumentoEntity;
 import com.fenixtys.gestion.persistence.service.DocumentoService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -18,30 +18,32 @@ public class DocumentoController {
     }
 
     @GetMapping
-    public List<Documento> getAll() {
+    public List<DocumentoEntity> getAll() {
         return service.getAll();
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Documento> getById(@PathVariable Long id) {
+    public ResponseEntity<DocumentoEntity> getById(@PathVariable Long id) {
         return service.getById(id)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
     }
 
     @PostMapping
-    public Documento create(@RequestBody Documento documento) {
+    public DocumentoEntity create(@RequestBody DocumentoEntity documento) {
         return service.save(documento);
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Documento> update(@PathVariable Long id, @RequestBody Documento documento) {
+    public ResponseEntity<DocumentoEntity> update(@PathVariable Long id, @RequestBody DocumentoEntity documento) {
         return ResponseEntity.ok(service.update(id, documento));
     }
 
+    /*
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> delete(@PathVariable Long id) {
         service.delete(id);
         return ResponseEntity.noContent().build();
     }
+    */
 }

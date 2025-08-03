@@ -3,35 +3,34 @@ package com.fenixtys.gestion.persistence.entity;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
-
 import java.time.LocalDateTime;
 
 @Entity
-@Table(name = "personarol")
+@Table(name = "rolmenu")
 @Getter
 @Setter
-public class PersonaRol {
+public class RolMenuEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "prl_id")
+    @Column(name = "rme_id")
     private Long id;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "prl_id_per", nullable = false)
-    private Persona persona;
+    @ManyToOne
+    @JoinColumn(name = "rme_id_men", nullable = false)
+    private OpcionesEntity menu;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "prl_id_rol", nullable = false)
-    private Dominio rol;
+    @ManyToOne
+    @JoinColumn(name = "rme_id_rol", nullable = false)
+    private DominioEntity rol;
 
-    @Column(name = "per_crea", nullable = false)
+    @Column(name = "rme_crea", nullable = false)
     private LocalDateTime fechaCreacion;
 
-    @Column(name = "per_modifica", nullable = false)
+    @Column(name = "rme_modifica", nullable = false)
     private LocalDateTime fechaModificacion;
 
-    @Column(name = "per_activo")
+    @Column(name = "rme_activo")
     private Boolean activo;
 
     public Long getId() {
@@ -42,19 +41,19 @@ public class PersonaRol {
         this.id = id;
     }
 
-    public Persona getPersona() {
-        return persona;
+    public OpcionesEntity getMenu() {
+        return menu;
     }
 
-    public void setPersona(Persona persona) {
-        this.persona = persona;
+    public void setMenu(OpcionesEntity menu) {
+        this.menu = menu;
     }
 
-    public Dominio getRol() {
+    public DominioEntity getRol() {
         return rol;
     }
 
-    public void setRol(Dominio rol) {
+    public void setRol(DominioEntity rol) {
         this.rol = rol;
     }
 

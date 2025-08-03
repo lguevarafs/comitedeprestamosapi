@@ -1,7 +1,7 @@
 package com.fenixtys.gestion.persistence.service;
 
 import com.fenixtys.gestion.persistence.crud.SeguridadPersonaCrudRepository;
-import com.fenixtys.gestion.persistence.entity.SeguridadPersona;
+import com.fenixtys.gestion.persistence.entity.SeguridadPersonaEntity;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -16,19 +16,19 @@ public class SeguridadPersonaService {
         this.repository = repository;
     }
 
-    public List<SeguridadPersona> getAll() {
+    public List<SeguridadPersonaEntity> getAll() {
         return repository.findAll();
     }
 
-    public Optional<SeguridadPersona> getById(Long id) {
+    public Optional<SeguridadPersonaEntity> getById(Long id) {
         return repository.findById(id);
     }
 
-    public SeguridadPersona save(SeguridadPersona seguridadPersona) {
+    public SeguridadPersonaEntity save(SeguridadPersonaEntity seguridadPersona) {
         return repository.save(seguridadPersona);
     }
 
-   public SeguridadPersona update(Long id, SeguridadPersona seguridadPersona) {
+   public SeguridadPersonaEntity update(Long id, SeguridadPersonaEntity seguridadPersona) {
     return repository.findById(id).map(existing -> {
         existing.setPassword(seguridadPersona.getPassword());  // Cambiado de setPassword a setClave
         existing.setActivo(seguridadPersona.getActivo());

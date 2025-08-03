@@ -1,7 +1,7 @@
 package com.fenixtys.gestion.persistence.service;
 
 import com.fenixtys.gestion.persistence.crud.OpcionesCrudRepository;
-import com.fenixtys.gestion.persistence.entity.Opciones;
+import com.fenixtys.gestion.persistence.entity.OpcionesEntity;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -16,19 +16,19 @@ public class OpcionesService {
         this.repository = repository;
     }
 
-    public List<Opciones> getAll() {
+    public List<OpcionesEntity> getAll() {
         return repository.findAll();
     }
 
-    public Optional<Opciones> getById(Long id) {
+    public Optional<OpcionesEntity> getById(Long id) {
         return repository.findById(id);
     }
 
-    public Opciones save(Opciones opciones) {
+    public OpcionesEntity save(OpcionesEntity opciones) {
         return repository.save(opciones);
     }
 
-    public Opciones update(Long id, Opciones opciones) {
+    public OpcionesEntity update(Long id, OpcionesEntity opciones) {
         return repository.findById(id).map(existing -> {
             existing.setTitulo(opciones.getTitulo());
             existing.setRuta(opciones.getRuta());

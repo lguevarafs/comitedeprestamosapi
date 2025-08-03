@@ -6,31 +6,32 @@ import lombok.Setter;
 import java.time.LocalDateTime;
 
 @Entity
-@Table(name = "rolmenu")
+@Table(name = "opciones")
 @Getter
 @Setter
-public class RolMenu {
+public class OpcionesEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "rme_id")
+    @Column(name = "ops_id")
     private Long id;
 
-    @ManyToOne
-    @JoinColumn(name = "rme_id_men", nullable = false)
-    private Opciones menu;
+    @Column(name = "ops_id_padre", nullable = false)
+    private Long idPadre;
 
-    @ManyToOne
-    @JoinColumn(name = "rme_id_rol", nullable = false)
-    private Dominio rol;
+    @Column(name = "ops_titulo", nullable = false, length = 200)
+    private String titulo;
 
-    @Column(name = "rme_crea", nullable = false)
+    @Column(name = "ops_ruta", nullable = false, length = 200)
+    private String ruta;
+
+    @Column(name = "ops_crea", nullable = false)
     private LocalDateTime fechaCreacion;
 
-    @Column(name = "rme_modifica", nullable = false)
+    @Column(name = "ops_modifica", nullable = false)
     private LocalDateTime fechaModificacion;
 
-    @Column(name = "rme_activo")
+    @Column(name = "ops_activo")
     private Boolean activo;
 
     public Long getId() {
@@ -41,20 +42,28 @@ public class RolMenu {
         this.id = id;
     }
 
-    public Opciones getMenu() {
-        return menu;
+    public Long getIdPadre() {
+        return idPadre;
     }
 
-    public void setMenu(Opciones menu) {
-        this.menu = menu;
+    public void setIdPadre(Long idPadre) {
+        this.idPadre = idPadre;
     }
 
-    public Dominio getRol() {
-        return rol;
+    public String getTitulo() {
+        return titulo;
     }
 
-    public void setRol(Dominio rol) {
-        this.rol = rol;
+    public void setTitulo(String titulo) {
+        this.titulo = titulo;
+    }
+
+    public String getRuta() {
+        return ruta;
+    }
+
+    public void setRuta(String ruta) {
+        this.ruta = ruta;
     }
 
     public LocalDateTime getFechaCreacion() {

@@ -3,32 +3,35 @@ package com.fenixtys.gestion.persistence.entity;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
+
 import java.time.LocalDateTime;
 
 @Entity
-@Table(name = "dominio")
+@Table(name = "proyectopersona")
 @Getter
 @Setter
-public class Dominio {
+public class ProyectoPersonaEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "dom_id")
+    @Column(name = "prp_id")
     private Long id;
 
-    @Column(name = "dom_agrupador", nullable = false, length = 120)
-    private String agrupador;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "prp_per_id", nullable = false)
+    private PersonaEntity persona;
 
-    @Column(name = "dom_valor", nullable = false, length = 200)
-    private String valor;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "prp_pry_id", nullable = false)
+    private ProyectoEntity proyecto;
 
-    @Column(name = "dom_crea", nullable = false)
+    @Column(name = "prp_crea", nullable = false)
     private LocalDateTime fechaCreacion;
 
-    @Column(name = "dom_modifica", nullable = false)
+    @Column(name = "prp_modifica", nullable = false)
     private LocalDateTime fechaModificacion;
 
-    @Column(name = "dom_activo")
+    @Column(name = "prp_activo")
     private Boolean activo;
 
     public Long getId() {
@@ -39,20 +42,20 @@ public class Dominio {
         this.id = id;
     }
 
-    public String getAgrupador() {
-        return agrupador;
+    public PersonaEntity getPersona() {
+        return persona;
     }
 
-    public void setAgrupador(String agrupador) {
-        this.agrupador = agrupador;
+    public void setPersona(PersonaEntity persona) {
+        this.persona = persona;
     }
 
-    public String getValor() {
-        return valor;
+    public ProyectoEntity getProyecto() {
+        return proyecto;
     }
 
-    public void setValor(String valor) {
-        this.valor = valor;
+    public void setProyecto(ProyectoEntity proyecto) {
+        this.proyecto = proyecto;
     }
 
     public LocalDateTime getFechaCreacion() {

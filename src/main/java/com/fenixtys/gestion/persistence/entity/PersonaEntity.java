@@ -11,7 +11,7 @@ import java.util.List;
 @Table(name = "persona")
 @Getter
 @Setter
-public class Persona {
+public class PersonaEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -26,7 +26,7 @@ public class Persona {
 
     @ManyToOne
     @JoinColumn(name = "per_tipodocumento", nullable = false)
-    private Dominio tipoDocumento;
+    private DominioEntity tipoDocumento;
 
     @Column(name = "per_numerodocumento", nullable = false)
     private Long numeroDocumento;
@@ -45,7 +45,7 @@ public class Persona {
 
     // Relación uno a muchos con SeguridadPersona
     @OneToMany(mappedBy = "persona")
-    private List<SeguridadPersona> seguridades;
+    private List<SeguridadPersonaEntity> seguridades;
 
     public Long getId() {
         return id;
@@ -71,11 +71,11 @@ public class Persona {
         this.apellidos = apellidos;
     }
 
-    public Dominio getTipoDocumento() {
+    public DominioEntity getTipoDocumento() {
         return tipoDocumento;
     }
 
-    public void setTipoDocumento(Dominio tipoDocumento) {
+    public void setTipoDocumento(DominioEntity tipoDocumento) {
         this.tipoDocumento = tipoDocumento;
     }
 
@@ -119,11 +119,11 @@ public class Persona {
         this.activo = activo;
     }
 
-    public List<SeguridadPersona> getSeguridades() {
+    public List<SeguridadPersonaEntity> getSeguridades() {
         return seguridades;
     }
 
-    public void setSeguridades(List<SeguridadPersona> seguridades) {
+    public void setSeguridades(List<SeguridadPersonaEntity> seguridades) {
         this.seguridades = seguridades;
     }
     

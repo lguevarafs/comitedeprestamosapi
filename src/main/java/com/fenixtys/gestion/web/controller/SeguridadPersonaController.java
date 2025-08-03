@@ -1,6 +1,6 @@
 package com.fenixtys.gestion.web.controller;
 
-import com.fenixtys.gestion.persistence.entity.SeguridadPersona;
+import com.fenixtys.gestion.persistence.entity.SeguridadPersonaEntity;
 import com.fenixtys.gestion.persistence.service.SeguridadPersonaService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -18,30 +18,32 @@ public class SeguridadPersonaController {
     }
 
     @GetMapping
-    public List<SeguridadPersona> getAll() {
+    public List<SeguridadPersonaEntity> getAll() {
         return service.getAll();
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<SeguridadPersona> getById(@PathVariable Long id) {
+    public ResponseEntity<SeguridadPersonaEntity> getById(@PathVariable Long id) {
         return service.getById(id)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
     }
 
     @PostMapping
-    public SeguridadPersona create(@RequestBody SeguridadPersona seguridadPersona) {
+    public SeguridadPersonaEntity create(@RequestBody SeguridadPersonaEntity seguridadPersona) {
         return service.save(seguridadPersona);
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<SeguridadPersona> update(@PathVariable Long id, @RequestBody SeguridadPersona seguridadPersona) {
+    public ResponseEntity<SeguridadPersonaEntity> update(@PathVariable Long id, @RequestBody SeguridadPersonaEntity seguridadPersona) {
         return ResponseEntity.ok(service.update(id, seguridadPersona));
     }
-
+/*
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> delete(@PathVariable Long id) {
         service.delete(id);
         return ResponseEntity.noContent().build();
     }
+*/
+    
 }
