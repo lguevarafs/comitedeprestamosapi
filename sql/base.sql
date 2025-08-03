@@ -69,6 +69,12 @@ insert into dominio(dom_agrupador,dom_valor) values ('accionfichero','Actualiza'
 insert into dominio(dom_agrupador,dom_valor) values ('accionfichero','Consulta');
 
 
+insert into dominio(dom_agrupador,dom_valor) values ('flujoaprobacion','Cargado');
+insert into dominio(dom_agrupador,dom_valor) values ('flujoaprobacion','Validado');
+insert into dominio(dom_agrupador,dom_valor) values ('flujoaprobacion','Rechazo');
+
+
+
 
 
 
@@ -315,6 +321,39 @@ CREATE TABLE seguimiento (
     CONSTRAINT fk_seguimiento_persona FOREIGN KEY (seg_per_id) REFERENCES persona(per_id),
     CONSTRAINT fk_seguimiento_documento FOREIGN KEY (seg_doc_id) REFERENCES documento(doc_id),
     CONSTRAINT pk_seguimiento PRIMARY KEY (seg_id)
+);
+
+-- Índices para optimización de búsquedas
+CREATE INDEX idx_seguimiento_per_doc ON seguimiento (seg_doc_id, seg_per_id);
+CREATE INDEX idx_seguimiento_persona ON seguimiento (seg_per_id);
+
+-- Documentación de la tabla
+COMMENT ON TABLE seguimiento IS 'Tabla que almacena el historial de seguimiento de documentos por persona, permitiendo registrar acciones y estados relacionados.';
+
+-- Documentación de cada columna
+COMMENT ON COLUMN seguimiento.seg_id IS 'Identificador único del registro de seguimiento (autoincremental).';
+COMMENT ON COLUMN seguimiento.seg_tipo IS 'Tipo de seguimiento, referenciado desde la tabla dominio.';
+COMMENT ON COLUMN seguimiento.seg_doc_id IS 'Documento asociado al seguimiento (FK hacia documento.doc_id).';
+COMMENT ON COLUMN seguimiento.seg_per_id IS 'Persona que realiza o recibe el seguimiento (FK hacia persona.per_id).';
+COMMENT ON COLUMN seguimiento.seg_crea IS 'Fecha y hora de creación del registro.';
+COMMENT ON COLUMN seguimiento.seg_modifica IS 'Fecha y hora de última modificación del registro.';
+COMMENT ON COLUMN seguimiento.seg_activo IS 'Estado del seguimiento: TRUE (activo) o FALSE (inactivo).';
+
+
+
+-- Crear tabla flujo de trabajo
+CREATE TABLE flujoaprobacion ( 
+    fab_id        bigint DEFAULT nextval('seq_seguimiento'::regclass) NOT NULL,
+    fab_estado    bigint NOT NULL,
+    fab_doc_id    bigint NOT NULL,
+    fab_per_id    bigint NOT NULL,
+    fab_crea      timestamp DEFAULT now() NOT NULL,
+    fab_modifica  timestamp DEFAULT now() NOT NULL,
+    fab_activo    boolean DEFAULT true,
+    CONSTRAINT fk_seguimiento_dominio_flujoaprobacion FOREIGN KEY (fab_estado) REFERENCES dominio(dom_id),
+    CONSTRAINT fk_seguimiento_persona FOREIGN KEY (fab_per_id) REFERENCES persona(per_id),
+    CONSTRAINT fk_seguimiento_documento FOREIGN KEY (fab_doc_id) REFERENCES documento(doc_id),
+    CONSTRAINT pk_seguimiento PRIMARY KEY (fab_id)
 );
 
 -- Índices para optimización de búsquedas
