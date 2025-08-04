@@ -74,6 +74,122 @@ insert into dominio(dom_agrupador,dom_valor) values ('flujoaprobacion','Validado
 insert into dominio(dom_agrupador,dom_valor) values ('flujoaprobacion','Rechazo');
 
 
+insert into dominio(dom_agrupador,dom_valor) values ('responsableSeguimientoMRA_OPIAC','MRA');
+insert into dominio(dom_agrupador,dom_valor) values ('responsableSeguimientoMRA_OPIAC','PLANEACIÓN');
+insert into dominio(dom_agrupador,dom_valor) values ('responsableSeguimientoMRA_OPIAC','TENURE FACILITY');
+insert into dominio(dom_agrupador,dom_valor) values ('responsableSeguimientoMRA_OPIAC','Varios');
+insert into dominio(dom_agrupador,dom_valor) values ('responsableSeguimientoMRA_OPIAC','MADRE TIERRA');
+
+
+insert into dominio(dom_agrupador,dom_valor) values ('EntidadCompetenteGeneral','Ministerio del Interior');
+insert into dominio(dom_agrupador,dom_valor) values ('EntidadCompetenteGeneral','Ministerio de Relaciones Exteriores');
+insert into dominio(dom_agrupador,dom_valor) values ('EntidadCompetenteGeneral','Ministerio de Hacienda y Crédito Público');
+insert into dominio(dom_agrupador,dom_valor) values ('EntidadCompetenteGeneral','Ministerio de Justicia y del Derecho');
+insert into dominio(dom_agrupador,dom_valor) values ('EntidadCompetenteGeneral','Ministerio de Defensa Nacional');
+insert into dominio(dom_agrupador,dom_valor) values ('EntidadCompetenteGeneral','Ministerio de Agricultura y Desarrollo Rural');
+insert into dominio(dom_agrupador,dom_valor) values ('EntidadCompetenteGeneral','Ministerio de Salud y Protección Social');
+insert into dominio(dom_agrupador,dom_valor) values ('EntidadCompetenteGeneral','Ministerio de Trabajo');
+insert into dominio(dom_agrupador,dom_valor) values ('EntidadCompetenteGeneral','Ministerio de Minas y Energía');
+insert into dominio(dom_agrupador,dom_valor) values ('EntidadCompetenteGeneral','Ministerio de Comercio, Industria y Turismo');
+insert into dominio(dom_agrupador,dom_valor) values ('EntidadCompetenteGeneral','Ministerio de Educación Nacional');
+insert into dominio(dom_agrupador,dom_valor) values ('EntidadCompetenteGeneral','Ministerio de Ambiente y Desarrollo Sostenible');
+insert into dominio(dom_agrupador,dom_valor) values ('EntidadCompetenteGeneral','Ministerio de Vivienda, Ciudad y Territorio');
+insert into dominio(dom_agrupador,dom_valor) values ('EntidadCompetenteGeneral','Ministerio de Tecnologías de la Información y las Comunicaciones');
+insert into dominio(dom_agrupador,dom_valor) values ('EntidadCompetenteGeneral','Ministerio de Transporte');
+insert into dominio(dom_agrupador,dom_valor) values ('EntidadCompetenteGeneral','Ministerio de Cultura');
+insert into dominio(dom_agrupador,dom_valor) values ('EntidadCompetenteGeneral','Ministerio de Ciencia, Tecnología e Innovación');
+insert into dominio(dom_agrupador,dom_valor) values ('EntidadCompetenteGeneral','Ministerio del Deporte');
+insert into dominio(dom_agrupador,dom_valor) values ('EntidadCompetenteGeneral','Ministerio de Igualdad y Equidad');
+insert into dominio(dom_agrupador,dom_valor) values ('EntidadCompetenteGeneral','Departamento Administrativo de la Presidencia de la República');
+insert into dominio(dom_agrupador,dom_valor) values ('EntidadCompetenteGeneral','Departamento Nacional de Planeación');
+insert into dominio(dom_agrupador,dom_valor) values ('EntidadCompetenteGeneral','Departamento Administrativo de la Función Pública');
+insert into dominio(dom_agrupador,dom_valor) values ('EntidadCompetenteGeneral','Departamento Administrativo para la Prosperidad Social');
+insert into dominio(dom_agrupador,dom_valor) values ('EntidadCompetenteGeneral','Dirección Nacional de Inteligencia');
+insert into dominio(dom_agrupador,dom_valor) values ('EntidadCompetenteGeneral','Departamento Administrativo Nacional de Estadística ');
+insert into dominio(dom_agrupador,dom_valor) values ('EntidadCompetenteGeneral','SENA');
+insert into dominio(dom_agrupador,dom_valor) values ('EntidadCompetenteGeneral','IPSE');
+insert into dominio(dom_agrupador,dom_valor) values ('EntidadCompetenteGeneral','ESAP');
+insert into dominio(dom_agrupador,dom_valor) values ('EntidadCompetenteGeneral','ICBF');
+insert into dominio(dom_agrupador,dom_valor) values ('EntidadCompetenteGeneral','IGAC');
+insert into dominio(dom_agrupador,dom_valor) values ('EntidadCompetenteGeneral','UNP');
+insert into dominio(dom_agrupador,dom_valor) values ('EntidadCompetenteGeneral','Migración Colombia');
+insert into dominio(dom_agrupador,dom_valor) values ('EntidadCompetenteGeneral','URT');
+insert into dominio(dom_agrupador,dom_valor) values ('EntidadCompetenteGeneral','UNGRD');
+insert into dominio(dom_agrupador,dom_valor) values ('EntidadCompetenteGeneral','ART');
+insert into dominio(dom_agrupador,dom_valor) values ('EntidadCompetenteGeneral','UBPD');
+insert into dominio(dom_agrupador,dom_valor) values ('EntidadCompetenteGeneral','UARIV');
+insert into dominio(dom_agrupador,dom_valor) values ('EntidadCompetenteGeneral','ADR');
+insert into dominio(dom_agrupador,dom_valor) values ('EntidadCompetenteGeneral','ANT');
+insert into dominio(dom_agrupador,dom_valor) values ('EntidadCompetenteGeneral','ANM');
+insert into dominio(dom_agrupador,dom_valor) values ('EntidadCompetenteGeneral','ANH');
+insert into dominio(dom_agrupador,dom_valor) values ('EntidadCompetenteGeneral','SINCHI');
+insert into dominio(dom_agrupador,dom_valor) values ('EntidadCompetenteGeneral','Instituto Humboldt');
+insert into dominio(dom_agrupador,dom_valor) values ('EntidadCompetenteGeneral','Defensoría del Pueblo');
+insert into dominio(dom_agrupador,dom_valor) values ('EntidadCompetenteGeneral','Visión Amazonía');
+insert into dominio(dom_agrupador,dom_valor) values ('EntidadCompetenteGeneral','CDA');
+insert into dominio(dom_agrupador,dom_valor) values ('EntidadCompetenteGeneral','Procuraduría General de la Nación');
+insert into dominio(dom_agrupador,dom_valor) values ('EntidadCompetenteGeneral','Corpoamazonía');
+insert into dominio(dom_agrupador,dom_valor) values ('EntidadCompetenteGeneral','OPIAC');
+insert into dominio(dom_agrupador,dom_valor) values ('EntidadCompetenteGeneral','Gobernación');
+insert into dominio(dom_agrupador,dom_valor) values ('EntidadCompetenteGeneral','MRA');
+insert into dominio(dom_agrupador,dom_valor) values ('EntidadCompetenteGeneral','Varios');
+insert into dominio(dom_agrupador,dom_valor) values ('EntidadCompetenteGeneral','Otros');
+
+insert into dominio(dom_agrupador,dom_valor) values ('CoordinacionCompetenteOPIAC','Coordinación competente');
+insert into dominio(dom_agrupador,dom_valor) values ('CoordinacionCompetenteOPIAC','Coordinación General');
+insert into dominio(dom_agrupador,dom_valor) values ('CoordinacionCompetenteOPIAC','Coordinación General - Patricia');
+insert into dominio(dom_agrupador,dom_valor) values ('CoordinacionCompetenteOPIAC','Economías propias');
+insert into dominio(dom_agrupador,dom_valor) values ('CoordinacionCompetenteOPIAC','Coordinación de Educación');
+insert into dominio(dom_agrupador,dom_valor) values ('CoordinacionCompetenteOPIAC','Coordinación de Mujer, Niñez y Familia');
+insert into dominio(dom_agrupador,dom_valor) values ('CoordinacionCompetenteOPIAC','Coordinación de Derechos humanos y paz');
+insert into dominio(dom_agrupador,dom_valor) values ('CoordinacionCompetenteOPIAC','Coordinación de salud y medicina tradicional');
+insert into dominio(dom_agrupador,dom_valor) values ('CoordinacionCompetenteOPIAC','Coordinación de cultura, recreación y deportes');
+insert into dominio(dom_agrupador,dom_valor) values ('CoordinacionCompetenteOPIAC','Coordinación de Territorio, Medio Ambiente y Cambio Climático');
+insert into dominio(dom_agrupador,dom_valor) values ('CoordinacionCompetenteOPIAC','MRA');
+insert into dominio(dom_agrupador,dom_valor) values ('CoordinacionCompetenteOPIAC','Secretaría general');
+insert into dominio(dom_agrupador,dom_valor) values ('CoordinacionCompetenteOPIAC','SIG');
+insert into dominio(dom_agrupador,dom_valor) values ('CoordinacionCompetenteOPIAC','Coordinación de juventud');
+
+insert into dominio(dom_agrupador,dom_valor) values ('EstadoDelAcuerdoOPIAC','Sin información');  -- Morado
+insert into dominio(dom_agrupador,dom_valor) values ('EstadoDelAcuerdoOPIAC','En Gestión');  -- Verde Claro
+insert into dominio(dom_agrupador,dom_valor) values ('EstadoDelAcuerdoOPIAC','Pendiente'); -- Azul Claro
+insert into dominio(dom_agrupador,dom_valor) values ('EstadoDelAcuerdoOPIAC','Incumplido'); -- Rojo
+insert into dominio(dom_agrupador,dom_valor) values ('EstadoDelAcuerdoOPIAC','Cumplido Parcialmente'); -- Blanco
+insert into dominio(dom_agrupador,dom_valor) values ('EstadoDelAcuerdoOPIAC','Cumplido'); --  Verde Fuerte
+insert into dominio(dom_agrupador,dom_valor) values ('EstadoDelAcuerdoOPIAC','No aplica');   -- Blanco
+
+
+
+insert into dominio(dom_agrupador,dom_valor) values ('TemaOPIAC','Ambiental');
+insert into dominio(dom_agrupador,dom_valor) values ('TemaOPIAC','Minería');
+insert into dominio(dom_agrupador,dom_valor) values ('TemaOPIAC','DDHH');
+insert into dominio(dom_agrupador,dom_valor) values ('TemaOPIAC','Posconflicto');
+insert into dominio(dom_agrupador,dom_valor) values ('TemaOPIAC','Gobierno Propio');
+insert into dominio(dom_agrupador,dom_valor) values ('TemaOPIAC','Territorio');
+insert into dominio(dom_agrupador,dom_valor) values ('TemaOPIAC','Sostenibilidad Financiera');
+insert into dominio(dom_agrupador,dom_valor) values ('TemaOPIAC','PIACI-PI en estado Natural');
+insert into dominio(dom_agrupador,dom_valor) values ('TemaOPIAC','Comunicación');
+insert into dominio(dom_agrupador,dom_valor) values ('TemaOPIAC','Infraestructura ');
+insert into dominio(dom_agrupador,dom_valor) values ('TemaOPIAC','Cultura');
+insert into dominio(dom_agrupador,dom_valor) values ('TemaOPIAC','Educación');
+insert into dominio(dom_agrupador,dom_valor) values ('TemaOPIAC','Salud');
+insert into dominio(dom_agrupador,dom_valor) values ('TemaOPIAC','Niñez');
+insert into dominio(dom_agrupador,dom_valor) values ('TemaOPIAC','Sistemas de Conocimiento - Gobierno Propio');
+insert into dominio(dom_agrupador,dom_valor) values ('TemaOPIAC','Políticas Públicas Amazónicas');
+insert into dominio(dom_agrupador,dom_valor) values ('TemaOPIAC','Mujer');
+insert into dominio(dom_agrupador,dom_valor) values ('TemaOPIAC','Juventud');
+insert into dominio(dom_agrupador,dom_valor) values ('TemaOPIAC','Fortalecimiento MRA');
+insert into dominio(dom_agrupador,dom_valor) values ('TemaOPIAC','Justicia');
+insert into dominio(dom_agrupador,dom_valor) values ('TemaOPIAC','Transporte');
+insert into dominio(dom_agrupador,dom_valor) values ('TemaOPIAC','Agenda internacional');
+insert into dominio(dom_agrupador,dom_valor) values ('TemaOPIAC','Otros');
+insert into dominio(dom_agrupador,dom_valor) values ('TemaOPIAC','Varios');
+
+
+
+
+
+
 
 
 
@@ -218,13 +334,25 @@ COMMENT ON COLUMN rolmenu.rme_activo IS 'Estado de la relación: TRUE (activa) o
 
 CREATE SEQUENCE seq_proyecto START WITH 1 INCREMENT BY 1;
 
+
 CREATE  TABLE proyecto ( 
 	pry_id               bigint DEFAULT nextval('seq_proyecto'::regclass) NOT NULL  ,
 	pry_padre            bigint DEFAULT 0, 
-	pry_nombres          varchar(520) not null    ,
+	pry_nombres          varchar(520) not null,
+    pry_entidad_competente_general bigint NOT NULL,
+    pry_responsable_seguiimento bigint NOT NULL,
+    pry_ciudad character varying(250) NOT NULL,
+    pry_eje_tema character varying(512) NOT NULL,
+    pry_entidad_competente_detallado character varying(1000),
+    pry_coordinacion bigint NOT NULL,
+    pry_valorpresupuestal money DEFAULT 0,	
+	pry_fecha            timestamp DEFAULT now() NOT NULL  , 
 	pry_crea             timestamp DEFAULT now() NOT NULL  ,
 	pry_modifica         timestamp DEFAULT now() NOT NULL  ,
 	pry_activo           boolean DEFAULT true,   	
+	CONSTRAINT fk_proyecto_entidad_competente_general FOREIGN KEY ( pry_entidad_competente_general ) REFERENCES dominio( dom_id ), 
+	CONSTRAINT fk_proyecto_responsable_seguiimento FOREIGN KEY ( pry_responsable_seguiimento ) REFERENCES dominio( dom_id ), 
+	CONSTRAINT fk_proyecto_coordinacion FOREIGN KEY ( pry_coordinacion ) REFERENCES dominio( dom_id ), 
 	CONSTRAINT pk_proyecto PRIMARY KEY ( pry_id )
  );
 
@@ -239,8 +367,57 @@ COMMENT ON COLUMN proyecto.pry_padre IS 'Identificador del proyecto padre. Si es
 COMMENT ON COLUMN proyecto.pry_nombres IS 'Nombre del proyecto. Es único en el sistema.';
 COMMENT ON COLUMN proyecto.pry_crea IS 'Fecha y hora de creación del registro.';
 COMMENT ON COLUMN proyecto.pry_modifica IS 'Fecha y hora de última modificación del registro.';
+COMMENT ON COLUMN proyecto.pry_entidad_competente_general IS 'Identificador del dominio EntidadCompetenteGeneral.';
+COMMENT ON COLUMN proyecto.pry_responsable_seguiimento IS 'Identificador  del dominio responsableSeguimientoMRA_OPIAC.';
+COMMENT ON COLUMN proyecto.pry_ciudad IS 'La ciudad del proyecto.';
+COMMENT ON COLUMN proyecto.pry_eje_tema IS 'Ejedel tema.';
+COMMENT ON COLUMN proyecto.pry_entidad_competente_detallado IS 'Detalle en texto asociado a la entidad competente.';
+COMMENT ON COLUMN proyecto.pry_coordinacion IS 'Identificador  del dominio CoordinacionCompetenteOPIAC.';
+COMMENT ON COLUMN proyecto.pry_valorpresupuestal IS 'Valor presupuestal del proyecto.';
+COMMENT ON COLUMN proyecto.pry_fecha IS 'Fecha del proyecto.';
 COMMENT ON COLUMN proyecto.pry_activo IS 'Estado del proyecto: TRUE (activo) o FALSE (inactivo).';
 
+
+
+
+CREATE SEQUENCE seq_proyectoseguimineto START WITH 1 INCREMENT BY 1;
+
+CREATE  TABLE proyectoseguimineto ( 
+	prs_id               bigint DEFAULT nextval('seq_proyectoseguimineto'::regclass) NOT NULL  ,
+	prs_per_id           bigint not null, 
+	prs_pry_id           bigint not null, 
+	prs_recogePND        character varying(2500),
+	prs_espertinte       bigint,
+	prs_indicadores      character varying(2500),
+	prs_estadoobservaciones      character varying(2500),
+	prs_usopresupuestal money DEFAULT 0,	
+	prs_crea             timestamp DEFAULT now() NOT NULL  ,
+	prs_modifica         timestamp DEFAULT now() NOT NULL  ,
+	prp_activo           boolean DEFAULT true,   	
+	CONSTRAINT fk_proyectoseguimineto_persona FOREIGN KEY ( prs_per_id ) REFERENCES persona( per_id ),
+	CONSTRAINT fk_proyectoseguimineto_proyecto FOREIGN KEY ( prs_pry_id ) REFERENCES proyecto( pry_id ),
+	CONSTRAINT fk_proyectoseguimineto_espertinte FOREIGN KEY ( prs_espertinte ) REFERENCES dominio( dom_id ), 
+	CONSTRAINT pk_proyectoseguimineto PRIMARY KEY ( prs_id )
+ );
+
+CREATE INDEX idx_proyectoseguimineto_proyectopersona ON proyectoseguimineto (prs_per_id,prs_pry_id);
+CREATE INDEX idx_proyectoseguimineto_proyecto ON proyectoseguimineto (prs_pry_id);
+
+
+-- Documentación de la tabla
+COMMENT ON TABLE proyectoseguimineto IS 'Tabla que almacena los seguiminto de proyectos gestionados en el sistema. ';
+
+-- Documentación de cada columna
+COMMENT ON COLUMN proyectoseguimineto.prs_id IS 'Identificador único del proyectoseguimineto (autoincremental).';
+COMMENT ON COLUMN proyectoseguimineto.prs_per_id IS 'Identificador del proyectoseguimineto padre. Si es 0, el proyectoseguimineto no tiene padre.';
+COMMENT ON COLUMN proyectoseguimineto.prs_estadoobservaciones IS 'Nombre del proyectoseguimineto. Es único en el sistema.';
+COMMENT ON COLUMN proyectoseguimineto.prs_crea IS 'Fecha y hora de creación del registro.';
+COMMENT ON COLUMN proyectoseguimineto.prs_modifica IS 'Fecha y hora de última modificación del registro.';
+-- COMMENT ON COLUMN proyectoseguimineto.prs_entidad_competente_general IS 'Identificador del dominio EntidadCompetenteGeneral.';
+-- COMMENT ON COLUMN proyectoseguimineto.prs_responsable_seguiimento IS 'Identificador  del dominio responsableSeguimientoMRA_OPIAC.';
+-- COMMENT ON COLUMN proyectoseguimineto.prs_ciudad IS 'La ciudad del proyectoseguimineto.';
+-- COMMENT ON COLUMN proyectoseguimineto.prs_eje_tema IS 'Ejedel tema.';
+-- COMMENT ON COLUMN proyectoseguimineto.prs_entidad_competente_detallado IS 'Detalle en texto asociado a la entidad competente.';
 
 
 CREATE SEQUENCE seq_proyectopersona START WITH 1 INCREMENT BY 1;
@@ -278,7 +455,7 @@ CREATE  TABLE documento (
 	doc_id               bigint DEFAULT nextval('seq_docmento'::regclass) NOT NULL  ,
 	doc_tipo             bigint  not null,
 	doc_pry_id           bigint  not null,
-	doc_descripcion      varchar(1000) not null   ,
+	doc_descripcion      varchar(1000) not null,
 	doc_texto            TEXT,
 	doc_crea             timestamp DEFAULT now() NOT NULL  ,
 	doc_modifica         timestamp DEFAULT now() NOT NULL  ,
@@ -341,33 +518,41 @@ COMMENT ON COLUMN seguimiento.seg_activo IS 'Estado del seguimiento: TRUE (activ
 
 
 
+-- Crear secuencia para ID de seguimiento
+CREATE SEQUENCE seq_flujoaprobacion START WITH 1 INCREMENT BY 1;
+
+
+
 -- Crear tabla flujo de trabajo
 CREATE TABLE flujoaprobacion ( 
-    fab_id        bigint DEFAULT nextval('seq_seguimiento'::regclass) NOT NULL,
+    fab_id        bigint DEFAULT nextval('seq_flujoaprobacion'::regclass) NOT NULL,
     fab_estado    bigint NOT NULL,
     fab_doc_id    bigint NOT NULL,
     fab_per_id    bigint NOT NULL,
+	fab_observacion      varchar(1000) default '',
     fab_crea      timestamp DEFAULT now() NOT NULL,
     fab_modifica  timestamp DEFAULT now() NOT NULL,
     fab_activo    boolean DEFAULT true,
-    CONSTRAINT fk_seguimiento_dominio_flujoaprobacion FOREIGN KEY (fab_estado) REFERENCES dominio(dom_id),
-    CONSTRAINT fk_seguimiento_persona FOREIGN KEY (fab_per_id) REFERENCES persona(per_id),
-    CONSTRAINT fk_seguimiento_documento FOREIGN KEY (fab_doc_id) REFERENCES documento(doc_id),
-    CONSTRAINT pk_seguimiento PRIMARY KEY (fab_id)
+    CONSTRAINT fk_flujoaprobacion_dominio_flujoaprobacion FOREIGN KEY (fab_estado) REFERENCES dominio(dom_id),
+    CONSTRAINT fk_flujoaprobacion_persona FOREIGN KEY (fab_per_id) REFERENCES persona(per_id),
+    CONSTRAINT fk_flujoaprobacion_documento FOREIGN KEY (fab_doc_id) REFERENCES documento(doc_id),
+    CONSTRAINT pk_flujoaprobacion PRIMARY KEY (fab_id)
 );
 
 -- Índices para optimización de búsquedas
-CREATE INDEX idx_seguimiento_per_doc ON seguimiento (seg_doc_id, seg_per_id);
-CREATE INDEX idx_seguimiento_persona ON seguimiento (seg_per_id);
+CREATE INDEX idx_flujoaprobacion_per_doc ON flujoaprobacion (fab_doc_id, fab_per_id);
+CREATE INDEX idx_flujoaprobacion_persona ON flujoaprobacion (fab_per_id);
+CREATE INDEX idx_flujoaprobacion_doc ON flujoaprobacion (fab_doc_id);
 
 -- Documentación de la tabla
-COMMENT ON TABLE seguimiento IS 'Tabla que almacena el historial de seguimiento de documentos por persona, permitiendo registrar acciones y estados relacionados.';
+COMMENT ON TABLE flujoaprobacion IS 'Tabla que almacena el historial y flujo de aprobaciones de documentos por persona, permitiendo registrar el estados dentro del relacionados.';
 
 -- Documentación de cada columna
-COMMENT ON COLUMN seguimiento.seg_id IS 'Identificador único del registro de seguimiento (autoincremental).';
-COMMENT ON COLUMN seguimiento.seg_tipo IS 'Tipo de seguimiento, referenciado desde la tabla dominio.';
-COMMENT ON COLUMN seguimiento.seg_doc_id IS 'Documento asociado al seguimiento (FK hacia documento.doc_id).';
-COMMENT ON COLUMN seguimiento.seg_per_id IS 'Persona que realiza o recibe el seguimiento (FK hacia persona.per_id).';
-COMMENT ON COLUMN seguimiento.seg_crea IS 'Fecha y hora de creación del registro.';
-COMMENT ON COLUMN seguimiento.seg_modifica IS 'Fecha y hora de última modificación del registro.';
-COMMENT ON COLUMN seguimiento.seg_activo IS 'Estado del seguimiento: TRUE (activo) o FALSE (inactivo).';
+COMMENT ON COLUMN flujoaprobacion.fab_id IS 'Identificador único del registro de seguimiento (autoincremental).';
+COMMENT ON COLUMN flujoaprobacion.fab_estado IS 'Tipo de seguimiento, referenciado desde la tabla dominio.';
+COMMENT ON COLUMN flujoaprobacion.fab_doc_id IS 'Documento asociado al seguimiento (FK hacia documento.doc_id).';
+COMMENT ON COLUMN flujoaprobacion.fab_per_id IS 'Persona que realiza o recibe el seguimiento (FK hacia persona.per_id).';
+COMMENT ON COLUMN flujoaprobacion.fab_observacion IS 'La obserbacion que justifica el estado en el flujo.';
+COMMENT ON COLUMN flujoaprobacion.fab_crea IS 'Fecha y hora de creación del registro.';
+COMMENT ON COLUMN flujoaprobacion.fab_modifica IS 'Fecha y hora de última modificación del registro.';
+COMMENT ON COLUMN flujoaprobacion.fab_activo IS 'Estado del seguimiento: TRUE (activo) o FALSE (inactivo).';

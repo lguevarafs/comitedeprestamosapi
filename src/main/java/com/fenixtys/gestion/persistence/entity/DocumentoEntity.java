@@ -38,7 +38,8 @@ public class DocumentoEntity {
 
     @Column(name = "doc_activo")
     private Boolean activo;
-
+    
+    
     public Long getId() {
         return id;
     }
