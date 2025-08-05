@@ -40,4 +40,8 @@ public class DominioService {
     public void delete(Long id) {
         repository.deleteById(id);
     }
+    
+    public List<DominioEntity> buscarPorAgrupador(String agrupador) {
+        return repository.findByAgrupador(agrupador);
+    }
 }
