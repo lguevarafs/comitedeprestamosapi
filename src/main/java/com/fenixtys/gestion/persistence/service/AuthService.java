@@ -13,7 +13,9 @@ import com.fenixtys.gestion.persistence.repository.PersonaRolRepository;
 import com.fenixtys.gestion.persistence.repository.SeguridadPersonaRepository;
 import com.fenixtys.gestion.security.JwtUtil;
 import com.fenixtys.gestion.security.UserDetailsServiceImpl;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
@@ -80,7 +82,28 @@ public class AuthService {
             Optional<PersonaEntity> perso = personaRepository.findByEmailAndActivoTrue(email);
             List<PersonaRolEntity> roeslesperona = personaRolRepository.findByPersonaIdAndActivoTrue(perso.get().getId());
             
-            String token = jwtUtil.generateToken(userDetails.getUsername());
+            LoginResponseDTO   auxiliarListaRoles = new LoginResponseDTO();
+            auxiliarListaRoles.setRoles(roeslesperona);
+            // claims adicionales opcionales
+            Map<String, Object> extra = new HashMap<>();
+            extra.put(JwtUtil.CLAIM_UID, perso.get().getId());
+            extra.put(JwtUtil.CLAIM_EMAIL, perso.get().getEmail());
+            extra.put(JwtUtil.CLAIM_NAME, perso.get().getNombres() + " " + perso.get().getApellidos());
+            extra.put(JwtUtil.CLAIM_ROLES, auxiliarListaRoles.getRolesPeroanaList());
+            
+
+            // Combinar roles (desde authorities) + extra claims:
+            String token = jwtUtil.generateToken(userDetails.getUsername(),
+                                                 userDetails.getAuthorities(),
+                                                 extra);
+            
+/*            Map<String, Object> claims = Map.of(
+                JwtUtil.CLAIM_ROLES, List.of("ROLE_ADMIN"),
+                JwtUtil.CLAIM_UID, 0L,
+                JwtUtil.CLAIM_EMAIL, email,
+                JwtUtil.CLAIM_NAME, "Usuario De Memoria"
+            );
+            String token = jwtUtil.generateToken(userDetails.getUsername(),claims);*/
             return ResponseEntity.ok(new LoginResponseDTO(token,perso.get(),roeslesperona));
         } catch (Exception e) {
             return ResponseEntity.status(401).body("Credenciales inválidas");
