@@ -4,50 +4,88 @@
  */
 package com.fenixtys.gestion.persistence.service;
 
+import com.fenixtys.gestion.persistence.dto.LoginResponseDTO;
 import com.fenixtys.gestion.persistence.entity.PersonaEntity;
+import com.fenixtys.gestion.persistence.entity.PersonaRolEntity;
 import com.fenixtys.gestion.persistence.entity.SeguridadPersonaEntity;
 import com.fenixtys.gestion.persistence.repository.PersonaRepository;
+import com.fenixtys.gestion.persistence.repository.PersonaRolRepository;
 import com.fenixtys.gestion.persistence.repository.SeguridadPersonaRepository;
+import com.fenixtys.gestion.security.JwtUtil;
+import com.fenixtys.gestion.security.UserDetailsServiceImpl;
+import java.util.List;
+import java.util.Optional;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.userdetails.User;
+import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.web.bind.annotation.RequestParam;
 
 @Service
 public class AuthService {
 
     @Autowired
-    private PersonaRepository personaRepository;
+    private AuthenticationManager authenticationManager;
 
     @Autowired
-    private SeguridadPersonaRepository seguridadPersonaRepository;
+    private UserDetailsServiceImpl userDetailsService;
 
+    @Autowired
+    private JwtUtil jwtUtil;
+    
+    @Autowired
+    private PersonaRepository personaRepository;
+    
+    @Autowired
+    private PersonaRolRepository  personaRolRepository;
+    
     @Autowired
     private PasswordEncoder passwordEncoder; // BCrypt recomendado
+    
 
-    public boolean login(String email, String rawPassword) {
-        long totalUsuarios = personaRepository.count();
+    public ResponseEntity<?> login(@RequestParam String email, @RequestParam String password) {
+        try {
+            long totalUsuarios = personaRepository.count();
+            if (totalUsuarios == 0) {
+                String hardcodedEmail = "admin@fenixtys.com";
+                String hardcodedPassword = "7963905619731221"; // clave en texto plano
+                if (email.equals(hardcodedEmail) && password.equals(hardcodedPassword)) {
+                    // Generar token manualmente con un UserDetails ficticio
+                    UserDetails fakeAdmin = User.builder()
+                        .username(hardcodedEmail)
+                        .password("") // sin necesidad de validarlo
+                        .authorities(List.of()) // sin roles
+                        .build();
 
-        // --- LOGIN QUEMADO SOLO SI NO HAY USUARIOS ---
-        if (totalUsuarios == 0) {
-            String hardcodedEmail = "admin@fenixtys.com";
-            String hardcodedPassword = "7963905619731221"; // clave en texto plano
-
-            // Comparar email y password plano
-            return email.equals(hardcodedEmail) && rawPassword.equals(hardcodedPassword);
+                    String token = jwtUtil.generateToken(fakeAdmin.getUsername());
+                    PersonaEntity  personaaux= new PersonaEntity();
+                    personaaux.setActivo(true);
+                    personaaux.setApellidos("De Memaoria");
+                    personaaux.setEmail(hardcodedEmail);
+                    personaaux.setId(Long.parseLong("0"));
+                    personaaux.setNombres("Usuario ");
+                    return ResponseEntity.ok(new LoginResponseDTO(token,personaaux));
+                } else {
+                    return ResponseEntity.status(401).body("Credenciales inválidas");
+                }
+            }            
+            authenticationManager.authenticate(
+                new UsernamePasswordAuthenticationToken(email, password)
+            );
+            UserDetails userDetails = userDetailsService.loadUserByUsername(email);
+            Optional<PersonaEntity> perso = personaRepository.findByEmailAndActivoTrue(email);
+            List<PersonaRolEntity> roeslesperona = personaRolRepository.findByPersonaIdAndActivoTrue(perso.get().getId());
+            
+            String token = jwtUtil.generateToken(userDetails.getUsername());
+            return ResponseEntity.ok(new LoginResponseDTO(token,perso.get(),roeslesperona));
+        } catch (Exception e) {
+            return ResponseEntity.status(401).body("Credenciales inválidas");
         }
-
-        // --- LOGIN NORMAL CON BASE DE DATOS ---
-        PersonaEntity persona = personaRepository.findByEmailAndActivoTrue(email)
-                .orElseThrow(() -> new RuntimeException("Usuario no encontrado o inactivo"));
-
-        SeguridadPersonaEntity seguridad = seguridadPersonaRepository.findByPersonaAndActivoTrue(persona)
-                .orElseThrow(() -> new RuntimeException("No hay credenciales activas para este usuario"));
-
-        if (!passwordEncoder.matches(rawPassword, seguridad.getPassword())) {
-            throw new RuntimeException("Contraseña incorrecta");
-        }
-
-        return true;
     }
+    
 
 }

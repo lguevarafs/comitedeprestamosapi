@@ -1,12 +1,14 @@
 package com.fenixtys.gestion.security;
 
 import io.jsonwebtoken.*;
+import io.jsonwebtoken.io.Decoders;
 import io.jsonwebtoken.security.Keys;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 import java.security.Key;
 import java.util.Date;
+import static javax.crypto.Cipher.SECRET_KEY;
 
 @Component
 public class JwtUtil {
@@ -18,7 +20,9 @@ public class JwtUtil {
     private long expiration;
 
     private Key getSigningKey() {
-        return Keys.hmacShaKeyFor(secret.getBytes());
+       byte[] keyBytes = Decoders.BASE64.decode(secret);
+       return Keys.hmacShaKeyFor(keyBytes);
+       // return Keys.hmacShaKeyFor(secret.getBytes());
     }
 
     public String generateToken(String username) {

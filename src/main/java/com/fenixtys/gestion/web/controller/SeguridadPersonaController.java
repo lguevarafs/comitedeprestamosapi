@@ -1,5 +1,6 @@
 package com.fenixtys.gestion.web.controller;
 
+import com.fenixtys.gestion.persistence.dto.SeguridadPersonaDTO;
 import com.fenixtys.gestion.persistence.entity.SeguridadPersonaEntity;
 import com.fenixtys.gestion.persistence.service.SeguridadPersonaService;
 import org.springframework.http.ResponseEntity;
@@ -38,6 +39,19 @@ public class SeguridadPersonaController {
     public ResponseEntity<SeguridadPersonaEntity> update(@PathVariable Long id, @RequestBody SeguridadPersonaEntity seguridadPersona) {
         return ResponseEntity.ok(service.update(id, seguridadPersona));
     }
+    
+    
+    @PostMapping("/creaclave")
+    public SeguridadPersonaDTO crearClave(@RequestParam String email, @RequestParam String password) {
+        return service.crearUsuarioConPassword(email, password);
+    }
+    
+    
+    @PostMapping("/actualizaclave")
+    public SeguridadPersonaDTO actualaizaClave(@RequestParam String email, @RequestParam String password) {
+        return service.actualizaUsuarioConPassword(email, password);
+    }
+    
 /*
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> delete(@PathVariable Long id) {

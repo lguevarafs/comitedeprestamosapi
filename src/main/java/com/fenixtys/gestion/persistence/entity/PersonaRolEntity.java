@@ -17,6 +17,7 @@ public class PersonaRolEntity {
     @Column(name = "prl_id")
     private Long id;
 
+       
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "prl_id_per", nullable = false)
     private PersonaEntity persona;

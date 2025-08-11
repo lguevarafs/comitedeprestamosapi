@@ -10,7 +10,31 @@ import java.util.Arrays;
 
 @Configuration
 public class CorsConfig {
+     @Bean
+    CorsConfigurationSource corsConfigurationSource() {
+        CorsConfiguration corsConfiguration = new CorsConfiguration();
+
+        // Configurar orígenes permitidos (ajustar para producción)
+        corsConfiguration.setAllowedOrigins(Arrays.asList("http://localhost:4200")); // Cambia a tu dominio en producción
+
+        // Métodos permitidos
+        corsConfiguration.setAllowedMethods(Arrays.asList("GET", "POST", "PUT", "DELETE"));
+
+        // Encabezados permitidos
+        corsConfiguration.setAllowedHeaders(Arrays.asList("Content-Type", "Authorization", "Accept"));
+
+        // Permitir el uso de credenciales si es necesario (cookies, autenticación)
+        corsConfiguration.setAllowCredentials(true);
+
+        // Registrar la configuración CORS
+        UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
+        source.registerCorsConfiguration("/**", corsConfiguration);
+
+        return source;
+    }
+    /*
     @Bean
+            
     CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration corsConfiguration = new CorsConfiguration();
 
@@ -23,4 +47,5 @@ public class CorsConfig {
 
         return source;
     }
+*/
 }

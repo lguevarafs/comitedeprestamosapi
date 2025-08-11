@@ -556,3 +556,32 @@ COMMENT ON COLUMN flujoaprobacion.fab_observacion IS 'La obserbacion que justifi
 COMMENT ON COLUMN flujoaprobacion.fab_crea IS 'Fecha y hora de creación del registro.';
 COMMENT ON COLUMN flujoaprobacion.fab_modifica IS 'Fecha y hora de última modificación del registro.';
 COMMENT ON COLUMN flujoaprobacion.fab_activo IS 'Estado del seguimiento: TRUE (activo) o FALSE (inactivo).';
+
+
+
+
+{
+  "nombres": "Administador",
+  "apellidos": "Sistema",
+  "tipoDocumento": 
+  {
+    "id": 5,
+    "agrupador": "dochumano",
+    "valor": "Cedula",
+    "fechaCreacion": "2025-08-07T18:21:02.831909",
+    "fechaModificacion": "2025-08-07T18:21:02.831909",
+    "activo": true
+  },
+  "numeroDocumento": 796390563,
+  "email": "info@opiac.com",  
+}
+
+
+{
+  "nombre": "Administrador",
+  "apellido": "OPIC",
+  "tipodoc": "5",
+  "numerodoc": "796390563",
+  "email": "info@opiac.com",
+  "password": "Opiac79639056"
+}

@@ -1,17 +1,45 @@
 package com.fenixtys.gestion.web.controller;
 
+import com.fenixtys.gestion.persistence.dto.PersonaRegistroDTO;
+import com.fenixtys.gestion.persistence.entity.DominioEntity;
 import com.fenixtys.gestion.persistence.entity.PersonaEntity;
+import com.fenixtys.gestion.persistence.entity.PersonaRolEntity;
+import com.fenixtys.gestion.persistence.entity.SeguridadPersonaEntity;
+import com.fenixtys.gestion.persistence.repository.DominioRepository;
+import com.fenixtys.gestion.persistence.repository.PersonaRepository;
+import com.fenixtys.gestion.persistence.repository.PersonaRolRepository;
+import com.fenixtys.gestion.persistence.repository.SeguridadPersonaRepository;
 import com.fenixtys.gestion.persistence.service.PersonaService;
+import java.time.LocalDateTime;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Optional;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.crypto.password.PasswordEncoder;
 
 @RestController
 @RequestMapping("/api/personas")
 public class PersonaController {
 
     private final PersonaService service;
+    
+    @Autowired
+    private PersonaRepository personaRepository;
+
+    @Autowired
+    private SeguridadPersonaRepository seguridadPersonaRepository;
+    
+    @Autowired
+    private DominioRepository dominioRepository;
+    
+    @Autowired
+    private PersonaRolRepository personaRolRepository;
+
+    @Autowired
+    private PasswordEncoder passwordEncoder;
+    
 
     public PersonaController(PersonaService service) {
         this.service = service;
@@ -39,6 +67,51 @@ public class PersonaController {
         return ResponseEntity.ok(service.update(id, persona));
     }
  
+    
+    @PostMapping("/registro")
+    public ResponseEntity<?> registrar(@RequestBody PersonaRegistroDTO dto) {
+        // Validación previa (opcional)
+        Optional<PersonaEntity>  perss = personaRepository.findByEmailAndActivoTrue(dto.getEmail());
+        if (perss.isPresent()) {
+            return ResponseEntity.badRequest().body("El email ya está registrado.");
+        }
+        Long idTipoDoc = Long.parseLong(dto.getTipodoc());
+        Optional<DominioEntity> tipdoc  = dominioRepository.findById(idTipoDoc);
+        Optional<DominioEntity> rol  = dominioRepository.findById(dto.getRols());
+        // Guardar persona
+        PersonaEntity persona = new PersonaEntity();
+        persona.setNombres(dto.getNombre());
+        persona.setApellidos(dto.getApellido());
+        persona.setEmail(dto.getEmail());
+        persona.setActivo(true);
+        Long docnum = Long.parseLong(dto.getNumerodoc());
+        persona.setNumeroDocumento(docnum);;
+        persona.setTipoDocumento(tipdoc.get());
+        LocalDateTime ahora = LocalDateTime.now();
+        persona.setActivo(true);
+        persona.setFechaCreacion(ahora);
+        persona.setFechaModificacion(ahora);
+        persona = personaRepository.save(persona);
+
+        // Guardar seguridad
+        SeguridadPersonaEntity seguridad = new SeguridadPersonaEntity();
+        seguridad.setPersona(persona);
+        seguridad.setPassword(passwordEncoder.encode(dto.getPassword()));
+        seguridad.setFechaCreacion(ahora);
+        seguridad.setFechaModificacion(ahora);
+        seguridad.setActivo(true);
+        seguridadPersonaRepository.save(seguridad);
+        
+        PersonaRolEntity prol =new PersonaRolEntity();
+        
+        prol.setPersona(persona);
+        prol.setRol(rol.get());
+        prol.setActivo(true);
+        prol.setFechaCreacion(ahora);
+        prol.setFechaModificacion(ahora);        
+        personaRolRepository.save(prol);
+        return ResponseEntity.ok("Persona registrada exitosamente.");
+    }
     /*
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> delete(@PathVariable Long id) {
