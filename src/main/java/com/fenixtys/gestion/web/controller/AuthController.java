@@ -3,6 +3,7 @@ package com.fenixtys.gestion.web.controller;
 import com.fenixtys.gestion.persistence.service.AuthService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -17,7 +18,7 @@ public class AuthController {
     private AuthService authService;
 
     
-
+//    @CrossOrigin(origins = "http://localhost:4200", allowCredentials = "true")  
     @PostMapping("/login")
     public ResponseEntity<?> login(@RequestParam String email, @RequestParam String password) {
         return authService.login(email, password);        

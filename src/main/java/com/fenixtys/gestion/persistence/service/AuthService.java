@@ -89,7 +89,7 @@ public class AuthService {
             extra.put(JwtUtil.CLAIM_UID, perso.get().getId());
             extra.put(JwtUtil.CLAIM_EMAIL, perso.get().getEmail());
             extra.put(JwtUtil.CLAIM_NAME, perso.get().getNombres() + " " + perso.get().getApellidos());
-            extra.put(JwtUtil.CLAIM_ROLES, auxiliarListaRoles.getRolesPeroanaList());
+            extra.put(JwtUtil.CLAIM_ROLES, auxiliarListaRoles.getRolesPersoanaList());
             
 
             // Combinar roles (desde authorities) + extra claims:

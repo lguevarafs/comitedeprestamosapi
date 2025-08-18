@@ -29,10 +29,10 @@ public class LoginResponseDTO {
 
          
     
-    private List<PersonaRolDTO> RolesPeroana;
+    private List<PersonaRolDTO> RolesPersoana;
     
     
-    private List<String> RolesPeroanaList;
+    private List<String> RolesPersoanaList;
     
     private static String sinTildes(String s) {
         if (s == null) return null;
@@ -49,36 +49,36 @@ public class LoginResponseDTO {
         this.email = people.getEmail();
         PersonaRolDTO auxi= new PersonaRolDTO();
         List<PersonaRolDTO>  rolesAsignados =  new ArrayList();
-        List<String> RolesPeroanaList =  new ArrayList();;
+        List<String> RolesPersoanaList =  new ArrayList();;
         for (PersonaRolEntity personaRol : listaRoles) {
             auxi.setId(personaRol.getId());
             auxi.setIdPersona(personaRol.getPersona().getId());
             auxi.setIdRol(personaRol.getRol().getId());
             auxi.setNombreRol(personaRol.getRol().getValor());
-            RolesPeroanaList.add(sinTildes(personaRol.getRol().getValor()).toUpperCase());
+            RolesPersoanaList.add(sinTildes(personaRol.getRol().getValor()).toUpperCase());
             rolesAsignados.add(auxi);
             auxi= new PersonaRolDTO();
         }
-        this.RolesPeroana = ordenarYQuitarDuplicadosPorNombreRol(rolesAsignados);
-        this.RolesPeroanaList=ordenarYQuitarDuplicados(RolesPeroanaList);
+        this.RolesPersoana = ordenarYQuitarDuplicadosPorNombreRol(rolesAsignados);
+        this.RolesPersoanaList=ordenarYQuitarDuplicados(RolesPersoanaList);
     }
     
     
     public void setRoles(List<PersonaRolEntity>  listaRoles) {
         PersonaRolDTO auxi= new PersonaRolDTO();
         List<PersonaRolDTO>  rolesAsignados =  new ArrayList();
-        List<String> RolesPeroanaList =  new ArrayList();;
+        List<String> RolesPersoanaList =  new ArrayList();;
         for (PersonaRolEntity personaRol : listaRoles) {
             auxi.setId(personaRol.getId());
             auxi.setIdPersona(personaRol.getPersona().getId());
             auxi.setIdRol(personaRol.getRol().getId());
             auxi.setNombreRol(personaRol.getRol().getValor());
-            RolesPeroanaList.add(sinTildes(personaRol.getRol().getValor()).toUpperCase());
+            RolesPersoanaList.add(sinTildes(personaRol.getRol().getValor()).toUpperCase());
             rolesAsignados.add(auxi);
             auxi= new PersonaRolDTO();
         }
-        this.RolesPeroana = ordenarYQuitarDuplicadosPorNombreRol(rolesAsignados);
-        this.RolesPeroanaList=ordenarYQuitarDuplicados(RolesPeroanaList);
+        this.RolesPersoana = ordenarYQuitarDuplicadosPorNombreRol(rolesAsignados);
+        this.RolesPersoanaList=ordenarYQuitarDuplicados(RolesPersoanaList);
     }
     
     public  List<String> ordenarYQuitarDuplicados(List<String> lista) {
@@ -114,7 +114,7 @@ public class LoginResponseDTO {
         this.nombres = people.getNombres();
         this.apellidos = people.getApellidos();
         this.email = people.getEmail();
-        this.RolesPeroana = null;
+        this.RolesPersoana = null;
     }
 
     public String getToken() {
@@ -154,28 +154,28 @@ public class LoginResponseDTO {
     }
 
     
-    public List<PersonaRolDTO> getRolesPeroana() {
-        return RolesPeroana;
+    public List<PersonaRolDTO> getRolesPersoana() {
+        return RolesPersoana;
     }
 
-    public List<String> getRolesPeroanaList() {
-        return RolesPeroanaList;
+    public List<String> getRolesPersoanaList() {
+        return RolesPersoanaList;
     }
 
-    public void setRolesPeroanaList(List<String> RolesPeroanaList) {
-        this.RolesPeroanaList = RolesPeroanaList;
+    public void setRolesPersoanaList(List<String> RolesPersoanaList) {
+        this.RolesPersoanaList = RolesPersoanaList;
     }
 
     
     
     
-    public LoginResponseDTO(String token, Long id, String nombres, String apellidos, String email, List<PersonaRolDTO> RolesPeroana) {
+    public LoginResponseDTO(String token, Long id, String nombres, String apellidos, String email, List<PersonaRolDTO> RolesPersoana) {
         this.token = token;
         this.id = id;
         this.nombres = nombres;
         this.apellidos = apellidos;
         this.email = email;
-        this.RolesPeroana = RolesPeroana;
+        this.RolesPersoana = RolesPersoana;
     }
 
     
@@ -185,7 +185,7 @@ public class LoginResponseDTO {
         this.nombres = null;
         this.apellidos = null;
         this.email = null;
-        this.RolesPeroana = null;
+        this.RolesPersoana = null;
     }    
     
     

@@ -11,6 +11,7 @@ import java.util.Optional;
 public class ProyectoService {
 
     private final ProyectoCrudRepository repository;
+    
 
     public ProyectoService(ProyectoCrudRepository repository) {
         this.repository = repository;
@@ -37,7 +38,8 @@ public class ProyectoService {
         }).orElseThrow(() -> new RuntimeException("Proyecto no encontrado"));
     }
 
-    public void delete(Long id) {
+/*    public void delete(Long id) {
         repository.deleteById(id);
     }
+*/
 }

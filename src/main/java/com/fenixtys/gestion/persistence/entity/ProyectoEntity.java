@@ -2,6 +2,8 @@ package com.fenixtys.gestion.persistence.entity;
 
 import jakarta.persistence.*;
 import lombok.Data;
+import lombok.EqualsAndHashCode;
+import lombok.ToString;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
@@ -9,30 +11,41 @@ import java.time.LocalDateTime;
 @Data
 @Entity
 @Table(name = "proyecto")
+@ToString(exclude = { "ciudad", "entidadCompetenteGeneral", "responsableSeguimiento", "coordinacion" })
+@EqualsAndHashCode(onlyExplicitlyIncluded = true)
 public class ProyectoEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "pry_id")
+    @EqualsAndHashCode.Include
     private Long id;
 
     @Column(name = "pry_padre")
-    private Long padre; // Relación jerárquica (0 si no tiene padre)
+    private Long padre;
 
     @Column(name = "pry_nombres", nullable = false, length = 520)
     private String nombres;
 
-    // Relaciones con dominio
-    @ManyToOne(fetch = FetchType.LAZY)
+    // Relaciones con Dominio (como ya las tenías)
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "pry_entidad_competente_general", nullable = false)
     private DominioEntity entidadCompetenteGeneral;
 
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "pry_responsable_seguiimento", nullable = false)
     private DominioEntity responsableSeguimiento;
 
-    @Column(name = "pry_ciudad", nullable = false, length = 250)
-    private String ciudad;
+    // 🔗 RELACIÓN CON DIVIPOLA (ciudad)
+    // usa dvp_id como FK en la columna pry_ciudad
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(
+            name = "pry_ciudad",
+            referencedColumnName = "dvp_id",
+            nullable = false,
+            foreignKey = @ForeignKey(name = "fk_proyecto_divipola_ciudad")
+    )
+    private DivipolaEntity ciudad;
 
     @Column(name = "pry_eje_tema", nullable = false, length = 512)
     private String ejeTema;
@@ -40,7 +53,7 @@ public class ProyectoEntity {
     @Column(name = "pry_entidad_competente_detallado", length = 1000)
     private String entidadCompetenteDetallado;
 
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "pry_coordinacion", nullable = false)
     private DominioEntity coordinacion;
 
@@ -99,11 +112,11 @@ public class ProyectoEntity {
         this.responsableSeguimiento = responsableSeguimiento;
     }
 
-    public String getCiudad() {
+    public DivipolaEntity getCiudad() {
         return ciudad;
     }
 
-    public void setCiudad(String ciudad) {
+    public void setCiudad(DivipolaEntity ciudad) {
         this.ciudad = ciudad;
     }
 
@@ -170,6 +183,26 @@ public class ProyectoEntity {
     public void setActivo(Boolean activo) {
         this.activo = activo;
     }
+
+    public ProyectoEntity() {} 
+    
+    public ProyectoEntity(Long id, Long padre, String nombres, DominioEntity entidadCompetenteGeneral, DominioEntity responsableSeguimiento, DivipolaEntity ciudad, String ejeTema, String entidadCompetenteDetallado, DominioEntity coordinacion, BigDecimal valorPresupuestal, LocalDateTime fecha, LocalDateTime crea, LocalDateTime modifica, Boolean activo) {
+        this.id = id;
+        this.padre = padre;
+        this.nombres = nombres;
+        this.entidadCompetenteGeneral = entidadCompetenteGeneral;
+        this.responsableSeguimiento = responsableSeguimiento;
+        this.ciudad = ciudad;
+        this.ejeTema = ejeTema;
+        this.entidadCompetenteDetallado = entidadCompetenteDetallado;
+        this.coordinacion = coordinacion;
+        this.valorPresupuestal = valorPresupuestal;
+        this.fecha = fecha;
+        this.crea = crea;
+        this.modifica = modifica;
+        this.activo = activo;
+    }
+    
     
     
 }

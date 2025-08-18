@@ -1,3 +1,4 @@
+// src/main/java/com/fenixtys/gestion/web/config/CorsConfig.java
 package com.fenixtys.gestion.web.config;
 
 import org.springframework.context.annotation.Bean;
@@ -6,46 +7,29 @@ import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 
-import java.util.Arrays;
+import java.util.List;
 
 @Configuration
 public class CorsConfig {
-     @Bean
-    CorsConfigurationSource corsConfigurationSource() {
-        CorsConfiguration corsConfiguration = new CorsConfiguration();
 
-        // Configurar orígenes permitidos (ajustar para producción)
-        corsConfiguration.setAllowedOrigins(Arrays.asList("http://localhost:4200")); // Cambia a tu dominio en producción
-
-        // Métodos permitidos
-        corsConfiguration.setAllowedMethods(Arrays.asList("GET", "POST", "PUT", "DELETE"));
-
-        // Encabezados permitidos
-        corsConfiguration.setAllowedHeaders(Arrays.asList("Content-Type", "Authorization", "Accept"));
-
-        // Permitir el uso de credenciales si es necesario (cookies, autenticación)
-        corsConfiguration.setAllowCredentials(true);
-
-        // Registrar la configuración CORS
-        UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
-        source.registerCorsConfiguration("/**", corsConfiguration);
-
-        return source;
-    }
-    /*
     @Bean
-            
     CorsConfigurationSource corsConfigurationSource() {
-        CorsConfiguration corsConfiguration = new CorsConfiguration();
+        CorsConfiguration cors = new CorsConfiguration();
 
-        corsConfiguration.setAllowedOrigins(Arrays.asList("*"));
-        corsConfiguration.setAllowedMethods(Arrays.asList("GET", "POST", "PUT", "DELETE"));
-        corsConfiguration.setAllowedHeaders(Arrays.asList("*"));
+        // Front en dev
+//        cors.setAllowedOrigins(List.of("http://localhost:4200"));
+        // Si prefieres patrón: cors.setAllowedOriginPatterns(List.of("http://localhost:*"));
+        cors.setAllowedOriginPatterns(List.of("*")); // Acepta cualquier host (potencialmente riesgoso para producción)
+
+
+        cors.setAllowedMethods(List.of("GET","POST","PUT","DELETE","OPTIONS")); // incluye OPTIONS
+        cors.setAllowedHeaders(List.of("*"));
+        cors.setExposedHeaders(List.of("Authorization")); // opcional
+        cors.setAllowCredentials(true);
+        cors.setMaxAge(3600L); // cache preflight
 
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
-        source.registerCorsConfiguration("/**", corsConfiguration);
-
+        source.registerCorsConfiguration("/**", cors);
         return source;
     }
-*/
 }
