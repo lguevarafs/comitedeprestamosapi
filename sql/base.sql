@@ -203,6 +203,7 @@ CREATE  TABLE persona (
 	per_tipodocumento    bigint not null,
 	per_numerodocumento  bigint not null,
 	per_email            varchar(200) not null   ,
+	per_foto             varchar(700),
 	per_crea             timestamp DEFAULT now() NOT NULL  ,
 	per_modifica         timestamp DEFAULT now() NOT NULL  ,
 	per_activo           boolean DEFAULT true,   
@@ -1516,6 +1517,9 @@ CREATE  TABLE proyecto (
 	CONSTRAINT fk_proyecto_divipola FOREIGN KEY ( pry_ciudad ) REFERENCES divipola( dvp_id ), 
 	CONSTRAINT pk_proyecto PRIMARY KEY ( pry_id )
  );
+ ALTER TABLE proyecto
+  ADD CONSTRAINT fk_proyecto_ciudad_divipola
+  FOREIGN KEY (pry_ciudad) REFERENCES divipola(dvp_id);
 -- itos
 CREATE UNIQUE INDEX idx_proyecto_nombre ON proyecto (pry_nombres);
 

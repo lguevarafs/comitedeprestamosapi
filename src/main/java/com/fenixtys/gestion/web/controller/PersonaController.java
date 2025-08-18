@@ -1,5 +1,6 @@
 package com.fenixtys.gestion.web.controller;
 
+import com.fenixtys.gestion.persistence.dto.PersonaDTO;
 import com.fenixtys.gestion.persistence.dto.PersonaRegistroDTO;
 import com.fenixtys.gestion.persistence.entity.DominioEntity;
 import com.fenixtys.gestion.persistence.entity.PersonaEntity;
@@ -48,6 +49,11 @@ public class PersonaController {
     @GetMapping
     public List<PersonaEntity> getAll() {
         return service.getAll();
+    }
+    
+    @GetMapping("/dto/getdto")
+    public List<PersonaDTO> getAllDTO() {
+        return service.getAllDTO();
     }
 
     @GetMapping("/{id}")
@@ -119,4 +125,17 @@ public class PersonaController {
         return ResponseEntity.noContent().build();
     }
     */
+    
+    @PutMapping("/dto/{id}")
+    public ResponseEntity<PersonaDTO> updateDTO(@PathVariable Long id, @RequestBody PersonaDTO personaRegDTO) {                
+        return ResponseEntity.ok(service.updateDTO(id, personaRegDTO));
+    }
+    
+    @GetMapping("/dto/getid/{id}")
+    public ResponseEntity<PersonaDTO> getByIdDTO(@PathVariable Long id) {
+        return service.getByIdDTO(id)
+                .map(ResponseEntity::ok)
+                .orElse(ResponseEntity.notFound().build());
+    }
+    
 }

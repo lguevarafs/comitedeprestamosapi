@@ -23,6 +23,9 @@ public class PersonaEntity {
 
     @Column(name = "per_apellidos", nullable = false, length = 200)
     private String apellidos;
+    
+    @Column(name = "per_foto", nullable = false, length = 700)
+    private String foto;
 
     @ManyToOne
     @JoinColumn(name = "per_tipodocumento", nullable = false)
@@ -126,6 +129,15 @@ public class PersonaEntity {
     public void setSeguridades(List<SeguridadPersonaEntity> seguridades) {
         this.seguridades = seguridades;
     }
+
+    public String getFoto() {
+        return foto;
+    }
+
+    public void setFoto(String foto) {
+        this.foto = foto;
+    }
+    
     
     
 }
