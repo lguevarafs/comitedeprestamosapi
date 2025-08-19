@@ -36,6 +36,9 @@ public class DocumentoEntity {
     @Column(name = "doc_modifica", nullable = false)
     private LocalDateTime fechaModificacion;
 
+    @Column(name = "doc_aprobado")
+    private Boolean aprobado;
+        
     @Column(name = "doc_activo")
     private Boolean activo;
     
@@ -103,6 +106,37 @@ public class DocumentoEntity {
     public void setActivo(Boolean activo) {
         this.activo = activo;
     }
+
+    public Boolean getAprobado() {
+        return aprobado;
+    }
+
+    public void setAprobado(Boolean aprobado) {
+        this.aprobado = aprobado;
+    }
+
+    public DocumentoEntity(Long id, DominioEntity tipo, ProyectoEntity proyecto, String descripcion, String texto, LocalDateTime fechaCreacion, LocalDateTime fechaModificacion, Boolean aprobado, Boolean activo) {
+        this.id = id;
+        this.tipo = tipo;
+        this.proyecto = proyecto;
+        this.descripcion = descripcion;
+        this.texto = texto;
+        this.fechaCreacion = fechaCreacion;
+        this.fechaModificacion = fechaModificacion;
+        this.aprobado = aprobado;
+        this.activo = activo;
+    }
     
+    public DocumentoEntity() {
+        this.id = null;
+        this.tipo = null;
+        this.proyecto = null;
+        this.descripcion = null;
+        this.texto = null;
+        this.fechaCreacion = null;
+        this.fechaModificacion = null;
+        this.aprobado = false;
+        this.activo = null;
+    }
     
 }

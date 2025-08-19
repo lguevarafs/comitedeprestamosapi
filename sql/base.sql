@@ -1622,6 +1622,7 @@ CREATE  TABLE documento (
 	doc_pry_id           bigint  not null,
 	doc_descripcion      varchar(1000) not null,
 	doc_texto            TEXT,
+	doc_aprobado         boolean DEFAULT false,
 	doc_crea             timestamp DEFAULT now() NOT NULL  ,
 	doc_modifica         timestamp DEFAULT now() NOT NULL  ,
 	doc_activo           boolean DEFAULT true,   

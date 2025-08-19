@@ -9,9 +9,9 @@ import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 
 import java.util.List;
 
-@Configuration
+//@Configuration
 public class CorsConfig {
-
+/*
     @Bean
     CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration cors = new CorsConfiguration();
@@ -19,8 +19,8 @@ public class CorsConfig {
         // Front en dev
 //        cors.setAllowedOrigins(List.of("http://localhost:4200"));
         // Si prefieres patrón: cors.setAllowedOriginPatterns(List.of("http://localhost:*"));
-        cors.setAllowedOriginPatterns(List.of("*")); // Acepta cualquier host (potencialmente riesgoso para producción)
-
+   //     cors.setAllowedOriginPatterns(List.of("*")); // Acepta cualquier host (potencialmente riesgoso para producción)
+        cors.setAllowedOrigins(List.of("http://localhost:4200"));
 
         cors.setAllowedMethods(List.of("GET","POST","PUT","DELETE","OPTIONS")); // incluye OPTIONS
         cors.setAllowedHeaders(List.of("*"));
@@ -31,5 +31,5 @@ public class CorsConfig {
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
         source.registerCorsConfiguration("/**", cors);
         return source;
-    }
+    }*/
 }
