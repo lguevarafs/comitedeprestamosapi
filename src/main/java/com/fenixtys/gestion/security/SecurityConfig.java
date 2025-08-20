@@ -89,6 +89,8 @@ public class SecurityConfig {
                     "/auth/**",
                     "/error", "/error/**",
                     "/swagger-ui.html", "/swagger-ui/**",
+                    "/v3/**",
+                    "/v3/",
                     "/v3/api-docs", "/v3/api-docs/**"
                 ).permitAll()
                 // Resto protegido
