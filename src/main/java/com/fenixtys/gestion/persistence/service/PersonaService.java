@@ -23,6 +23,9 @@ public class PersonaService {
         this.repositoryDominio = repositoryDominio;
     }
 
+    
+    
+    
     public List<PersonaEntity> getAll() {
         return repository.findAll();
     }

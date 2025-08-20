@@ -46,7 +46,7 @@ public class DominioController {
     }
     */
     
-    @GetMapping("/dominios/agrupador/{agrupador}")
+    @GetMapping("/agrupador/{agrupador}")
     public ResponseEntity<List<DominioEntity>> getByAgrupador(@PathVariable String agrupador) {
         List<DominioEntity> dominios = service.buscarPorAgrupador(agrupador);
         return ResponseEntity.ok(dominios);

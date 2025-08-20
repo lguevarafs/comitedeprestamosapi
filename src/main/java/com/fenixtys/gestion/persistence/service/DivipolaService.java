@@ -1,4 +1,3 @@
-// src/main/java/com/fenixtys/gestion/persistence/service/DivipolaService.java
 package com.fenixtys.gestion.persistence.service;
 
 import com.fenixtys.gestion.persistence.crud.DivipolaCrudRepository;
@@ -23,17 +22,22 @@ public class DivipolaService {
     public List<DepartamentoDTO> listarDepartamentos() {
         return divipolaRepository.findDistinctDepartamentos();
     }
+    
+    /** Departamentos únicos ordenados por nombre. */
+    public List<MunicipioDTO> listarMunicipio() {
+        return divipolaRepository.findDistinctAllMunicipios();
+    }
 
     /** Municipios únicos por departamento (si es null/vacío, trae de todos). */
     public List<MunicipioDTO> listarMunicipiosPorDepartamento(String codigoDepartamento) {
-        return divipolaRepository.findDistinctMunicipiosByDepartamento(normalizar(codigoDepartamento));
+        return divipolaRepository.findFilteredMunicipiosByCodigoDepAsc(codigoDepartamento);
     }
 
     /** Búsqueda por dpto + filtro (en nombre o código). */
     public List<MunicipioDTO> buscarMunicipios(String codigoDepartamento, String filtro) {
         String cd = normalizar(codigoDepartamento);
         String f  = filtro == null ? "" : filtro.trim();
-        return divipolaRepository.findFilteredMunicipiosByDepartamentoNombreCodigo(cd, f);
+        return divipolaRepository.findFilteredMunicipiosByDepartamentoCodigoAsc(cd, f);
     }
 
     private String normalizar(String v) {

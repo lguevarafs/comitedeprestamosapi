@@ -7,9 +7,9 @@ package com.fenixtys.gestion.persistence.dto;
 public class PersonaRegistroDTO {
     private String nombre;
     private String apellido;
-    private String tipodoc;
-    private Long tipodocs;
-    private String numerodoc;
+    private String tipoDocumento;
+    private Long idtTpoDocumento;
+    private String numeroDocumento;
     private String email;
     private String password;
     private String rol;
@@ -31,20 +31,20 @@ public class PersonaRegistroDTO {
         this.apellido = apellido;
     }
 
-    public String getTipodoc() {
-        return tipodoc;
+    public String getTpoDocumento() {
+        return tipoDocumento;
     }
 
-    public void setTipodoc(String tipodoc) {
-        this.tipodoc = tipodoc;
+    public void setTpoDocumento(String tipoDocumento) {
+        this.tipoDocumento = tipoDocumento;
     }
 
-    public String getNumerodoc() {
-        return numerodoc;
+    public String getNumeroDocumento() {
+        return numeroDocumento;
     }
 
-    public void setNumerodoc(String numerodoc) {
-        this.numerodoc = numerodoc;
+    public void setNumeroDocumento(String numeroDocumento) {
+        this.numeroDocumento = numeroDocumento;
     }
 
     public String getEmail() {
@@ -63,12 +63,12 @@ public class PersonaRegistroDTO {
         this.password = password;
     }
 
-    public Long getTipodocs() {
-        return tipodocs;
+    public Long getTpoDocumentos() {
+        return idtTpoDocumento;
     }
 
-    public void setTipodocs(Long tipodocs) {
-        this.tipodocs = tipodocs;
+    public void setTpoDocumentos(Long idtTpoDocumento) {
+        this.idtTpoDocumento = idtTpoDocumento;
     }
 
     public String getRol() {
@@ -87,12 +87,12 @@ public class PersonaRegistroDTO {
         this.rols = rols;
     }
 
-    public PersonaRegistroDTO(String nombre, String apellido, String tipodoc, Long tipodocs, String numerodoc, String email, String password, String rol, Long rols) {
+    public PersonaRegistroDTO(String nombre, String apellido, String tipoDocumento, Long idtTpoDocumento, String numeroDocumento, String email, String password, String rol, Long rols) {
         this.nombre = nombre;
         this.apellido = apellido;
-        this.tipodoc = tipodoc;
-        this.tipodocs = tipodocs;
-        this.numerodoc = numerodoc;
+        this.tipoDocumento = tipoDocumento;
+        this.idtTpoDocumento = idtTpoDocumento;
+        this.numeroDocumento = numeroDocumento;
         this.email = email;
         this.password = password;
         this.rol = rol;
@@ -101,12 +101,12 @@ public class PersonaRegistroDTO {
 
     
     
-    public PersonaRegistroDTO(String nombre, String apellido, String tipodoc, Long tipodocs, String numerodoc, String email, String password) {
+    public PersonaRegistroDTO(String nombre, String apellido, String tipoDocumento, Long idtTpoDocumento, String numeroDocumento, String email, String password) {
         this.nombre = nombre;
         this.apellido = apellido;
-        this.tipodoc = tipodoc;
-        this.tipodocs = tipodocs;
-        this.numerodoc = numerodoc;
+        this.tipoDocumento = tipoDocumento;
+        this.idtTpoDocumento = idtTpoDocumento;
+        this.numeroDocumento = numeroDocumento;
         this.email = email;
         this.password = password;
     }
@@ -114,11 +114,11 @@ public class PersonaRegistroDTO {
     
     
 
-    public PersonaRegistroDTO(String nombre, String apellido, String tipodoc, String numerodoc, String email, String password) {
+    public PersonaRegistroDTO(String nombre, String apellido, String tipoDocumento, String numeroDocumento, String email, String password) {
         this.nombre = nombre;
         this.apellido = apellido;
-        this.tipodoc = tipodoc;
-        this.numerodoc = numerodoc;
+        this.tipoDocumento = tipoDocumento;
+        this.numeroDocumento = numeroDocumento;
         this.email = email;
         this.password = password;
     }
@@ -126,15 +126,30 @@ public class PersonaRegistroDTO {
     public PersonaRegistroDTO() {
         this.nombre = null;
         this.apellido = null;
-        this.tipodoc = null;
-        this.tipodocs = null;
-        this.numerodoc = null;
+        this.tipoDocumento = null;
+        this.idtTpoDocumento = null;
+        this.numeroDocumento = null;
         this.email = null;
         this.password = null;
         this.rol = null;
         this.rols = null;
     }
     
+    
+    @Override
+    public String toString() {
+        return "PersonaRegistroDTO{" +
+                "nombre='" + nombre + '\'' +
+                ", apellido='" + apellido + '\'' +
+                ", tipoDocumento='" + tipoDocumento + '\'' +
+                ", idtTpoDocumento=" + idtTpoDocumento +
+                ", numeroDocumento='" + numeroDocumento + '\'' +
+                ", email='" + email + '\'' +
+                ", password='" + password + '\'' +
+                ", rol='" + rol + '\'' +
+                ", rols=" + rols +
+                '}';
+    }
     
     
 }

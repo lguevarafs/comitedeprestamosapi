@@ -5,6 +5,7 @@ import com.fenixtys.gestion.persistence.dto.MunicipioDTO;
 import com.fenixtys.gestion.persistence.service.DivipolaService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -20,49 +21,69 @@ public class DivipolaController {
         this.divipolaService = divipolaService;
     }
 
+    // ---------------- Departamentos ----------------
+
     @GetMapping("/departamentos")
     @Operation(summary = "Lista departamentos", description = "Retorna los departamentos únicos ordenados por nombre.")
-    public List<DepartamentoDTO> listarDepartamentos() {
-        return divipolaService.listarDepartamentos();
+    public ResponseEntity<List<DepartamentoDTO>> listarDepartamentos() {
+        return ResponseEntity.ok(divipolaService.listarDepartamentos());
     }
 
+    // ---------------- Municipios (endpoint flexible con query params) ----------------
     /**
-     * Endpoint flexible:
-     * - /api/divipola/municipios                 -> todos
-     * - /api/divipola/municipios?departamento=05 -> por dpto
-     * - /api/divipola/municipios?departamento=05&filtro=rio -> por dpto + filtro (nombre o código)
-     * - /api/divipola/municipios?filtro=rio      -> filtro global
+     * Soporta:
+     * - /api/divipola/municipios
+     * - /api/divipola/municipios?departamento=05
+     * - /api/divipola/municipios?filtro=rio
+     * - /api/divipola/municipios?departamento=05&filtro=rio
      */
     @GetMapping("/municipios")
     @Operation(
         summary = "Lista/busca municipios",
-        description = "Permite filtrar por departamento (código DANE) y por texto (nombre o código)."
+        description = "Permite filtrar por departamento (código DANE) y/o por texto (nombre o código)."
     )
-    public List<MunicipioDTO> listarMunicipios(
+    public ResponseEntity<List<MunicipioDTO>> listarMunicipios(
             @RequestParam(name = "departamento", required = false) String codigoDepartamento,
             @RequestParam(name = "filtro", required = false) String filtro
     ) {
-        if (filtro != null && !filtro.trim().isEmpty()) {
-            return divipolaService.buscarMunicipios(codigoDepartamento, filtro);
+        String cd = trimOrNull(codigoDepartamento);
+        String f  = trimOrNull(filtro);
+
+        if (cd == null && f == null) {
+            return ResponseEntity.ok(divipolaService.listarMunicipio()); // todos
         }
-        return divipolaService.listarMunicipiosPorDepartamento(codigoDepartamento);
+        if (cd != null && f == null) {
+            return ResponseEntity.ok(divipolaService.listarMunicipiosPorDepartamento(cd)); // por dpto
+        }
+        // con filtro (con o sin dpto)
+        return ResponseEntity.ok(divipolaService.buscarMunicipios(cd, f == null ? "" : f));
     }
 
+    // ---------------- Variante REST anidada ----------------
     /**
-     * Variante “restful” anidada:
      * - /api/divipola/departamentos/{codigo}/municipios
      * - /api/divipola/departamentos/{codigo}/municipios?filtro=rio
      */
     @GetMapping("/departamentos/{codigo}/municipios")
-    @Operation(summary = "Municipios por departamento", description = "Versión anidada opcional.")
-    public List<MunicipioDTO> listarMunicipiosPorDeptoPath(
+    @Operation(
+        summary = "Municipios por departamento",
+        description = "Lista municipios de un departamento. Si se envía 'filtro', busca por nombre o código."
+    )
+    public ResponseEntity<List<MunicipioDTO>> listarMunicipiosPorDepartamentoPath(
             @PathVariable("codigo") String codigoDepartamento,
             @RequestParam(name = "filtro", required = false) String filtro
     ) {
-        if (filtro != null && !filtro.trim().isEmpty()) {
-            return divipolaService.buscarMunicipios(codigoDepartamento, filtro);
+        String f = trimOrNull(filtro);
+        if (f != null) {
+            return ResponseEntity.ok(divipolaService.buscarMunicipios(trimOrNull(codigoDepartamento), f));
         }
-        return divipolaService.listarMunicipiosPorDepartamento(codigoDepartamento);
+        return ResponseEntity.ok(divipolaService.listarMunicipiosPorDepartamento(trimOrNull(codigoDepartamento)));
+    }
+
+    // ---------------- Utils ----------------
+    private String trimOrNull(String v) {
+        if (v == null) return null;
+        String t = v.trim();
+        return t.isEmpty() ? null : t;
     }
 }
-

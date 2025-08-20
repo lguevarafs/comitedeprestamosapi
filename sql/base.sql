@@ -290,7 +290,10 @@ CREATE  TABLE personarol (
 	CONSTRAINT pk_personarol PRIMARY KEY ( prl_id )
  );
 
-CREATE UNIQUE INDEX idx_personarol_per_rol ON personarol (prl_id_per,prl_id_rol);
+-- DROP INDEX IF EXISTS idx_personarol_per_rol;
+CREATE UNIQUE INDEX idx_personarol_per_rol
+ON personarol (prl_id_per, prl_id_rol)
+WHERE per_activo = true;
 
 -- Documentación de la tabla
 COMMENT ON TABLE seguridadpersona IS 'Tabla que almacena las credenciales de seguridad asociadas a cada persona. Permite gestionar contraseñas y el estado activo/inactivo de las mismas.';
@@ -1750,4 +1753,17 @@ COMMENT ON COLUMN flujoaprobacion.fab_activo IS 'Estado del seguimiento: TRUE (a
   "numerodoc": "796390563",
   "email": "info@opiac.com",
   "password": "Opiac79639056"
+}
+
+
+{
+  "nombre": "Nombre  Tests01",
+  "apellido": "Apellidos  Tests01",
+  "numeroDocumento": "202508201536",
+  "email": "test01@gmail.com",
+  "password": "test1234",
+  "rol": "2",
+  "rols": 2,
+  "tpoDocumento": "5",
+  "tpoDocumentos": 5
 }

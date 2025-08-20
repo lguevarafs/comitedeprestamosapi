@@ -1,5 +1,6 @@
 package com.fenixtys.gestion.security;
 
+import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -77,24 +78,23 @@ public class SecurityConfig {
                                            JwtRequestFilter jwtRequestFilter,
                                            AuthenticationProvider authenticationProvider) throws Exception {
         http
-            // Activa CORS usando el bean corsConfigurationSource()
             .cors(Customizer.withDefaults())
             .csrf(csrf -> csrf.disable())
             .sessionManagement(sm -> sm.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .authorizeHttpRequests(auth -> auth
-                // Permite TODOS los preflight
                 .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
-                // Endpoints públicos
                 .requestMatchers(
                     "/auth/**",
                     "/error", "/error/**",
                     "/swagger-ui.html", "/swagger-ui/**",
-                    "/v3/**",
-                    "/v3/",
                     "/v3/api-docs", "/v3/api-docs/**"
                 ).permitAll()
-                // Resto protegido
-                .anyRequest().authenticated()
+                .requestMatchers("/api/**").authenticated()
+                .anyRequest().permitAll()
+            )
+            .exceptionHandling(ex -> ex
+                .authenticationEntryPoint((req, res, e) -> res.setStatus(HttpServletResponse.SC_UNAUTHORIZED))
+                .accessDeniedHandler((req, res, e) -> res.setStatus(HttpServletResponse.SC_FORBIDDEN))
             )
             .authenticationProvider(authenticationProvider)
             .addFilterBefore(jwtRequestFilter, UsernamePasswordAuthenticationFilter.class)
@@ -103,4 +103,6 @@ public class SecurityConfig {
 
         return http.build();
     }
+
+
 }

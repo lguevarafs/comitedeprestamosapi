@@ -75,13 +75,14 @@ public class PersonaController {
  
     
     @PostMapping("/registro")
-    public ResponseEntity<?> registrar(@RequestBody PersonaRegistroDTO dto) {
+    public ResponseEntity<?> registrarPost(@RequestBody PersonaRegistroDTO dto) {
         // Validación previa (opcional)
+        System.out.println(dto.toString());
         Optional<PersonaEntity>  perss = personaRepository.findByEmailAndActivoTrue(dto.getEmail());
         if (perss.isPresent()) {
             return ResponseEntity.badRequest().body("El email ya está registrado.");
         }
-        Long idTipoDoc = Long.parseLong(dto.getTipodoc());
+        long idTipoDoc = Long.parseLong(dto.getTpoDocumento());
         Optional<DominioEntity> tipdoc  = dominioRepository.findById(idTipoDoc);
         Optional<DominioEntity> rol  = dominioRepository.findById(dto.getRols());
         // Guardar persona
@@ -90,7 +91,7 @@ public class PersonaController {
         persona.setApellidos(dto.getApellido());
         persona.setEmail(dto.getEmail());
         persona.setActivo(true);
-        Long docnum = Long.parseLong(dto.getNumerodoc());
+        Long docnum = Long.parseLong(dto.getNumeroDocumento());
         persona.setNumeroDocumento(docnum);;
         persona.setTipoDocumento(tipdoc.get());
         LocalDateTime ahora = LocalDateTime.now();
@@ -116,8 +117,82 @@ public class PersonaController {
         prol.setFechaCreacion(ahora);
         prol.setFechaModificacion(ahora);        
         personaRolRepository.save(prol);
-        return ResponseEntity.ok("Persona registrada exitosamente.");
+        return ResponseEntity.ok("Persona actualizada exitosamente.");
     }
+    
+    
+    @PutMapping("/registro")
+    public ResponseEntity<?> registrarPut(@RequestBody PersonaRegistroDTO dto) {
+        System.out.println(dto.toString());
+        Optional<PersonaEntity> perss = personaRepository.findByEmailAndActivoTrue(dto.getEmail());
+        if (perss.isEmpty()) {
+            return ResponseEntity.badRequest().body("La persona no existe o está inactiva.");
+        }
+
+        long idTipoDoc = Long.parseLong(dto.getTpoDocumento());
+        Optional<DominioEntity> tipdoc = dominioRepository.findById(idTipoDoc);
+        Optional<DominioEntity> rol = dominioRepository.findById(dto.getRols());
+
+        if (tipdoc.isEmpty() || rol.isEmpty()) {
+            return ResponseEntity.badRequest().body("Tipo de documento o rol no válidos.");
+        }
+
+        // Actualizar persona
+        PersonaEntity persona = perss.get();
+        persona.setNombres(dto.getNombre());
+        persona.setApellidos(dto.getApellido());
+        persona.setEmail(dto.getEmail());
+        persona.setActivo(true);
+        persona.setNumeroDocumento(Long.parseLong(dto.getNumeroDocumento()));
+        persona.setTipoDocumento(tipdoc.get());
+        LocalDateTime ahora = LocalDateTime.now();
+        persona.setFechaModificacion(ahora);
+        persona = personaRepository.save(persona);
+
+        // Actualizar seguridad (password)
+        if (dto.getPassword() != null && !dto.getPassword().isBlank() && dto.getPassword().length() > 6) {
+            Optional<SeguridadPersonaEntity> seguridades = seguridadPersonaRepository
+                    .findByPersona_EmailAndActivoTrueAndPersona_ActivoTrue(persona.getEmail());
+            seguridades.ifPresent(seg -> {
+                seg.setActivo(Boolean.FALSE);
+                seg.setFechaModificacion(ahora);
+                seguridadPersonaRepository.save(seg);
+            });
+
+            SeguridadPersonaEntity seguridad = new SeguridadPersonaEntity();
+            seguridad.setPersona(persona);
+            seguridad.setPassword(passwordEncoder.encode(dto.getPassword()));
+            seguridad.setFechaCreacion(ahora);
+            seguridad.setFechaModificacion(ahora);
+            seguridad.setActivo(true);
+            seguridadPersonaRepository.save(seguridad);
+        }
+
+        // Actualizar rol
+        List<PersonaRolEntity> rolesActivos = personaRolRepository.findByPersonaIdAndActivoTrue(persona.getId());
+        boolean mismoRol = rolesActivos.stream()
+                .anyMatch(r -> r.getRol().getId().equals(rol.get().getId()));
+
+        if (!mismoRol) {
+            // Desactivar roles activos actuales
+            for (PersonaRolEntity r : rolesActivos) {
+                r.setActivo(Boolean.FALSE);
+                r.setFechaModificacion(ahora);
+                personaRolRepository.save(r);
+            }
+            // Insertar nuevo rol
+            PersonaRolEntity nuevoRol = new PersonaRolEntity();
+            nuevoRol.setPersona(persona);
+            nuevoRol.setRol(rol.get());
+            nuevoRol.setActivo(true);
+            nuevoRol.setFechaCreacion(ahora);
+            nuevoRol.setFechaModificacion(ahora);
+            personaRolRepository.save(nuevoRol);
+        }
+
+        return ResponseEntity.ok("Persona actualizada exitosamente.");
+    }
+
     /*
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> delete(@PathVariable Long id) {
@@ -131,7 +206,7 @@ public class PersonaController {
         return ResponseEntity.ok(service.updateDTO(id, personaRegDTO));
     }
     
-    @GetMapping("/dto/getid/{id}")
+    @GetMapping("/dto/{id}")
     public ResponseEntity<PersonaDTO> getByIdDTO(@PathVariable Long id) {
         return service.getByIdDTO(id)
                 .map(ResponseEntity::ok)

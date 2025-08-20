@@ -19,19 +19,22 @@ public interface DivipolaCrudRepository extends JpaRepository<DivipolaEntity, Lo
         order by d.nombreDepartamento
     """)
     List<DepartamentoDTO> findDistinctDepartamentos();
-
+    
     @Query("""
-        select distinct new com.fenixtys.gestion.persistence.dto.MunicipioDTO(d.id, d.codigoMunicipio, d.nombreMunicipio, d.tipo, d.longitud, d.latitud
+        select distinct new com.fenixtys.gestion.persistence.dto.MunicipioDTO(d.id, d.codigoMunicipio, d.nombreMunicipio, d.codigoDepartamento,
+                    d.nombreDepartamento, d.tipo, d.longitud, d.latitud
         )
         from DivipolaEntity d
         where (:codigoDepartamento is null or d.codigoDepartamento = :codigoDepartamento)
         order by d.nombreMunicipio
     """)
-    List<MunicipioDTO> findDistinctMunicipiosByDepartamento(
-            @Param("codigoDepartamento") String codigoDepartamento);
+    List<MunicipioDTO> findDistinctAllMunicipios();
+
+    
 
     @Query("""
-        select distinct new com.fenixtys.gestion.persistence.dto.MunicipioDTO(d.id, d.codigoMunicipio, d.nombreMunicipio, d.tipo, d.longitud, d.latitud
+        select distinct new com.fenixtys.gestion.persistence.dto.MunicipioDTO(d.id, d.codigoMunicipio, d.nombreMunicipio, d.codigoDepartamento,
+                    d.nombreDepartamento , d.tipo, d.longitud, d.latitud
         )
         from DivipolaEntity d
         where (:codigoDepartamento is null or d.codigoDepartamento = :codigoDepartamento)
@@ -42,10 +45,23 @@ public interface DivipolaCrudRepository extends JpaRepository<DivipolaEntity, Lo
           )
         order by d.nombreMunicipio
     """)
-    List<MunicipioDTO> findFilteredMunicipiosByDepartamentoNombreCodigo(
+    List<MunicipioDTO> findFilteredMunicipiosByDepartamentoCodigoAsc(
             @Param("codigoDepartamento") String codigoDepartamento,
             @Param("filtro") String filtro);
+    
+    
+    @Query("""
+        select distinct new com.fenixtys.gestion.persistence.dto.MunicipioDTO(d.id, d.codigoMunicipio, d.nombreMunicipio, d.codigoDepartamento,
+                    d.nombreDepartamento , d.tipo, d.longitud, d.latitud
+        )
+        from DivipolaEntity d
+        where (:codigoDepartamento is null or d.codigoDepartamento = :codigoDepartamento)          
+        order by d.nombreMunicipio
+    """)
+    List<MunicipioDTO> findFilteredMunicipiosByCodigoDepAsc(
+            @Param("codigoDepartamento") String codigoDepartamento);
+    
 
     // Método derivado ajustado a los nombres reales de la entidad
-    List<DivipolaEntity> findByCodigoDepartamentoOrderByNombreMunicipioAsc(String codigoDepartamento);
+    
 }

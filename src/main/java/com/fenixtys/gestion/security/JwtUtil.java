@@ -18,25 +18,30 @@ import javax.crypto.SecretKey;
 @Component
 public class JwtUtil {
 
-    // ======== Props ========
-    @Value("${jwt.secret}")                 // clave en Base64 (>= 32 bytes = 256 bits)
-    private String secretBase64;
-
-    @Value("${jwt.expiration:3600000}")    // milisegundos (1h por defecto)
-    private long expirationMs;
-
-    // Opcional: issuer/audience
-    @Value("${jwt.issuer:fenixtys-gestion}")
-    private String issuer;
-
-    @Value("${jwt.audience:}")
-    private String audience; // vacío = no se añade
-
+    
     // ======== Claim keys (convención) ========
     public static final String CLAIM_ROLES = "roles";   // List<String>
     public static final String CLAIM_UID   = "uid";     // Long/String
     public static final String CLAIM_EMAIL = "email";   // String
     public static final String CLAIM_NAME  = "name";    // String
+    
+    
+    private final String secretBase64;
+    private final long   expirationMs;
+    private final String issuer;
+    private final String audience;
+
+    public JwtUtil(
+        @Value("${jwt.secret}") String secretBase64,
+        @Value("${jwt.expiration:3600000}") long expirationMs,
+        @Value("${jwt.issuer:fenixtys-gestion}") String issuer,
+        @Value("${jwt.audience:}") String audience) {
+      this.secretBase64 = secretBase64;
+      this.expirationMs = expirationMs;
+      this.issuer = issuer;
+      this.audience = audience;
+    }
+    
 
     // ======== Core ========
     private SecretKey getKey() {
@@ -172,4 +177,7 @@ public class JwtUtil {
         Set<String> tokAud = extractClaim(token, Claims::getAudience); // 0.12.x devuelve Set<String>
         return tokAud != null && tokAud.contains(audience);
     }
+
+    
+    
 }
