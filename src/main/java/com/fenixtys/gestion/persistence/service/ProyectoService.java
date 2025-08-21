@@ -1,11 +1,18 @@
 package com.fenixtys.gestion.persistence.service;
 
 import com.fenixtys.gestion.persistence.crud.ProyectoCrudRepository;
+import com.fenixtys.gestion.persistence.dto.ProyectoDTO;
+import com.fenixtys.gestion.persistence.entity.DivipolaEntity;
+import com.fenixtys.gestion.persistence.entity.DominioEntity;
 import com.fenixtys.gestion.persistence.entity.ProyectoEntity;
+import java.util.ArrayList;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.Optional;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
 public class ProyectoService {
@@ -29,6 +36,30 @@ public class ProyectoService {
         return repository.save(proyecto);
     }
 
+     // -------------------- BÚSQUEDAS --------------------
+
+    @Transactional(readOnly = true)
+    public List<ProyectoEntity> findByActivo(Boolean activo) {
+        return repository.findByActivo(activo);
+    }
+
+    @Transactional(readOnly = true)
+    public List<ProyectoEntity> findByNombre(String nombreExacto) {
+        return repository.findByActivoTrueAndNombresIgnoreCase(nombreExacto);
+    }
+
+    @Transactional(readOnly = true)
+    public List<ProyectoEntity> findByNombreContains(String fragmento) {
+        return repository.findByActivoTrueAndNombresContainingIgnoreCase(fragmento);
+    }
+
+    @Transactional(readOnly = true)
+    public Page<ProyectoEntity> search(String q, Boolean activo, Pageable pageable) {
+        return repository.search(q, activo, pageable);
+    }
+
+    
+    
     public ProyectoEntity update(Long id, ProyectoEntity proyecto) {
         return repository.findById(id).map(existing -> {
             existing.setNombres(proyecto.getNombres());
@@ -37,9 +68,50 @@ public class ProyectoService {
             return repository.save(existing);
         }).orElseThrow(() -> new RuntimeException("Proyecto no encontrado"));
     }
-
-/*    public void delete(Long id) {
-        repository.deleteById(id);
+    
+    
+    @Transactional(readOnly = true)
+    public List<ProyectoDTO> getAllDTO() {
+        return repository.findAllAsDto();
     }
-*/
+
+    @Transactional(readOnly = true)
+    public Optional<ProyectoDTO> getByIdDTO(Long id) {
+        return repository.findDtoById(id);
+    }
+
+    @Transactional(readOnly = true)
+    public Page<ProyectoDTO> searchDTO(String q, Boolean activo, Pageable pageable) {
+        return repository.searchDto(q, activo, pageable);
+    }
+    
+    @Transactional(readOnly = true)
+    public List<ProyectoDTO> findByNombreContainsDTO(String fragmento) {
+        List<ProyectoDTO> res = new ArrayList();
+        List<ProyectoEntity> regs = repository.findByActivoTrueAndNombresContainingIgnoreCase(fragmento);
+        for(ProyectoEntity row:regs){
+            ProyectoDTO reg = new ProyectoDTO();
+            DominioEntity entidadCompetenteGeneral = row.getEntidadCompetenteGeneral();
+            DominioEntity responsableSeguimiento   = row.getResponsableSeguimiento();
+            DominioEntity coordinacion             = row.getCoordinacion();
+            DivipolaEntity ciudad                  = row.getCiudad();
+
+            reg.setId(row.getId());
+            reg.setPadreId(row.getPadre()); // si tu campo padre es un Long (FK directa)
+            reg.setNombres(row.getNombres());
+            if (entidadCompetenteGeneral != null) reg.setIdEentidadCompetenteGeneral(entidadCompetenteGeneral.getId());
+            if (responsableSeguimiento != null)   reg.setIdResponsableSeguimiento(responsableSeguimiento.getId());
+            if (coordinacion != null)             reg.setIdCoordinacion(coordinacion.getId());
+            if (ciudad != null)                   reg.setIdCiudad(ciudad.getId());
+            reg.setEjeTema(row.getEjeTema());
+            reg.setEntidadCompetenteDetallado(row.getEntidadCompetenteDetallado());
+            reg.setValorPresupuestal(row.getValorPresupuestal());
+            reg.setFecha(row.getFecha());
+            reg.setActivo(row.getActivo());
+            res.add(reg);                        
+        }
+        return res;
+    }
+    
+
 }

@@ -3,21 +3,28 @@ package com.fenixtys.gestion.persistence.service;
 import com.fenixtys.gestion.persistence.crud.DivipolaCrudRepository;
 import com.fenixtys.gestion.persistence.dto.DepartamentoDTO;
 import com.fenixtys.gestion.persistence.dto.MunicipioDTO;
+import com.fenixtys.gestion.persistence.entity.DivipolaEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 @Transactional(readOnly = true)
 public class DivipolaService {
 
     private final DivipolaCrudRepository divipolaRepository;
+     
 
     public DivipolaService(DivipolaCrudRepository divipolaRepository) {
         this.divipolaRepository = divipolaRepository;
     }
 
+    public Optional<DivipolaEntity> getById(Long id) {
+        return divipolaRepository.findById(id);
+    }
+    
     /** Departamentos únicos ordenados por nombre. */
     public List<DepartamentoDTO> listarDepartamentos() {
         return divipolaRepository.findDistinctDepartamentos();

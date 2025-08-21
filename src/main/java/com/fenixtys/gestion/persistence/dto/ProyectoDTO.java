@@ -10,7 +10,7 @@ import java.time.LocalDateTime;
 public class ProyectoDTO {
  
     private Long id;
-    private Long padre;
+    private Long padreId;
     private String nombres;
     private Long idEentidadCompetenteGeneral;// Dominio
     private Long idResponsableSeguimiento;   // Dominio
@@ -30,12 +30,12 @@ public class ProyectoDTO {
         this.id = id;
     }
 
-    public Long getPadre() {
-        return padre;
+    public Long getPadreId() {
+        return padreId;
     }
 
-    public void setPadre(Long padre) {
-        this.padre = padre;
+    public void setPadreId(Long padreId) {
+        this.padreId = padreId;
     }
 
     public String getNombres() {
@@ -118,9 +118,9 @@ public class ProyectoDTO {
         this.activo = activo;
     }
 
-    public ProyectoDTO(Long id, Long padre, String nombres, Long idEentidadCompetenteGeneral, Long idResponsableSeguimiento, Long idCiudad, String ejeTema, String entidadCompetenteDetallado, Long idCoordinacion, BigDecimal valorPresupuestal, LocalDateTime fecha, Boolean activo) {
+    public ProyectoDTO(Long id, Long padreId, String nombres, Long idEentidadCompetenteGeneral, Long idResponsableSeguimiento, Long idCiudad, String ejeTema, String entidadCompetenteDetallado, Long idCoordinacion, BigDecimal valorPresupuestal, LocalDateTime fecha, Boolean activo) {
         this.id = id;
-        this.padre = padre;
+        this.padreId = padreId;
         this.nombres = nombres;
         this.idEentidadCompetenteGeneral = idEentidadCompetenteGeneral;
         this.idResponsableSeguimiento = idResponsableSeguimiento;
@@ -135,7 +135,7 @@ public class ProyectoDTO {
     
     public ProyectoDTO() {
         this.id = null;
-        this.padre = null;
+        this.padreId = null;
         this.nombres = null;
         this.idEentidadCompetenteGeneral = null;
         this.idResponsableSeguimiento = null;

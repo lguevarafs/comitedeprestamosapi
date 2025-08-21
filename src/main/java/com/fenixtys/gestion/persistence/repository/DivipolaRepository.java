@@ -8,6 +8,8 @@ import org.springframework.data.jpa.repository.Query;
 import java.util.List;
 
 public interface DivipolaRepository extends JpaRepository<DivipolaEntity, Long> {
+    
+    
 
     @Query("""
         select distinct new com.fenixtys.gestion.persistence.dto.DepartamentoDTO(
