@@ -82,16 +82,16 @@ public class PersonaController {
         if (perss.isPresent()) {
             return ResponseEntity.badRequest().body("El email ya está registrado.");
         }
-        long idTipoDoc = Long.parseLong(dto.getTpoDocumento());
+        Long idTipoDoc = dto.getIdtTpoDocumento();
         Optional<DominioEntity> tipdoc  = dominioRepository.findById(idTipoDoc);
-        Optional<DominioEntity> rol  = dominioRepository.findById(dto.getRols());
+        Optional<DominioEntity> rol  = dominioRepository.findById(dto.getRol());
         // Guardar persona
         PersonaEntity persona = new PersonaEntity();
-        persona.setNombres(dto.getNombre());
-        persona.setApellidos(dto.getApellido());
+        persona.setNombres(dto.getNombres());
+        persona.setApellidos(dto.getApellidos());
         persona.setEmail(dto.getEmail());
         persona.setActivo(true);
-        Long docnum = Long.parseLong(dto.getNumeroDocumento());
+        Long docnum =dto.getIdtTpoDocumento();
         persona.setNumeroDocumento(docnum);;
         persona.setTipoDocumento(tipdoc.get());
         LocalDateTime ahora = LocalDateTime.now();
@@ -129,9 +129,9 @@ public class PersonaController {
             return ResponseEntity.badRequest().body("La persona no existe o está inactiva.");
         }
 
-        long idTipoDoc = Long.parseLong(dto.getTpoDocumento());
+        Long idTipoDoc = dto.getIdtTpoDocumento();
         Optional<DominioEntity> tipdoc = dominioRepository.findById(idTipoDoc);
-        Optional<DominioEntity> rol = dominioRepository.findById(dto.getRols());
+        Optional<DominioEntity> rol = dominioRepository.findById(dto.getRol());
 
         if (tipdoc.isEmpty() || rol.isEmpty()) {
             return ResponseEntity.badRequest().body("Tipo de documento o rol no válidos.");
@@ -139,11 +139,11 @@ public class PersonaController {
 
         // Actualizar persona
         PersonaEntity persona = perss.get();
-        persona.setNombres(dto.getNombre());
-        persona.setApellidos(dto.getApellido());
+        persona.setNombres(dto.getNombres());
+        persona.setApellidos(dto.getApellidos());
         persona.setEmail(dto.getEmail());
         persona.setActivo(true);
-        persona.setNumeroDocumento(Long.parseLong(dto.getNumeroDocumento()));
+        persona.setNumeroDocumento(dto.getNumeroDocumento());
         persona.setTipoDocumento(tipdoc.get());
         LocalDateTime ahora = LocalDateTime.now();
         persona.setFechaModificacion(ahora);
