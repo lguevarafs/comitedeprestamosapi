@@ -66,24 +66,25 @@ public class FileUploadController {
 
     
     
-    private void  FechaDelSistema(Long idProyecto,Long idTipoFichero,UploadDTO fichero){
-        Optional<ProyectoEntity> pory =  proyectoService.getById(idProyecto);
-        Optional<DominioEntity>  doms = dominioRepository.findById(idProyecto);
-        ProyectoEntity pryReg = pory.get();
-        DominioEntity dom = doms.get();
+    private void FechaDelSistema(Long idProyecto, Long idTipoFichero, UploadDTO fichero) {
+        ProyectoEntity pryReg = proyectoService.getById(idProyecto)
+                .orElseThrow(() -> new IllegalArgumentException("Proyecto no encontrado: " + idProyecto));
+
+        DominioEntity dom = dominioRepository.findById(idTipoFichero)
+                .orElseThrow(() -> new IllegalArgumentException("Tipo de fichero no encontrado: " + idTipoFichero));
+
         LocalDateTime ahora = LocalDateTime.now();
-        DocumentoEntity Doc = new DocumentoEntity();
-        Doc.setActivo(Boolean.TRUE);
-        Doc.setAprobado(Boolean.FALSE);
-        Doc.setDescripcion(fichero.getFileNAme());
-        Doc.setTexto(fichero.getTexto());
-        Doc.setFechaCreacion(ahora);
-        Doc.setFechaModificacion(ahora);
-        Doc.setProyecto(pryReg);        
-        Doc.setTipo(dom);
-        documentoService.save(Doc);        
-    }
-    
+        DocumentoEntity doc = new DocumentoEntity();
+        doc.setActivo(Boolean.TRUE);
+        doc.setAprobado(Boolean.FALSE);
+        doc.setDescripcion(fichero.getFileNAme()); // ojo a la ortografía del getter en tu DTO
+        doc.setTexto(fichero.getTexto());
+        doc.setFechaCreacion(ahora);
+        doc.setFechaModificacion(ahora);
+        doc.setProyecto(pryReg);
+        doc.setTipo(dom);
+        documentoService.save(doc);
+    } 
     
                   
     @PostMapping(
@@ -92,7 +93,7 @@ public class FileUploadController {
      )
      public ResponseEntity<String> handleFileUploadFotos(
             @RequestParam("file") MultipartFile file,
-            @RequestParam(name = "idpersona") String idpersona) {
+            @RequestParam(name = "idpersona") Long idpersona) {
 
         try {
             // Directorio base según tipo
@@ -118,7 +119,7 @@ public class FileUploadController {
                     .format(java.time.format.DateTimeFormatter.ofPattern("yyyyMMdd_HHmmss"));
 
             // Nuevo nombre → original + "_" + timestamp + extensión
-            String newFilename = originalName + "_" + timestamp + extension;
+            String newFilename = originalName.replaceAll(" ", "_").trim() + "_" + timestamp + extension;
 
             // Construye la ruta destino
             Path target = baseDir.resolve(newFilename).normalize();
@@ -132,9 +133,9 @@ public class FileUploadController {
             }
 
             // Actualizar persona
-            long idPersona = Long.parseLong(idpersona);
-            PersonaEntity persona = personaService.getById(idPersona)
-                    .orElseThrow(() -> new RuntimeException("Persona no encontrada con id: " + idPersona));
+            
+            PersonaEntity persona = personaService.getById(idpersona)
+                    .orElseThrow(() -> new RuntimeException("Persona no encontrada con id: " + idpersona));
             persona.setFoto(target.toString());
             personaService.save(persona);
 
@@ -149,121 +150,107 @@ public class FileUploadController {
     
  
     @PostMapping(
-        value = "/uploaddocs",
-        consumes = org.springframework.http.MediaType.MULTIPART_FORM_DATA_VALUE
-     )
+        value = {"/uploaddocs", "/uploaddocumen"}, // acepta ambos
+        consumes = org.springframework.http.MediaType.MULTIPART_FORM_DATA_VALUE,
+        produces = org.springframework.http.MediaType.APPLICATION_JSON_VALUE
+    )
     public ResponseEntity<UploadDTO> handleFileUploadDocs(
             @RequestParam("file") MultipartFile file,
             @RequestParam(name = "idproyecto") Long idproyecto,
-            @RequestParam(name = "idproyecto") Long idTipoFichero) {
+            @RequestParam(name = "idTipoFichero") Long idTipoFichero) {
 
         UploadDTO fichero = new UploadDTO();
+        fichero.setIdProyecto(idproyecto);
         Path target = null;
-        String contentType = file.getContentType();
-        int control = 0;
-
-        String original = file.getOriginalFilename();
-        if (original == null || original.isBlank()) {
-            fichero.setMensaje("Nombre de archivo vacío.");
-            fichero.setEstado(Boolean.FALSE);
-            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(fichero);
-        }
-
-        // Normaliza: nombre base + extensión
-        String baseName = Paths.get(original).getFileName().toString();
-        String extension = "";
-        int dotIndex = baseName.lastIndexOf(".");
-        if (dotIndex >= 0) {
-            extension = baseName.substring(dotIndex); // incluye "."
-            baseName = baseName.substring(0, dotIndex);
-        }
-
-        // Genera timestamp limpio
-        String timestamp = java.time.LocalDateTime.now()
-                .format(java.time.format.DateTimeFormatter.ofPattern("yyyyMMdd_HHmmss"));
-
-        // Nuevo nombre: <nombreOriginal>_<timestamp>.<ext>
-        String filename = baseName + "_" + timestamp + extension;
-
-        // Determinar tipo
-        String ext = extension.replace(".", "").toLowerCase();
-        if ("application/msword".equals(contentType)
-                || "application/vnd.openxmlformats-officedocument.wordprocessingml.document".equals(contentType)
-                || ext.equals("doc") || ext.equals("docx")) {
-            control = 1;
-        } else if ("application/vnd.ms-excel".equals(contentType)
-                || "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet".equals(contentType)
-                || ext.equals("xls") || ext.equals("xlsx")) {
-            control = 2;
-        } else if ("application/pdf".equals(contentType) || ext.equals("pdf")) {
-            control = 3;
-        }
 
         try {
-            // /home/lguevara/amazon/uploads/docs/<idproyecto>
-            Path baseDir = UPLOAD_DIR_DOCS.resolve(Long.toString(idproyecto));
+            // Validación nombre
+            String original = file.getOriginalFilename();
+            if (original == null || original.isBlank()) {
+                fichero.setMensaje("Nombre de archivo vacío.");
+                fichero.setEstado(Boolean.FALSE);
+                return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(fichero);
+            }
+
+            // Normaliza nombre + extensión
+            String baseName = Paths.get(original).getFileName().toString();
+            String extension = "";
+            int dotIndex = baseName.lastIndexOf(".");
+            if (dotIndex >= 0) {
+                extension = baseName.substring(dotIndex);
+                baseName = baseName.substring(0, dotIndex);
+            }
+
+            String timestamp = LocalDateTime.now()
+                    .format(DateTimeFormatter.ofPattern("yyyyMMdd_HHmmss"));
+            String filename = baseName.replaceAll(" ", "_").trim() + "_" + timestamp + extension;
+
+            // Carpeta: /docs/<idproyecto>
+            Path baseDir = UPLOAD_DIR_DOCS.resolve(idproyecto.toString());
             target = baseDir.resolve(filename).normalize();
 
-            // Crea carpeta si no existe
             Files.createDirectories(baseDir);
-
-            // Copia el archivo con el nuevo nombre
             try (InputStream in = file.getInputStream()) {
                 Files.copy(in, target, StandardCopyOption.REPLACE_EXISTING);
             }
 
             fichero.setFileNAme(filename);
 
-            // Procesar contenido según tipo
+            // Detecta tipo (por contentType o extensión)
+            String contentType = file.getContentType();
+            String ext = extension.replace(".", "").toLowerCase();
+            int control = 0;
+            if ("application/msword".equals(contentType)
+                    || "application/vnd.openxmlformats-officedocument.wordprocessingml.document".equals(contentType)
+                    || ext.equals("doc") || ext.equals("docx")) {
+                control = 1;
+            } else if ("application/vnd.ms-excel".equals(contentType)
+                    || "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet".equals(contentType)
+                    || ext.equals("xls") || ext.equals("xlsx")) {
+                control = 2;
+            } else if ("application/pdf".equals(contentType) || ext.equals("pdf")) {
+                control = 3;
+            }
+
+            // Extrae texto según tipo
             String sTexto = "";
             switch (control) {
-                case 1:
-                    sTexto = wordTextService.anyWordToText(file);
-                    break;
-                case 2:
+                case 1 -> sTexto = wordTextService.anyWordToText(file);
+                case 2 -> {
                     Map<String, List<Map<String, String>>> dato = excelService.readAllSheets(file);
                     StringBuilder sb = new StringBuilder();
                     for (Map.Entry<String, List<Map<String, String>>> entry : dato.entrySet()) {
-                        String key = entry.getKey();
-                        List<Map<String, String>> listaDeMapas = entry.getValue();
-                        for (Map<String, String> mapa : listaDeMapas) {
-                            sb.append("********* ").append(key).append(" ****************\n");
-                            for (Map.Entry<String, String> inner : mapa.entrySet()) {
-                                sb.append("   ").append(inner.getKey())
-                                        .append(" = ")
-                                        .append(inner.getValue())
-                                        .append("\n");
-                            }
+                        String hoja = entry.getKey();
+                        List<Map<String, String>> filas = entry.getValue();
+                        for (Map<String, String> fila : filas) {
+                            sb.append("********* ").append(hoja).append(" ****************\n");
+                            fila.forEach((k, v) -> sb.append("   ").append(k).append(" = ").append(v).append("\n"));
                         }
                     }
                     sTexto = sb.toString();
-                    break;
-                case 3:
-                    sTexto = ocrPdfService.ocrToText(file);
-                    break;
+                }
+                case 3 -> sTexto = ocrPdfService.ocrToText(file);
+                default -> sTexto = ""; // tipo no reconocido
             }
 
             fichero.setTexto(sTexto);
             fichero.setEstado(Boolean.TRUE);
-            fichero.setMensaje("Archivo subido correctamente y registrado en la base datos como: " + filename);
+            fichero.setMensaje("Archivo subido correctamente y registrado como: " + filename);
+
+            // Guarda metadatos SOLO si existe el archivo
             if (Files.exists(target)) {
-                FechaDelSistema(idproyecto,idTipoFichero,fichero);
+                FechaDelSistema(idproyecto, idTipoFichero, fichero);
             }
+
             return ResponseEntity.ok(fichero);
 
         } catch (IOException e) {
             fichero.setMensaje("Error al guardar archivo: " + e.getMessage());
             fichero.setEstado(Boolean.FALSE);
-            if (Files.exists(target)) {
-                FechaDelSistema(idproyecto,idTipoFichero,fichero);
-            }
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(fichero);
-        } catch (Exception ex) {            
+        } catch (Exception ex) {
             fichero.setMensaje("Error procesando archivo: " + ex.getMessage());
             fichero.setEstado(Boolean.FALSE);
-            if (Files.exists(target)) {
-                FechaDelSistema(idproyecto,idTipoFichero,fichero);
-            }
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(fichero);
         }
     }

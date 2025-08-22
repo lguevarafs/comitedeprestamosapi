@@ -49,9 +49,11 @@ public class PersonaController {
     }
 
     @GetMapping("/dto/getdto")
-    public ResponseEntity<ApiResponse<Void>> getAllDTO() {
-        service.getAllDTO();
-        return ok("Listado de personas (DTO) obtenido.");
+    public ResponseEntity<ApiResponse<java.util.List<PersonaDTO>>> getAllDTO() {
+        java.util.List<PersonaDTO> data = service.getAllDTO(); // debe retornar List<PersonaDTO>
+        return ResponseEntity.ok(
+            new ApiResponse<>(true, "Listado de personas (DTO) obtenido.", data, HttpStatus.OK.value())
+        );
     }
 
     @GetMapping("/{id}")

@@ -322,7 +322,10 @@ CREATE  TABLE rolmenu (
 	CONSTRAINT pk_rolmenu PRIMARY KEY ( rme_id )
  );
 
-CREATE UNIQUE INDEX idx_rolmenu_ops_rol ON rolmenu (rme_id_men,rme_id_rol);
+CREATE UNIQUE INDEX idx_rolmenu_ops_rol ON rolmenu (rme_id_men,rme_id_rol)
+WHERE rme_activo = true;
+
+
 
 -- Documentación de la tabla
 COMMENT ON TABLE rolmenu IS 'Tabla que gestiona la relación entre roles y menús del sistema. Determina qué opciones del sistema son accesibles para cada rol.';
@@ -1558,7 +1561,8 @@ CREATE  TABLE proyectoseguimineto (
 	prs_espertinte       bigint,
 	prs_indicadores      character varying(2500),
 	prs_estadoobservaciones      character varying(2500),
-	prs_usopresupuestal numeric(19,2) DEFAULT 0,	
+	prs_usopresupuestal  numeric(19,2) DEFAULT 0,	
+	prs_usoadicion       boolean DEFAULT true,   	
 	prs_crea             timestamp DEFAULT now() NOT NULL  ,
 	prs_modifica         timestamp DEFAULT now() NOT NULL  ,
 	prp_activo           boolean DEFAULT true,   	
@@ -1577,15 +1581,14 @@ COMMENT ON TABLE proyectoseguimineto IS 'Tabla que almacena los seguiminto de pr
 
 -- Documentación de cada columna
 COMMENT ON COLUMN proyectoseguimineto.prs_id IS 'Identificador único del proyectoseguimineto (autoincremental).';
-COMMENT ON COLUMN proyectoseguimineto.prs_per_id IS 'Identificador del proyectoseguimineto padre. Si es 0, el proyectoseguimineto no tiene padre.';
-COMMENT ON COLUMN proyectoseguimineto.prs_estadoobservaciones IS 'Nombre del proyectoseguimineto. Es único en el sistema.';
+COMMENT ON COLUMN proyectoseguimineto.prs_per_id IS 'Identificador del la persona que hace  el seguimineto.';
+COMMENT ON COLUMN proyectoseguimineto.prs_pry_id IS 'Identificador del proyecto  de seguimineto.';
+COMMENT ON COLUMN proyectoseguimineto.prs_estadoobservaciones IS 'Descripcion observasion.';
+COMMENT ON COLUMN proyectoseguimineto.prs_espertinte IS 'Es pertinente actualmente asociado a dominio.';
+COMMENT ON COLUMN proyectoseguimineto.prs_usopresupuestal IS 'Es valor presupuesta de uso o adicion.';
+COMMENT ON COLUMN proyectoseguimineto.prs_usoadicion IS 'indica si es  uso o adicion.';
 COMMENT ON COLUMN proyectoseguimineto.prs_crea IS 'Fecha y hora de creación del registro.';
 COMMENT ON COLUMN proyectoseguimineto.prs_modifica IS 'Fecha y hora de última modificación del registro.';
--- COMMENT ON COLUMN proyectoseguimineto.prs_entidad_competente_general IS 'Identificador del dominio EntidadCompetenteGeneral.';
--- COMMENT ON COLUMN proyectoseguimineto.prs_responsable_seguiimento IS 'Identificador  del dominio responsableSeguimientoMRA_OPIAC.';
--- COMMENT ON COLUMN proyectoseguimineto.prs_ciudad IS 'La ciudad del proyectoseguimineto.';
--- COMMENT ON COLUMN proyectoseguimineto.prs_eje_tema IS 'Ejedel tema.';
--- COMMENT ON COLUMN proyectoseguimineto.prs_entidad_competente_detallado IS 'Detalle en texto asociado a la entidad competente.';
 
 
 CREATE SEQUENCE seq_proyectopersona START WITH 1 INCREMENT BY 1;
@@ -1602,7 +1605,9 @@ CREATE  TABLE proyectopersona (
 	CONSTRAINT pk_proyectopersona PRIMARY KEY ( prp_id )
  );
 
-CREATE UNIQUE INDEX idx_proyectopersona_nombre ON proyectopersona (prp_per_id,prp_pry_id);
+CREATE UNIQUE INDEX idx_proyectopersona_nombre ON proyectopersona (prp_per_id,prp_pry_id)
+WHERE prp_activo = true;
+
 
 
 -- Documentación de la tabla

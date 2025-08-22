@@ -11,7 +11,7 @@ package com.fenixtys.gestion.persistence.dto;
 public class UploadDTO {
     private String FileNAme;
     private String Texto;    
-    private String IdProyecto;
+    private Long IdProyecto;
     private String mensaje;
     private Boolean estado;
 
@@ -31,11 +31,11 @@ public class UploadDTO {
         this.Texto = Texto;
     }
 
-    public String getIdProyecto() {
+    public Long getIdProyecto() {
         return IdProyecto;
     }
 
-    public void setIdProyecto(String IdProyecto) {
+    public void setIdProyecto(Long IdProyecto) {
         this.IdProyecto = IdProyecto;
     }
 
@@ -55,7 +55,7 @@ public class UploadDTO {
         this.estado = estado;
     }
 
-    public UploadDTO(String FileNAme, String Texto, String IdProyecto, String mensaje, Boolean estado) {
+    public UploadDTO(String FileNAme, String Texto, Long IdProyecto, String mensaje, Boolean estado) {
         this.FileNAme = FileNAme;
         this.Texto = Texto;
         this.IdProyecto = IdProyecto;
@@ -65,7 +65,7 @@ public class UploadDTO {
     
     
 
-    public UploadDTO(String FileNAme, String Texto, String IdProyecto) {
+    public UploadDTO(String FileNAme, String Texto, Long IdProyecto) {
         this.FileNAme = FileNAme;
         this.Texto = Texto;
         this.IdProyecto = IdProyecto;

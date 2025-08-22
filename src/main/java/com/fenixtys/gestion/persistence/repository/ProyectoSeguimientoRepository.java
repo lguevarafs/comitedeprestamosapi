@@ -1,38 +1,38 @@
 package com.fenixtys.gestion.persistence.repository;
 
-import com.fenixtys.gestion.persistence.crud.ProyectoSeguimientoCrudRepository;
 import com.fenixtys.gestion.persistence.entity.ProyectoSeguimientoEntity;
-import org.springframework.stereotype.Repository;
-
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
+import org.springframework.stereotype.Repository;
 
 @Repository
-public class ProyectoSeguimientoRepository {
+public interface ProyectoSeguimientoRepository
+        extends JpaRepository<ProyectoSeguimientoEntity, Long>,
+                JpaSpecificationExecutor<ProyectoSeguimientoEntity> {
 
-    private final ProyectoSeguimientoCrudRepository crud;
+    // Búsquedas básicas
+    List<ProyectoSeguimientoEntity> findByActivo(Boolean activo);
+    List<ProyectoSeguimientoEntity> findByActivoTrue();
+    Page<ProyectoSeguimientoEntity> findAllByActivoTrue(Pageable pageable);
 
-    public ProyectoSeguimientoRepository(ProyectoSeguimientoCrudRepository crud) {
-        this.crud = crud;
-    }
+    // Por proyecto/persona (usando los campos simples)
+    List<ProyectoSeguimientoEntity> findByIdPry(Long idPry);
+    List<ProyectoSeguimientoEntity> findByIdPryAndActivo(Long idPry, Boolean activo);
+    List<ProyectoSeguimientoEntity> findByIdPer(Long idPer);
 
-    public List<ProyectoSeguimientoEntity> getAll() {
-        return (List<ProyectoSeguimientoEntity>) crud.findAll();
-    }
+    // Por relación ManyToOne (si quieres navegar por la entidad relacionada)
+    List<ProyectoSeguimientoEntity> findByProyecto_Id(Long proyectoId);
+    List<ProyectoSeguimientoEntity> findByProyecto_IdAndActivoTrue(Long proyectoId);
 
-    public Optional<ProyectoSeguimientoEntity> getById(Long id) {
-        return crud.findById(id);
-    }
+    // Por fechas
+    List<ProyectoSeguimientoEntity> findByFechaCreacionBetween(LocalDateTime from, LocalDateTime to);
+    List<ProyectoSeguimientoEntity> findByFechaModificacionBetween(LocalDateTime from, LocalDateTime to);
 
-    public List<ProyectoSeguimientoEntity> getByProyecto(Long proyectoId) {
-        return crud.findByProyecto_Id(proyectoId);
-    }
-
-    public ProyectoSeguimientoEntity save(ProyectoSeguimientoEntity entity) {
-        return crud.save(entity);
-    }
-
-    public void delete(Long id) {
-        crud.deleteById(id);
-    }
+    
+    boolean existsByIdPryAndActivoTrue(Long idPry);
 }
