@@ -23,6 +23,10 @@ import java.net.URI;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 
 @RestController
 @RequestMapping("/api/personas")
@@ -49,12 +53,36 @@ public class PersonaController {
     }
 
     @GetMapping("/dto/getdto")
-    public ResponseEntity<ApiResponse<java.util.List<PersonaDTO>>> getAllDTO() {
-        java.util.List<PersonaDTO> data = service.getAllDTO(); // debe retornar List<PersonaDTO>
+    public ResponseEntity<ApiResponse<List<PersonaDTO>>> getAllDTO() {
+        List<PersonaDTO> data = service.getAllDTO(); // debe retornar List<PersonaDTO>
         return ResponseEntity.ok(
             new ApiResponse<>(true, "Listado de personas (DTO) obtenido.", data, HttpStatus.OK.value())
         );
     }
+    
+    
+    @GetMapping("/dto/getdtopaginado")
+    public ResponseEntity<ApiResponse<Page<PersonaDTO>>> listarPersonasDTO(
+            @RequestParam(defaultValue = "0")  int page,
+            @RequestParam(defaultValue = "10") int size,
+            @RequestParam(defaultValue = "id") String sortBy,
+            @RequestParam(defaultValue = "asc") String direction
+    ) {
+        Sort sort = direction.equalsIgnoreCase("desc")
+                ? Sort.by(sortBy).descending()
+                : Sort.by(sortBy).ascending();
+
+        Pageable pageable = PageRequest.of(page, size, sort);                
+        // Obtener entidades paginadas
+        Page<PersonaEntity> entityPage = service.getAllPag(true, pageable);
+        Page<PersonaDTO> dtoPage = entityPage.map(this::toDTO);
+
+        return ResponseEntity.ok(
+            new ApiResponse<>(true, "Listado de personas (DTO) paginado.", dtoPage, HttpStatus.OK.value())
+        );
+    }
+
+
 
     @GetMapping("/{id}")
     public ResponseEntity<ApiResponse<Void>> getById(@PathVariable Long id) {
@@ -206,5 +234,24 @@ public class PersonaController {
     private ResponseEntity<ApiResponse<Void>> created(String location, String message) {
         return ResponseEntity.created(URI.create(location))
                 .body(new ApiResponse<>(true, message, null, HttpStatus.CREATED.value()));
+    }
+    
+    
+    // Mapper sencillo (puedes usar MapStruct o ModelMapper si quieres automatizar)
+    private PersonaDTO toDTO(PersonaEntity entity) {
+        PersonaDTO dto = new PersonaDTO();
+        dto.setId(entity.getId());
+        dto.setNombres(entity.getNombres());
+        dto.setApellidos(entity.getApellidos());
+        dto.setEmail(entity.getEmail());
+        dto.setNumeroDocumento(entity.getNumeroDocumento());
+        dto.setActivo(entity.getActivo());
+        dto.setFoto(entity.getFoto());
+        dto.setFechaCreacion(entity.getFechaCreacion());
+        dto.setFechaModificacion(entity.getFechaModificacion());
+        if (entity.getTipoDocumento() != null) {
+            dto.setIdtTpoDocumento(entity.getTipoDocumento().getId());
+        }
+        return dto;
     }
 }

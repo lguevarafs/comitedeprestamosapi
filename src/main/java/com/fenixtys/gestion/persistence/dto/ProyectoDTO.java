@@ -12,7 +12,7 @@ public class ProyectoDTO {
     private Long id;
     private Long padreId;
     private String nombres;
-    private Long idEentidadCompetenteGeneral;// Dominio
+    private Long idEntidadCompetenteGeneral;// Dominio idEentidadCompetenteGeneral
     private Long idResponsableSeguimiento;   // Dominio
     private Long idCiudad;       // idDIVIPOLA
     private String ejeTema;
@@ -20,6 +20,7 @@ public class ProyectoDTO {
     private Long idCoordinacion;    // Dominio
     private BigDecimal valorPresupuestal;
     private LocalDateTime fecha;
+    private LocalDateTime fechaCrea;
     private Boolean activo;
 
     public Long getId() {
@@ -46,12 +47,12 @@ public class ProyectoDTO {
         this.nombres = nombres;
     }
 
-    public Long getIdEentidadCompetenteGeneral() {
-        return idEentidadCompetenteGeneral;
+    public Long getIdEntidadCompetenteGeneral() {
+        return idEntidadCompetenteGeneral;
     }
 
-    public void setIdEentidadCompetenteGeneral(Long idEentidadCompetenteGeneral) {
-        this.idEentidadCompetenteGeneral = idEentidadCompetenteGeneral;
+    public void setIdEntidadCompetenteGeneral(Long idEntidadCompetenteGeneral) {
+        this.idEntidadCompetenteGeneral = idEntidadCompetenteGeneral;
     }
 
     public Long getIdResponsableSeguimiento() {
@@ -118,11 +119,41 @@ public class ProyectoDTO {
         this.activo = activo;
     }
 
-    public ProyectoDTO(Long id, Long padreId, String nombres, Long idEentidadCompetenteGeneral, Long idResponsableSeguimiento, Long idCiudad, String ejeTema, String entidadCompetenteDetallado, Long idCoordinacion, BigDecimal valorPresupuestal, LocalDateTime fecha, Boolean activo) {
+    public LocalDateTime getFechaCrea() {
+        return fechaCrea;
+    }
+
+    public void setFechaCrea(LocalDateTime fechaCrea) {
+        this.fechaCrea = fechaCrea;
+    }
+
+    
+    
+    
+    public ProyectoDTO(Long id, Long padreId, String nombres, Long idEntidadCompetenteGeneral, Long idResponsableSeguimiento, Long idCiudad, String ejeTema, String entidadCompetenteDetallado, Long idCoordinacion, BigDecimal valorPresupuestal, LocalDateTime fecha, LocalDateTime fechaCrea, Boolean activo) {
         this.id = id;
         this.padreId = padreId;
         this.nombres = nombres;
-        this.idEentidadCompetenteGeneral = idEentidadCompetenteGeneral;
+        this.idEntidadCompetenteGeneral = idEntidadCompetenteGeneral;
+        this.idResponsableSeguimiento = idResponsableSeguimiento;
+        this.idCiudad = idCiudad;
+        this.ejeTema = ejeTema;
+        this.entidadCompetenteDetallado = entidadCompetenteDetallado;
+        this.idCoordinacion = idCoordinacion;
+        this.valorPresupuestal = valorPresupuestal;
+        this.fecha = fecha;
+        this.fechaCrea = fechaCrea;
+        this.activo = activo;
+    }
+    
+    
+    
+
+    public ProyectoDTO(Long id, Long padreId, String nombres, Long idEntidadCompetenteGeneral, Long idResponsableSeguimiento, Long idCiudad, String ejeTema, String entidadCompetenteDetallado, Long idCoordinacion, BigDecimal valorPresupuestal, LocalDateTime fecha, Boolean activo) {
+        this.id = id;
+        this.padreId = padreId;
+        this.nombres = nombres;
+        this.idEntidadCompetenteGeneral = idEntidadCompetenteGeneral;
         this.idResponsableSeguimiento = idResponsableSeguimiento;
         this.idCiudad = idCiudad;
         this.ejeTema = ejeTema;
@@ -137,7 +168,7 @@ public class ProyectoDTO {
         this.id = null;
         this.padreId = null;
         this.nombres = null;
-        this.idEentidadCompetenteGeneral = null;
+        this.idEntidadCompetenteGeneral = null;
         this.idResponsableSeguimiento = null;
         this.idCiudad = null;
         this.ejeTema = null;

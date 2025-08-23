@@ -1562,6 +1562,7 @@ CREATE  TABLE proyectoseguimineto (
 	prs_indicadores      character varying(2500),
 	prs_estadoobservaciones      character varying(2500),
 	prs_usopresupuestal  numeric(19,2) DEFAULT 0,	
+	prs_tiempoproyecto   timestamp,
 	prs_usoadicion       boolean DEFAULT true,   	
 	prs_crea             timestamp DEFAULT now() NOT NULL  ,
 	prs_modifica         timestamp DEFAULT now() NOT NULL  ,
@@ -1586,6 +1587,7 @@ COMMENT ON COLUMN proyectoseguimineto.prs_pry_id IS 'Identificador del proyecto 
 COMMENT ON COLUMN proyectoseguimineto.prs_estadoobservaciones IS 'Descripcion observasion.';
 COMMENT ON COLUMN proyectoseguimineto.prs_espertinte IS 'Es pertinente actualmente asociado a dominio.';
 COMMENT ON COLUMN proyectoseguimineto.prs_usopresupuestal IS 'Es valor presupuesta de uso o adicion.';
+COMMENT ON COLUMN proyectoseguimineto.prs_tiempoproyecto IS 'Es valor que modifica la fecha final del proyecto.';
 COMMENT ON COLUMN proyectoseguimineto.prs_usoadicion IS 'indica si es  uso o adicion.';
 COMMENT ON COLUMN proyectoseguimineto.prs_crea IS 'Fecha y hora de creación del registro.';
 COMMENT ON COLUMN proyectoseguimineto.prs_modifica IS 'Fecha y hora de última modificación del registro.';
@@ -1772,3 +1774,20 @@ COMMENT ON COLUMN flujoaprobacion.fab_activo IS 'Estado del seguimiento: TRUE (a
   "tpoDocumento": "5",
   "tpoDocumentos": 5
 }
+
+
+CREATE  TABLE proyectoseguimineto ( 
+	prs_id               bigint DEFAULT nextval('seq_proyectoseguimineto'::regclass) NOT NULL  ,
+	prs_per_id           bigint not null, 
+	prs_pry_id           bigint not null, 
+	prs_recogePND        character varying(2500),
+	prs_espertinte       bigint,
+	prs_indicadores      character varying(2500),
+	prs_estadoobservaciones      character varying(2500),
+	prs_usopresupuestal  numeric(19,2) DEFAULT 0,	
+	prs_usoadicion       boolean DEFAULT true,   	
+	prs_crea             timestamp DEFAULT now() NOT NULL  ,
+	prs_tiempoproyecto   timestamp ,
+	prp_activo           boolean DEFAULT true,   	
+	CONSTRAINT pk_proyectoseguimineto PRIMARY KEY ( prs_id )
+ );

@@ -22,7 +22,9 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 
 @RestController
 @RequestMapping("/api/proyectos")
@@ -58,7 +60,7 @@ public class ProyectoController {
             reg.setId(row.getId());
             reg.setPadreId(row.getPadre()); // si tu campo padre es un Long (FK directa)
             reg.setNombres(row.getNombres());
-            if (entidadCompetenteGeneral != null) reg.setIdEentidadCompetenteGeneral(entidadCompetenteGeneral.getId());
+            if (entidadCompetenteGeneral != null) reg.setIdEntidadCompetenteGeneral(entidadCompetenteGeneral.getId());
             if (responsableSeguimiento != null)   reg.setIdResponsableSeguimiento(responsableSeguimiento.getId());
             if (coordinacion != null)             reg.setIdCoordinacion(coordinacion.getId());
             if (ciudad != null)                   reg.setIdCiudad(ciudad.getId());
@@ -66,6 +68,7 @@ public class ProyectoController {
             reg.setEntidadCompetenteDetallado(row.getEntidadCompetenteDetallado());
             reg.setValorPresupuestal(row.getValorPresupuestal());
             reg.setFecha(row.getFecha());
+            reg.setFechaCrea(row.getCrea());
             reg.setActivo(row.getActivo());
 
             dtos.add(reg);
@@ -75,6 +78,30 @@ public class ProyectoController {
             new ApiResponse<>(true, "Listado de proyectos (DTO).", dtos, HttpStatus.OK.value())
         );
     }
+    
+    
+    @GetMapping("/dtopaginado")
+    public ResponseEntity<ApiResponse<Page<ProyectoDTO>>> getAllDTO(
+            @RequestParam(defaultValue = "0")  int page,
+            @RequestParam(defaultValue = "10") int size,
+            @RequestParam(defaultValue = "id") String sortBy,
+            @RequestParam(defaultValue = "asc") String direction
+    ) {
+        Sort sort = direction.equalsIgnoreCase("desc")
+                ? Sort.by(sortBy).descending()
+                : Sort.by(sortBy).ascending();
+
+        Pageable pageable = PageRequest.of(page, size, sort);
+
+        Page<ProyectoEntity> entities = proyectoService.getAllPag(pageable);
+
+        Page<ProyectoDTO> dtos = entities.map(this::toDto);
+
+        return ResponseEntity.ok(
+            new ApiResponse<>(true, "Listado de proyectos (DTO) paginado.", dtos, HttpStatus.OK.value())
+        );
+    }
+
     
     
     @GetMapping("/dto/contains")
@@ -116,7 +143,7 @@ public class ProyectoController {
         reg.setId(row.getId());
         reg.setPadreId(row.getPadre());
         reg.setNombres(row.getNombres());
-        if (entidadCompetenteGeneral != null) reg.setIdEentidadCompetenteGeneral(entidadCompetenteGeneral.getId());
+        if (entidadCompetenteGeneral != null) reg.setIdEntidadCompetenteGeneral(entidadCompetenteGeneral.getId());
         if (responsableSeguimiento != null)   reg.setIdResponsableSeguimiento(responsableSeguimiento.getId());
         if (coordinacion != null)             reg.setIdCoordinacion(coordinacion.getId());
         if (ciudad != null)                   reg.setIdCiudad(ciudad.getId());
@@ -138,7 +165,7 @@ public class ProyectoController {
         }
 
         // 🔒 Validar nulos ANTES de findById
-        if (dto.getIdEentidadCompetenteGeneral() == null) return badRequest("idEentidadCompetenteGeneral es obligatorio.");
+        if (dto.getIdEntidadCompetenteGeneral() == null) return badRequest("idEentidadCompetenteGeneral es obligatorio.");
         if (dto.getIdResponsableSeguimiento()   == null) return badRequest("idResponsableSeguimiento es obligatorio.");
         if (dto.getIdCoordinacion()             == null) return badRequest("idCoordinacion es obligatorio.");
         if (dto.getIdCiudad()                   == null) return badRequest("idCiudad es obligatorio.");
@@ -148,7 +175,7 @@ public class ProyectoController {
             return badRequest("Proyecto padre no existe.");
         }
 
-        var entidadCompetenteGeneral = dominioRepository.findById(dto.getIdEentidadCompetenteGeneral())
+        var entidadCompetenteGeneral = dominioRepository.findById(dto.getIdEntidadCompetenteGeneral())
             .orElse(null);
         var responsableSeguimiento = dominioRepository.findById(dto.getIdResponsableSeguimiento())
             .orElse(null);
@@ -205,13 +232,15 @@ public class ProyectoController {
         }
 
         // Validar que los IDs requeridos no sean null ANTES de findById(...)
-        if (dto.getIdEentidadCompetenteGeneral() == null) return badRequest("idEentidadCompetenteGeneral es obligatorio.");
+        if (dto.getIdEntidadCompetenteGeneral() == null) return badRequest("idEentidadCompetenteGeneral es obligatorio.");
         if (dto.getIdResponsableSeguimiento()   == null) return badRequest("idResponsableSeguimiento es obligatorio.");
         if (dto.getIdCoordinacion()             == null) return badRequest("idCoordinacion es obligatorio.");
         if (dto.getIdCiudad()                   == null) return badRequest("idCiudad es obligatorio.");
+        if (dto.getFecha()  == null) return badRequest("La fecha fin delproyecto.");
+        if (dto.getFechaCrea()== null) return badRequest("La fecha inicio delproyecto.");
 
         // Cargar relaciones (si alguna no existe -> 400)
-        var entidadCompetenteGeneral = dominioRepository.findById(dto.getIdEentidadCompetenteGeneral()).orElse(null);
+        var entidadCompetenteGeneral = dominioRepository.findById(dto.getIdEntidadCompetenteGeneral()).orElse(null);
         var responsableSeguimiento   = dominioRepository.findById(dto.getIdResponsableSeguimiento()).orElse(null);
         var coordinacion             = dominioRepository.findById(dto.getIdCoordinacion()).orElse(null);
         var ciudad                   = divipolaService.getById(dto.getIdCiudad()).orElse(null);
@@ -231,6 +260,7 @@ public class ProyectoController {
         p.setEntidadCompetenteGeneral(entidadCompetenteGeneral);
         p.setEntidadCompetenteDetallado(dto.getEntidadCompetenteDetallado());
         p.setFecha(dto.getFecha());
+        p.setCrea(dto.getFechaCrea());
         p.setPadre(dto.getPadreId()); // si el campo 'padre' es Long en la entidad
         p.setResponsableSeguimiento(responsableSeguimiento);
         p.setValorPresupuestal(dto.getValorPresupuestal());
@@ -262,7 +292,31 @@ public class ProyectoController {
         return ResponseEntity.ok(new ApiResponse<>(true, "OK", page.getContent(), 200));
     }
 
-    
+
+
+    private ProyectoDTO toDto(ProyectoEntity row) {
+        ProyectoDTO reg = new ProyectoDTO();
+
+        DominioEntity entidadCompetenteGeneral = row.getEntidadCompetenteGeneral();
+        DominioEntity responsableSeguimiento   = row.getResponsableSeguimiento();
+        DominioEntity coordinacion             = row.getCoordinacion();
+        DivipolaEntity ciudad                  = row.getCiudad();
+
+        reg.setId(row.getId());
+        reg.setPadreId(row.getPadre());
+        reg.setNombres(row.getNombres());
+        if (entidadCompetenteGeneral != null) reg.setIdEntidadCompetenteGeneral(entidadCompetenteGeneral.getId());
+        if (responsableSeguimiento != null)   reg.setIdResponsableSeguimiento(responsableSeguimiento.getId());
+        if (coordinacion != null)             reg.setIdCoordinacion(coordinacion.getId());
+        if (ciudad != null)                   reg.setIdCiudad(ciudad.getId());
+        reg.setEjeTema(row.getEjeTema());
+        reg.setEntidadCompetenteDetallado(row.getEntidadCompetenteDetallado());
+        reg.setValorPresupuestal(row.getValorPresupuestal());
+        reg.setFecha(row.getFecha());
+        reg.setFechaCrea(row.getCrea());
+        reg.setActivo(row.getActivo());
+        return reg;
+    }    
     
     
     // -------------------- Helpers uniformes --------------------

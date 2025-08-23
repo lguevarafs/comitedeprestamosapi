@@ -1,5 +1,6 @@
 package com.fenixtys.gestion.persistence.dto;
 
+
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
@@ -16,6 +17,7 @@ public class ProyectoSeguimientoDTO {
     private String indicadores;
     private String observaciones;
     private BigDecimal usopresupuestal;
+    private LocalDateTime tiempoProyecto;
     private Boolean seUsaAdiciona;
     private Boolean activo;
     private LocalDateTime fechaCreacion;
@@ -115,6 +117,14 @@ public class ProyectoSeguimientoDTO {
 
     public void setFechaModificacion(LocalDateTime fechaModificacion) {
         this.fechaModificacion = fechaModificacion;
+    }
+
+    public LocalDateTime getTiempoProyecto() {
+        return tiempoProyecto;
+    }
+
+    public void setTiempoProyecto(LocalDateTime tiempoProyecto) {
+        this.tiempoProyecto = tiempoProyecto;
     }
     
     

@@ -50,6 +50,11 @@ public class ProyectoSeguimientoEntity {
     // DDL: prs_usopresupuestal numeric(19,2) default 0
     @Column(name = "prs_usopresupuestal", precision = 19, scale = 2)
     private BigDecimal usopresupuestal;
+   
+    
+    // DDL: prs_crea timestamp not null
+    @Column(name = "prs_tiempoproyecto", nullable = false)
+    private LocalDateTime tiempoProyecto;
 
     // DDL: prs_usoadicion boolean default true
     @Column(name = "prs_usoadicion")
@@ -70,6 +75,16 @@ public class ProyectoSeguimientoEntity {
     public Long getId() {
         return id;
     }
+
+    public LocalDateTime getTiempoProyecto() {
+        return tiempoProyecto;
+    }
+
+    public void setTiempoProyecto(LocalDateTime tiempoProyecto) {
+        this.tiempoProyecto = tiempoProyecto;
+    }
+    
+    
 
     public void setId(Long id) {
         this.id = id;

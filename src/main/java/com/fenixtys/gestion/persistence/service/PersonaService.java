@@ -10,6 +10,8 @@ import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.Optional;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 
 @Service
 public class PersonaService {
@@ -23,7 +25,9 @@ public class PersonaService {
         this.repositoryDominio = repositoryDominio;
     }
 
-    
+    /**
+     * Retorna las personas paginadas en formato DTO
+     */
     
     
     public List<PersonaEntity> getAll() {
@@ -54,6 +58,14 @@ public class PersonaService {
     /*public void delete(Long id) {
         repository.deleteById(id);
     }*/
+    
+        
+    public Page<PersonaEntity> getAllPag(Boolean activo, Pageable pageable) {
+        return repository.findAll(pageable);
+    }
+    
+    
+    
     
     public List<PersonaDTO> getAllDTO() {
         List<PersonaEntity>  perEntidad = repository.findAll();

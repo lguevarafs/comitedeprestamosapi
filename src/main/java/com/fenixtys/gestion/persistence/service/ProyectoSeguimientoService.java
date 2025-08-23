@@ -19,10 +19,10 @@ import java.util.Optional;
 @Transactional(readOnly = true)
 public class ProyectoSeguimientoService {
 
-    private final ProyectoSeguimientoCrudRepository repository;
+    private final ProyectoSeguimientoCrudRepository proyectoSeguimintoRepository;
 
-    public ProyectoSeguimientoService() {
-        this.repository = null;
+    public ProyectoSeguimientoService(ProyectoSeguimientoCrudRepository proyectoSeguimintoRepository) {
+        this.proyectoSeguimintoRepository = proyectoSeguimintoRepository;
     }
 
     /* =========================================================
@@ -39,6 +39,7 @@ public class ProyectoSeguimientoService {
         dto.setIndicadores(e.getIndicadores());      // campo String en la entidad
         dto.setObservaciones(e.getObservaciones());
         dto.setUsopresupuestal(e.getUsopresupuestal());
+        dto.setTiempoProyecto(e.getTiempoProyecto());
         dto.setSeUsaAdiciona(e.getSeUsaAdiciona());
         dto.setActivo(e.getActivo());
         dto.setFechaCreacion(e.getFechaCreacion());
@@ -57,6 +58,7 @@ public class ProyectoSeguimientoService {
         e.setIndicadores(dto.getIndicadores());      // campo String en la entidad
         e.setObservaciones(dto.getObservaciones());
         e.setUsopresupuestal(dto.getUsopresupuestal());
+        e.setTiempoProyecto(dto.getTiempoProyecto());
         e.setSeUsaAdiciona(dto.getSeUsaAdiciona());
         e.setActivo(dto.getActivo());
         e.setFechaCreacion(dto.getFechaCreacion());
@@ -72,6 +74,7 @@ public class ProyectoSeguimientoService {
         target.setIndicadores(src.getIndicadores());
         target.setObservaciones(src.getObservaciones());
         target.setUsopresupuestal(src.getUsopresupuestal());
+        target.setTiempoProyecto(src.getTiempoProyecto());
         target.setSeUsaAdiciona(src.getSeUsaAdiciona());
         target.setActivo(src.getActivo());
     }
@@ -80,12 +83,12 @@ public class ProyectoSeguimientoService {
      * CRUD básico (Entity)
      * ========================================================= */
     public Optional<ProyectoSeguimientoEntity> obtenerPorId(Long id) {
-        return repository.findById(id);
+        return proyectoSeguimintoRepository.findById(id);
     }
 
     public List<ProyectoSeguimientoEntity> listarTodo() {
         List<ProyectoSeguimientoEntity> out = new ArrayList<>();
-        repository.findAll().forEach(out::add); // CrudRepository devuelve Iterable
+        proyectoSeguimintoRepository.findAll().forEach(out::add); // CrudRepository devuelve Iterable
         return out;
     }
 
@@ -94,15 +97,15 @@ public class ProyectoSeguimientoService {
         LocalDateTime ahora = LocalDateTime.now();
         if (entidad.getFechaCreacion() == null) entidad.setFechaCreacion(ahora);
         entidad.setFechaModificacion(ahora);
-        return repository.save(entidad);
+        return proyectoSeguimintoRepository.save(entidad);
     }
 
     @Transactional
     public Optional<ProyectoSeguimientoEntity> actualizar(Long id, ProyectoSeguimientoEntity cambios) {
-        return repository.findById(id).map(actual -> {
+        return proyectoSeguimintoRepository.findById(id).map(actual -> {
             copyUpdatableFields(actual, cambios);
             actual.setFechaModificacion(LocalDateTime.now());
-            return repository.save(actual);
+            return proyectoSeguimintoRepository.save(actual);
         });
     }
 /*
@@ -118,7 +121,7 @@ public class ProyectoSeguimientoService {
      * CRUD con DTO
      * ========================================================= */
     public Optional<ProyectoSeguimientoDTO> obtenerDtoPorId(Long id) {
-        return repository.findById(id).map(this::toDTO);
+        return proyectoSeguimintoRepository.findById(id).map(this::toDTO);
     }
 
     @Transactional
@@ -127,7 +130,7 @@ public class ProyectoSeguimientoService {
         LocalDateTime ahora = LocalDateTime.now();
         entidad.setFechaCreacion(ahora);
         entidad.setFechaModificacion(ahora);
-        ProyectoSeguimientoEntity saved = repository.save(entidad);
+        ProyectoSeguimientoEntity saved = proyectoSeguimintoRepository.save(entidad);
         return toDTO(saved);
     }
 
@@ -136,42 +139,48 @@ public class ProyectoSeguimientoService {
         ProyectoSeguimientoEntity cambios = toEntity(dto);
         return actualizar(id, cambios).map(this::toDTO);
     }
+    
+    
+    public Page<ProyectoSeguimientoEntity> findByProyectoId(Long idProyecto, Pageable pageable) {
+        return proyectoSeguimintoRepository.findByProyectoId(idProyecto, pageable);
+    }
+    
 
     /* =========================================================
      * Consultas específicas
      * ========================================================= */
     public List<ProyectoSeguimientoEntity> listarActivos() {
-        return repository.findByActivoTrue();
+        return proyectoSeguimintoRepository.findByActivoTrue();
     }
 
     public List<ProyectoSeguimientoEntity> listarPorActivo(Boolean activo) {
-        return repository.findByActivo(activo);
+        return proyectoSeguimintoRepository.findByActivo(activo);
     }
 
     public Page<ProyectoSeguimientoDTO> listarActivos(Pageable pageable) {
-        return repository.findAllByActivoTrue(pageable).map(this::toDTO);
+        return proyectoSeguimintoRepository.findAllByActivoTrue(pageable).map(this::toDTO);
     }
 
     public List<ProyectoSeguimientoEntity> listarPorProyectoId(Long idPry) {
-        return repository.findByIdPry(idPry);
+        return proyectoSeguimintoRepository.findByIdPry(idPry);
     }
 
     public List<ProyectoSeguimientoEntity> listarPorProyectoIdYActivo(Long idPry, Boolean activo) {
-        return repository.findByIdPryAndActivo(idPry, activo);
+        return proyectoSeguimintoRepository.findByIdPryAndActivo(idPry, activo);
     }
 
     public List<ProyectoSeguimientoEntity> listarPorPersonaId(Long idPer) {
-        return repository.findByIdPer(idPer);
+        return  proyectoSeguimintoRepository.findByIdPer(idPer);
     }
 
     public List<ProyectoSeguimientoEntity> listarPorProyectoRelacion(Long proyectoId) {
-        return repository.findByProyecto_Id(proyectoId);
+        return  proyectoSeguimintoRepository.findByProyecto_Id(proyectoId);
     }
 
 
 
     public boolean existeSeguimientoActivoPorProyecto(Long idPry) {
-        return repository.existsByIdPryAndActivoTrue(idPry);
+        return  proyectoSeguimintoRepository.existsByIdPryAndActivoTrue(idPry);
     }
 
     /* =========================================================
@@ -188,10 +197,10 @@ public class ProyectoSeguimientoService {
     }
 
     private Optional<ProyectoSeguimientoEntity> cambiarEstado(Long id, boolean estado) {
-        return repository.findById(id).map(ent -> {
+        return  proyectoSeguimintoRepository.findById(id).map(ent -> {
             ent.setActivo(estado);
             ent.setFechaModificacion(LocalDateTime.now());
-            return repository.save(ent);
+            return  proyectoSeguimintoRepository.save(ent);
         });
     }
 }

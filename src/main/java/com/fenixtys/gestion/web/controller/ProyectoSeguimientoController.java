@@ -31,6 +31,8 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.stream.Collectors;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
 
 @RestController
 @RequestMapping("/api/proyectos-seguimiento")
@@ -120,6 +122,30 @@ public class ProyectoSeguimientoController {
             new ApiResponse<>(true, "Listado de seguimientos (DTO) obtenido.", ret, HttpStatus.OK.value())
         );
     }
+    
+    
+    @GetMapping("/dtoproyectoidpaginado")
+    public ResponseEntity<ApiResponse<Page<ProyectoSeguimientoDTO>>> getAllDTOProyectoIdPag(
+            @RequestParam("idProyecto") Long idProyecto,
+            @RequestParam(defaultValue = "0")  int page,
+            @RequestParam(defaultValue = "10") int size,
+            @RequestParam(defaultValue = "id") String sortBy,
+            @RequestParam(defaultValue = "asc") String direction
+    ) {
+        Sort sort = direction.equalsIgnoreCase("desc")
+                ? Sort.by(sortBy).descending()
+                : Sort.by(sortBy).ascending();
+        Pageable pageable = PageRequest.of(page, size, sort);
+
+        Page<ProyectoSeguimientoEntity> pageEntities = service.findByProyectoId(idProyecto, pageable);
+
+        Page<ProyectoSeguimientoDTO> pageDTO = pageEntities.map(this::toDTO);
+
+        return ResponseEntity.ok(
+            new ApiResponse<>(true, "Listado de seguimientos (DTO) paginado.", pageDTO, HttpStatus.OK.value())
+        );
+    }
+
 
     @PutMapping("/guardar")
     public ResponseEntity<ApiResponse<ProyectoSeguimientoEntity>> setAllDTOProyectoId(@RequestBody ProyectoSeguimientoDTO e) {

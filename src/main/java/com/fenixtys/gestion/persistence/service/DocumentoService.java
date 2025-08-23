@@ -38,8 +38,8 @@ public class DocumentoService {
             return repository.save(existing);
         }).orElseThrow(() -> new RuntimeException("Documento no encontrado"));
     }
-
+/*
     public void delete(Long id) {
         repository.deleteById(id);
-    }
+    }*/
 }

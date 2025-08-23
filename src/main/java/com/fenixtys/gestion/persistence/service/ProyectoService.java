@@ -27,6 +27,10 @@ public class ProyectoService {
     public List<ProyectoEntity> getAll() {
         return repository.findAll();
     }
+    
+    public Page<ProyectoEntity> getAllPag(Pageable pageable) {
+        return repository.findAll(pageable);
+    }
 
     public Optional<ProyectoEntity> getById(Long id) {
         return repository.findById(id);
@@ -99,7 +103,7 @@ public class ProyectoService {
             reg.setId(row.getId());
             reg.setPadreId(row.getPadre()); // si tu campo padre es un Long (FK directa)
             reg.setNombres(row.getNombres());
-            if (entidadCompetenteGeneral != null) reg.setIdEentidadCompetenteGeneral(entidadCompetenteGeneral.getId());
+            if (entidadCompetenteGeneral != null) reg.setIdEntidadCompetenteGeneral(entidadCompetenteGeneral.getId());
             if (responsableSeguimiento != null)   reg.setIdResponsableSeguimiento(responsableSeguimiento.getId());
             if (coordinacion != null)             reg.setIdCoordinacion(coordinacion.getId());
             if (ciudad != null)                   reg.setIdCiudad(ciudad.getId());

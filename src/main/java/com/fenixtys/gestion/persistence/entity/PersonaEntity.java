@@ -24,7 +24,7 @@ public class PersonaEntity {
     @Column(name = "per_apellidos", nullable = false, length = 200)
     private String apellidos;
     
-    @Column(name = "per_foto", nullable = false, length = 700)
+    @Column(name = "per_foto")
     private String foto;
 
     @ManyToOne
@@ -137,7 +137,9 @@ public class PersonaEntity {
     public void setFoto(String foto) {
         this.foto = foto;
     }
+
     
     
+        
     
 }
