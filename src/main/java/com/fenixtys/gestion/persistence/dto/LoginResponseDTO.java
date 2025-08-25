@@ -3,11 +3,17 @@ package com.fenixtys.gestion.persistence.dto;
 
 import com.fenixtys.gestion.persistence.entity.PersonaEntity;
 import com.fenixtys.gestion.persistence.entity.PersonaRolEntity;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.text.Normalizer;
 import java.util.ArrayList;
+import java.util.Base64;
 import java.util.List;
 import java.util.Comparator;
 import java.util.Objects;
+import java.util.Optional;
 import java.util.TreeSet;
 import java.util.stream.Collectors;
 
@@ -27,12 +33,44 @@ public class LoginResponseDTO {
            
     private String email;
 
-         
+    private String foto;
+    
+    private String foto64;
     
     private List<PersonaRolDTO> RolesPersoana;
     
     
     private List<String> RolesPersoanaList;
+    
+    
+    private String getDocumentoEntityFileAsBase64Json(String fichero) {
+        if(fichero!=null){
+            if(fichero.isEmpty() || fichero.trim().length()<=0){
+              return null;
+            }    
+        }
+        Path baseDir = Paths.get("/home/lguevara/amazon/uploads/fotos").toAbsolutePath().normalize();
+        Path target = baseDir.resolve(fichero).normalize();
+
+        // Evita que accedan fuera del directorio base
+        if (!target.startsWith(baseDir)) {
+            return  "";
+        }
+
+        if (!Files.exists(target) || !Files.isRegularFile(target)) {
+            return "";
+        }
+
+        try {
+            byte[] fileContent = Files.readAllBytes(target);
+            String base64 = Base64.getEncoder().encodeToString(fileContent);
+            return base64;
+        } catch (IOException e) {
+            e.printStackTrace();
+            return "";
+        }
+    }
+    
     
     private static String sinTildes(String s) {
         if (s == null) return null;
@@ -47,6 +85,8 @@ public class LoginResponseDTO {
         this.nombres = people.getNombres();
         this.apellidos = people.getApellidos();
         this.email = people.getEmail();
+        this.foto  = people.getFoto();
+        this.foto64 = getDocumentoEntityFileAsBase64Json(this.foto);        
         PersonaRolDTO auxi= new PersonaRolDTO();
         List<PersonaRolDTO>  rolesAsignados =  new ArrayList();
         List<String> RolesPersoanaList =  new ArrayList();;
@@ -153,7 +193,22 @@ public class LoginResponseDTO {
         this.email = email;
     }
 
-    
+    public String getFoto() {
+        return foto;
+    }
+
+    public void setFoto(String foto) {
+        this.foto = foto;
+    }
+
+    public String getFoto64() {
+        return foto64;
+    }
+
+    public void setFoto64(String foto64) {
+        this.foto64 = foto64;
+    }
+
     public List<PersonaRolDTO> getRolesPersoana() {
         return RolesPersoana;
     }
@@ -176,6 +231,8 @@ public class LoginResponseDTO {
         this.apellidos = apellidos;
         this.email = email;
         this.RolesPersoana = RolesPersoana;
+        this.foto = null;
+        this.foto64 = null;
     }
 
     
@@ -186,6 +243,8 @@ public class LoginResponseDTO {
         this.apellidos = null;
         this.email = null;
         this.RolesPersoana = null;
+        this.foto = null;
+        this.foto64 = null;
     }    
     
     

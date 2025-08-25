@@ -24,6 +24,8 @@ public class JwtUtil {
     public static final String CLAIM_UID   = "uid";     // Long/String
     public static final String CLAIM_EMAIL = "email";   // String
     public static final String CLAIM_NAME  = "name";    // String
+    public static final String CLAIM_PHOTHO  = "photo";    // String
+    public static final String CLAIM_PHOTHOBASE64  = "base64";    // String
     
     
     private final String secretBase64;

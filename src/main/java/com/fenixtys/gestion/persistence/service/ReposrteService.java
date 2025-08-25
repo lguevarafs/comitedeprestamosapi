@@ -9,7 +9,6 @@ import com.fenixtys.gestion.persistence.dto.ProyectoDTO;
 import com.fenixtys.gestion.persistence.dto.ProyectoSeguimientoDTO;
 import com.fenixtys.gestion.persistence.dto.ReporteDTO;
 import com.fenixtys.gestion.persistence.entity.DocumentoEntity;
-import com.fenixtys.gestion.persistence.entity.DominioEntity;
 import com.fenixtys.gestion.persistence.entity.ProyectoEntity;
 import com.fenixtys.gestion.persistence.entity.ProyectoSeguimientoEntity;
 import org.springframework.stereotype.Service;
@@ -20,7 +19,6 @@ import java.math.BigDecimal;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
-import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Base64;
 import java.util.List;
@@ -39,7 +37,7 @@ public class ReposrteService {
     private final DominioCrudRepository repositoryDominio;
     private final ProyectoSeguimientoCrudRepository proyectoSeguimientoRepository;
     
-    private static final Path UPLOAD_DIR_DOCS = Paths.get("/home/lguevara/amazon/uploads/docs");
+    private final Path UPLOAD_DIR_DOCS = Paths.get("/home/lguevara/amazon/uploads/docs");
 
     public ReposrteService(DocumentoCrudRepository docRepository,
                           ProyectoCrudRepository proyectoRepository,

@@ -7,12 +7,13 @@ package com.fenixtys.gestion.persistence.service;
 import com.fenixtys.gestion.persistence.dto.LoginResponseDTO;
 import com.fenixtys.gestion.persistence.entity.PersonaEntity;
 import com.fenixtys.gestion.persistence.entity.PersonaRolEntity;
-import com.fenixtys.gestion.persistence.entity.SeguridadPersonaEntity;
+
 import com.fenixtys.gestion.persistence.repository.PersonaRepository;
 import com.fenixtys.gestion.persistence.repository.PersonaRolRepository;
-import com.fenixtys.gestion.persistence.repository.SeguridadPersonaRepository;
+
 import com.fenixtys.gestion.security.JwtUtil;
 import com.fenixtys.gestion.security.UserDetailsServiceImpl;
+
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -90,8 +91,6 @@ public class AuthService {
             extra.put(JwtUtil.CLAIM_EMAIL, perso.get().getEmail());
             extra.put(JwtUtil.CLAIM_NAME, perso.get().getNombres() + " " + perso.get().getApellidos());
             extra.put(JwtUtil.CLAIM_ROLES, auxiliarListaRoles.getRolesPersoanaList());
-            
-
             // Combinar roles (desde authorities) + extra claims:
             String token = jwtUtil.generateToken(userDetails.getUsername(),
                                                  userDetails.getAuthorities(),
