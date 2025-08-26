@@ -1,7 +1,8 @@
 package com.fenixtys.gestion.persistence.dto;
 
 import java.math.BigDecimal;
-import java.time.LocalDateTime;
+import java.util.Date;
+
 
 /**
  *
@@ -19,8 +20,8 @@ public class ProyectoDTO {
     private String entidadCompetenteDetallado;
     private Long idCoordinacion;    // Dominio
     private BigDecimal valorPresupuestal;
-    private LocalDateTime fecha;
-    private LocalDateTime fechaCrea;
+    private Date fecha;
+    private Date fechaCrea;
     private Boolean activo;
 
     public Long getId() {
@@ -103,11 +104,11 @@ public class ProyectoDTO {
         this.valorPresupuestal = valorPresupuestal;
     }
 
-    public LocalDateTime getFecha() {
+    public Date getFecha() {
         return fecha;
     }
 
-    public void setFecha(LocalDateTime fecha) {
+    public void setFecha(Date fecha) {
         this.fecha = fecha;
     }
 
@@ -119,18 +120,28 @@ public class ProyectoDTO {
         this.activo = activo;
     }
 
-    public LocalDateTime getFechaCrea() {
+    public Date getFechaCrea() {
         return fechaCrea;
     }
 
-    public void setFechaCrea(LocalDateTime fechaCrea) {
+    public void setFechaCrea(Date fechaCrea) {
         this.fechaCrea = fechaCrea;
     }
 
     
+    public ProyectoDTO(Long id, Long padreId, String nombres,
+                   Long idEntidadCompetenteGeneral, Long idResponsableSeguimiento, Long idCiudad,
+                   String ejeTema, String entidadCompetenteDetallado, Long idCoordinacion,
+                   BigDecimal valorPresupuestal, java.time.LocalDateTime fechaLdt, Boolean activo) {
+    this(id, padreId, nombres, idEntidadCompetenteGeneral, idResponsableSeguimiento, idCiudad,
+         ejeTema, entidadCompetenteDetallado, idCoordinacion, valorPresupuestal,
+         fechaLdt == null ? null : java.util.Date.from(fechaLdt
+             .atZone(java.time.ZoneId.systemDefault()).toInstant()),
+         activo);
+    }
     
     
-    public ProyectoDTO(Long id, Long padreId, String nombres, Long idEntidadCompetenteGeneral, Long idResponsableSeguimiento, Long idCiudad, String ejeTema, String entidadCompetenteDetallado, Long idCoordinacion, BigDecimal valorPresupuestal, LocalDateTime fecha, LocalDateTime fechaCrea, Boolean activo) {
+    public ProyectoDTO(Long id, Long padreId, String nombres, Long idEntidadCompetenteGeneral, Long idResponsableSeguimiento, Long idCiudad, String ejeTema, String entidadCompetenteDetallado, Long idCoordinacion, BigDecimal valorPresupuestal, Date fecha, Date fechaCrea, Boolean activo) {
         this.id = id;
         this.padreId = padreId;
         this.nombres = nombres;
@@ -149,7 +160,7 @@ public class ProyectoDTO {
     
     
 
-    public ProyectoDTO(Long id, Long padreId, String nombres, Long idEntidadCompetenteGeneral, Long idResponsableSeguimiento, Long idCiudad, String ejeTema, String entidadCompetenteDetallado, Long idCoordinacion, BigDecimal valorPresupuestal, LocalDateTime fecha, Boolean activo) {
+    public ProyectoDTO(Long id, Long padreId, String nombres, Long idEntidadCompetenteGeneral, Long idResponsableSeguimiento, Long idCiudad, String ejeTema, String entidadCompetenteDetallado, Long idCoordinacion, BigDecimal valorPresupuestal, Date fecha, Boolean activo) {
         this.id = id;
         this.padreId = padreId;
         this.nombres = nombres;

@@ -19,8 +19,11 @@ import java.math.BigDecimal;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.Base64;
+import java.util.Date;
 import java.util.List;
 import java.util.Optional;
 import java.util.logging.Level;
@@ -68,10 +71,19 @@ public class ReposrteService {
         ProyectoDTO proyectoDTO = toDTOProyecto(proyectoOpt.get());
         
         if (proyectoDTO != null) {
-            proyectoDTO.setFechaCrea(proyectoOpt.get().getCrea());
+            
+            LocalDateTime localDateTime1 =proyectoDTO.getFecha().toInstant()
+                                         .atZone(ZoneId.systemDefault())
+                                         .toLocalDateTime();
+            LocalDateTime localDateTime2 =proyectoDTO.getFecha().toInstant()
+                                         .atZone(ZoneId.systemDefault())
+                                         .toLocalDateTime();
+            Date date = Date.from(proyectoOpt.get().getCrea().atZone(ZoneId.systemDefault()).toInstant());        
+            
+            proyectoDTO.setFechaCrea(date);
             reporte.setProyecto(proyectoDTO);
-            reporte.setFechaIniciProyecto(proyectoDTO.getFechaCrea());
-            reporte.setFechaFinProyecto(proyectoDTO.getFecha());
+            reporte.setFechaIniciProyecto(localDateTime1);
+            reporte.setFechaFinProyecto(localDateTime2);
             reporte.setValorPresupuestal(proyectoDTO.getValorPresupuestal());
             
             List<ProyectoSeguimientoEntity> seguimientos = proyectoSeguimientoRepository.findByIdPry(idProyecto);
@@ -136,10 +148,18 @@ public class ReposrteService {
         ProyectoDTO proyectoDTO = toDTOProyecto(proyectoOpt.get());
         
         if (proyectoDTO != null) {
-            proyectoDTO.setFechaCrea(proyectoOpt.get().getCrea());
+            LocalDateTime localDateTime1 =proyectoDTO.getFecha().toInstant()
+                                         .atZone(ZoneId.systemDefault())
+                                         .toLocalDateTime();
+            LocalDateTime localDateTime2 =proyectoDTO.getFecha().toInstant()
+                                         .atZone(ZoneId.systemDefault())
+                                         .toLocalDateTime();
+            Date date = Date.from(proyectoOpt.get().getCrea().atZone(ZoneId.systemDefault()).toInstant());        
+            
+            proyectoDTO.setFechaCrea(date);
             reporte.setProyecto(proyectoDTO);
-            reporte.setFechaIniciProyecto(proyectoDTO.getFechaCrea());
-            reporte.setFechaFinProyecto(proyectoDTO.getFecha());
+            reporte.setFechaIniciProyecto(localDateTime1);
+            reporte.setFechaFinProyecto(localDateTime2);
             reporte.setValorPresupuestal(proyectoDTO.getValorPresupuestal());
             
             List<ProyectoSeguimientoEntity> seguimientos = proyectoSeguimientoRepository.findByIdPry(idProyecto);
@@ -207,7 +227,8 @@ public class ReposrteService {
         dto.setIndicadores(entity.getIndicadores());
         dto.setObservaciones(entity.getObservaciones());
         dto.setUsopresupuestal(entity.getUsopresupuestal());
-        dto.setTiempoProyecto(entity.getTiempoProyecto());
+        Date date = Date.from(entity.getTiempoProyecto().atZone(ZoneId.systemDefault()).toInstant());
+        dto.setTiempoProyecto(date);
         dto.setSeUsaAdiciona(entity.getSeUsaAdiciona());
         dto.setActivo(entity.getActivo());
         dto.setFechaCreacion(entity.getFechaCreacion());
@@ -231,7 +252,7 @@ public class ReposrteService {
             entity.getEntidadCompetenteDetallado(),
             entity.getCoordinacion() != null ? entity.getCoordinacion().getId() : null,
             entity.getValorPresupuestal(),
-            entity.getFecha(),
+            entity.getFechaDate(),
             entity.getActivo()
         );
     }

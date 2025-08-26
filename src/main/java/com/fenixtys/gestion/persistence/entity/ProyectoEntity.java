@@ -7,6 +7,8 @@ import lombok.ToString;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.time.ZoneId;
+import java.util.Date;
 
 @Data
 @Entity
@@ -154,6 +156,11 @@ public class ProyectoEntity {
 
     public LocalDateTime getFecha() {
         return fecha;
+    }
+    
+    public Date getFechaDate() {
+        Date date = Date.from(fecha.atZone(ZoneId.systemDefault()).toInstant());      
+        return date;
     }
 
     public void setFecha(LocalDateTime fecha) {

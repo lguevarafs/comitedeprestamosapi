@@ -16,7 +16,9 @@ import org.springframework.web.bind.annotation.*;
 
 import java.net.URI;
 import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -67,8 +69,10 @@ public class ProyectoController {
             reg.setEjeTema(row.getEjeTema());
             reg.setEntidadCompetenteDetallado(row.getEntidadCompetenteDetallado());
             reg.setValorPresupuestal(row.getValorPresupuestal());
-            reg.setFecha(row.getFecha());
-            reg.setFechaCrea(row.getCrea());
+            Date date = Date.from(row.getFecha().atZone(ZoneId.systemDefault()).toInstant());
+            Date date1 = Date.from(row.getCrea().atZone(ZoneId.systemDefault()).toInstant());
+            reg.setFecha(date);
+            reg.setFechaCrea(date1);
             reg.setActivo(row.getActivo());
 
             dtos.add(reg);
@@ -150,7 +154,8 @@ public class ProyectoController {
         reg.setEjeTema(row.getEjeTema());
         reg.setEntidadCompetenteDetallado(row.getEntidadCompetenteDetallado());
         reg.setValorPresupuestal(row.getValorPresupuestal());
-        reg.setFecha(row.getFecha());
+        Date date = Date.from(row.getFecha().atZone(ZoneId.systemDefault()).toInstant());
+        reg.setFecha(date);
         reg.setActivo(row.getActivo());
         
         return created("/api/proyectos/" + reg.getId(), "Proyecto (DTO) obtenido.");
@@ -198,7 +203,10 @@ public class ProyectoController {
         p.setEjeTema(dto.getEjeTema());
         p.setEntidadCompetenteGeneral(entidadCompetenteGeneral);
         p.setEntidadCompetenteDetallado(dto.getEntidadCompetenteDetallado());
-        p.setFecha(dto.getFecha());
+        LocalDateTime localDateTime =dto.getFecha().toInstant()
+                                         .atZone(ZoneId.systemDefault())
+                                         .toLocalDateTime();        
+        p.setFecha(localDateTime);
         p.setPadre(dto.getPadreId()); // si usas Long como FK directa
         p.setResponsableSeguimiento(responsableSeguimiento);
         p.setValorPresupuestal(dto.getValorPresupuestal());
@@ -259,8 +267,14 @@ public class ProyectoController {
         p.setEjeTema(dto.getEjeTema());
         p.setEntidadCompetenteGeneral(entidadCompetenteGeneral);
         p.setEntidadCompetenteDetallado(dto.getEntidadCompetenteDetallado());
-        p.setFecha(dto.getFecha());
-        p.setCrea(dto.getFechaCrea());
+        LocalDateTime localDateTime =dto.getFecha().toInstant()
+                                         .atZone(ZoneId.systemDefault())
+                                         .toLocalDateTime();
+        p.setFecha(localDateTime);
+        LocalDateTime localDateTime1 =dto.getFechaCrea().toInstant()
+                                         .atZone(ZoneId.systemDefault())
+                                         .toLocalDateTime();
+        p.setCrea(localDateTime1);
         p.setPadre(dto.getPadreId()); // si el campo 'padre' es Long en la entidad
         p.setResponsableSeguimiento(responsableSeguimiento);
         p.setValorPresupuestal(dto.getValorPresupuestal());
@@ -312,8 +326,10 @@ public class ProyectoController {
         reg.setEjeTema(row.getEjeTema());
         reg.setEntidadCompetenteDetallado(row.getEntidadCompetenteDetallado());
         reg.setValorPresupuestal(row.getValorPresupuestal());
-        reg.setFecha(row.getFecha());
-        reg.setFechaCrea(row.getCrea());
+        Date date = Date.from(row.getFecha().atZone(ZoneId.systemDefault()).toInstant());
+        Date date1 = Date.from(row.getCrea().atZone(ZoneId.systemDefault()).toInstant());
+        reg.setFecha(date);
+        reg.setFechaCrea(date1);
         reg.setActivo(row.getActivo());
         return reg;
     }    

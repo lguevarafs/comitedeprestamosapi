@@ -15,6 +15,7 @@ public class ReporteDTO {
     
     private BigDecimal valorPresupuestal;
     private BigDecimal valorEjecutado;
+    
     private LocalDateTime fechaIniciProyecto; 
     private LocalDateTime fechaFinProyecto; 
     

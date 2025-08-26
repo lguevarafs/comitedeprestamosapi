@@ -175,6 +175,8 @@ public class ProyectoSeguimientoEntity {
     }
 
     public void setFechaCreacion(LocalDateTime fechaCreacion) {
+        if(this.tiempoProyecto==null )
+            this.tiempoProyecto=fechaCreacion;
         this.fechaCreacion = fechaCreacion;
     }
 

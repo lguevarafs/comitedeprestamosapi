@@ -12,7 +12,7 @@ public interface ProyectoPersonaCrudRepository extends JpaRepository<ProyectoPer
 
     List<ProyectoPersonaEntity> findByPersona_IdAndActivo(Long personaId, Boolean activo);
     
-        List<ProyectoPersonaEntity> findByProyecto_IdAndActivo(Long personaId, Boolean activo);
+    List<ProyectoPersonaEntity> findByProyecto_IdAndActivo(Long personaId, Boolean activo);
 
     Optional<ProyectoPersonaEntity> findByPersona_IdAndProyecto_Id(Long personaId, Long proyectoId);
 }

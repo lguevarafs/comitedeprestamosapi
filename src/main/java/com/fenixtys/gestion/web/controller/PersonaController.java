@@ -52,7 +52,7 @@ public class PersonaController {
         return ok("Listado de personas obtenido.");
     }
 
-    @GetMapping("/dto/getdto")
+    @GetMapping("/dto")
     public ResponseEntity<ApiResponse<List<PersonaDTO>>> getAllDTO() {
         List<PersonaDTO> data = service.getAllDTO(); // debe retornar List<PersonaDTO>
         return ResponseEntity.ok(

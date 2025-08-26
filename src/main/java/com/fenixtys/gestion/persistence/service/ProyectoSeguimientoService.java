@@ -10,7 +10,9 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 import java.util.Optional;
 
@@ -39,7 +41,8 @@ public class ProyectoSeguimientoService {
         dto.setIndicadores(e.getIndicadores());      // campo String en la entidad
         dto.setObservaciones(e.getObservaciones());
         dto.setUsopresupuestal(e.getUsopresupuestal());
-        dto.setTiempoProyecto(e.getTiempoProyecto());
+        Date date = Date.from(e.getTiempoProyecto().atZone(ZoneId.systemDefault()).toInstant());
+        dto.setTiempoProyecto(date);
         dto.setSeUsaAdiciona(e.getSeUsaAdiciona());
         dto.setActivo(e.getActivo());
         dto.setFechaCreacion(e.getFechaCreacion());
@@ -57,8 +60,11 @@ public class ProyectoSeguimientoService {
         e.setIdEsPertinte(dto.getIdEsPertinte());
         e.setIndicadores(dto.getIndicadores());      // campo String en la entidad
         e.setObservaciones(dto.getObservaciones());
-        e.setUsopresupuestal(dto.getUsopresupuestal());
-        e.setTiempoProyecto(dto.getTiempoProyecto());
+        e.setUsopresupuestal(dto.getUsopresupuestal());        
+        ZoneId zone = ZoneId.systemDefault();
+        LocalDateTime ldt = dto.getTiempoProyecto().toInstant().atZone(zone).toLocalDateTime();
+
+        e.setTiempoProyecto(ldt);
         e.setSeUsaAdiciona(dto.getSeUsaAdiciona());
         e.setActivo(dto.getActivo());
         e.setFechaCreacion(dto.getFechaCreacion());

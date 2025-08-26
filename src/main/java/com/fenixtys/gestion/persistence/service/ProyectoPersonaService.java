@@ -70,8 +70,10 @@ public class ProyectoPersonaService {
         List<ProyectoPersonaDTO>   properlist= new ArrayList();
         for(ProyectoPersonaEntity row: por){
             ProyectoPersonaDTO reg = new ProyectoPersonaDTO();
-            reg.setPerId(reg.getPerId());
-            reg.setPryId(reg.getPryId());
+            reg.setPerId(row.getId());
+            reg.setPerNombre(row.getPersona().getNombres()+" "+row.getPersona().getApellidos());
+            reg.setPryId(row.getProyecto().getId());
+            reg.setPryNombre(row.getProyecto().getNombres());
             reg.setPryActivo(reg.getPryActivo());
             properlist.add(reg);
         }
@@ -84,8 +86,10 @@ public class ProyectoPersonaService {
         List<ProyectoPersonaDTO>   properlist= new ArrayList();
         for(ProyectoPersonaEntity row: por){
             ProyectoPersonaDTO reg = new ProyectoPersonaDTO();
-            reg.setPerId(reg.getPerId());
-            reg.setPryId(reg.getPryId());
+            reg.setPerId(row.getId());
+            reg.setPerNombre(row.getPersona().getNombres()+" "+row.getPersona().getApellidos());
+            reg.setPryId(row.getProyecto().getId());
+            reg.setPryNombre(row.getProyecto().getNombres());
             reg.setPryActivo(reg.getPryActivo());
             properlist.add(reg);
         }
@@ -98,8 +102,10 @@ public class ProyectoPersonaService {
         List<ProyectoPersonaDTO>   properlist= new ArrayList();
         for(ProyectoPersonaEntity row: por){
             ProyectoPersonaDTO reg = new ProyectoPersonaDTO();
-            reg.setPerId(reg.getPerId());
-            reg.setPryId(reg.getPryId());
+            reg.setPerId(row.getId());
+            reg.setPerNombre(row.getPersona().getNombres()+" "+row.getPersona().getApellidos());
+            reg.setPryId(row.getProyecto().getId());
+            reg.setPryNombre(row.getProyecto().getNombres());
             reg.setPryActivo(reg.getPryActivo());
             properlist.add(reg);
         }

@@ -186,6 +186,10 @@ insert into dominio(dom_agrupador,dom_valor) values ('TemaOPIAC','Otros');
 insert into dominio(dom_agrupador,dom_valor) values ('TemaOPIAC','Varios');
 
 
+insert into dominio(dom_agrupador,dom_valor) values ('EsPertinenteActualmente','Si');
+insert into dominio(dom_agrupador,dom_valor) values ('EsPertinenteActualmente','No');
+insert into dominio(dom_agrupador,dom_valor) values ('EsPertinenteActualmente','No determinar');
+
 
 
 

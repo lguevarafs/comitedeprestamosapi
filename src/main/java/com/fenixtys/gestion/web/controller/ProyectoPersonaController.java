@@ -30,7 +30,7 @@ public class ProyectoPersonaController {
     // Lista de ENTIDADES
     
     // Lista de DTOs  -> ¡Ruta distinta!
-    @GetMapping()
+    @GetMapping("/dto/activo")
     public ResponseEntity<ApiResponse<List<ProyectoPersonaDTO>>> getAllOrByActivoDTO(
             @RequestParam(value = "activo", required = false) Boolean activo
     ) {
@@ -41,7 +41,10 @@ public class ProyectoPersonaController {
             ProyectoPersonaDTO dto = new ProyectoPersonaDTO();
             dto.setId(row.getId());
             dto.setPerId(row.getPersona() != null ? row.getPersona().getId() : null);
-            dto.setPryId(row.getProyecto() != null ? row.getProyecto().getId() : null);
+            String sNombrePer = row.getPersona().getApellidos()+" "+row.getPersona().getNombres();
+            dto.setPerNombre(row.getPersona() != null ? sNombrePer: null);
+            dto.setPryId(row.getProyecto() != null ? row.getProyecto().getId() : null);            
+            dto.setPryNombre(row.getProyecto() != null ? row.getProyecto().getNombres() : null);
             dto.setPryActivo(row.getActivo());
             registros.add(dto);
         }
@@ -55,27 +58,59 @@ public class ProyectoPersonaController {
 
 
     // GET /api/proyecto-persona/{id}
-    @GetMapping("/{id}")
-    public ResponseEntity<ApiResponse<Void>> getById(@PathVariable Long id) {
-        Optional<ProyectoPersonaEntity> opt = service.getById(id);
-        if (opt.isPresent()) {
-            return ok("Relación persona–proyecto encontrada.");
+    @GetMapping("/dto/proyecto")
+    public ResponseEntity<ApiResponse<List<ProyectoPersonaDTO>>> getByProyectoActivoDto(
+                    @RequestParam("proyectoId")  Long proyectoId
+    ) {
+        List<ProyectoPersonaEntity> relaciones = service.getByProyectoAndActivo(proyectoId, Boolean.TRUE);
+
+        if (relaciones == null || relaciones.isEmpty()) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                    .body(new ApiResponse<>(false, "No existen relaciones activas para el proyecto solicitado.", null, HttpStatus.NOT_FOUND.value()));
         }
-        return notFound("No existe la relación solicitada.");
+        
+        List<ProyectoPersonaDTO> registros = new ArrayList();
+        for (ProyectoPersonaEntity row : relaciones) {
+            ProyectoPersonaDTO dto = new ProyectoPersonaDTO();
+            dto.setId(row.getId());
+            dto.setPerId(row.getPersona() != null ? row.getPersona().getId() : null);
+            dto.setPryId(row.getProyecto() != null ? row.getProyecto().getId() : null);
+            dto.setPryActivo(row.getActivo());
+            registros.add(dto);
+        }
+
+
+        return ResponseEntity.ok(
+                new ApiResponse<>(true, "Relaciones persona–proyecto (activas) encontradas.", registros, HttpStatus.OK.value())
+        );
     }
 
+    
     // GET /api/proyecto-persona/persona/{personaId}?activo=true|false
-    @GetMapping("/persona/{personaId}")
-    public ResponseEntity<ApiResponse<Void>> getByPersonaAndActivo(
-            @PathVariable Long personaId,
-            @RequestParam(value = "activo", required = false) Boolean activo
+    @GetMapping("/dto/persona")
+    public ResponseEntity<ApiResponse<List<ProyectoPersonaDTO>>> getByPrersonaActivoDto(
+                    @RequestParam("personaId")  Long personaId
     ) {
-        if (activo == null) {
-            service.getByPersonaAndActivo(personaId, true); // por defecto activos
-            return ok("Relaciones de la persona obtenidas (activas).");
+        List<ProyectoPersonaEntity> relaciones = service.getByPersonaAndActivo(personaId, Boolean.TRUE);
+
+        if (relaciones == null || relaciones.isEmpty()) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                    .body(new ApiResponse<>(false, "No existen relaciones activas para el proyecto solicitado.", null, HttpStatus.NOT_FOUND.value()));
         }
-        service.getByPersonaAndActivo(personaId, activo);
-        return ok("Relaciones de la persona obtenidas con el filtro 'activo'.");
+
+        List<ProyectoPersonaDTO> registros = new ArrayList();
+        for (ProyectoPersonaEntity row : relaciones) {
+            ProyectoPersonaDTO dto = new ProyectoPersonaDTO();
+            dto.setId(row.getId());
+            dto.setPerId(row.getPersona() != null ? row.getPersona().getId() : null);
+            dto.setPryId(row.getProyecto() != null ? row.getProyecto().getId() : null);
+            dto.setPryActivo(row.getActivo());
+            registros.add(dto);
+        }
+        
+        return ResponseEntity.ok(
+                new ApiResponse<>(true, "Relaciones persona–proyecto (activas) encontradas.", registros, HttpStatus.OK.value())
+        );
     }
 
     // GET /api/proyecto-persona/proyecto/{proyectoId}?activo=true|false

@@ -37,6 +37,35 @@ public interface DocumentoCrudRepository extends JpaRepository<DocumentoEntity, 
     @Query("SELECT d FROM DocumentoEntity d WHERE d.proyecto.id = :proyectoId AND d.activo = true")
     List<DocumentoEntity> findActivosByProyectoId(@Param("proyectoId") Long proyectoId);
     
+     // --- Con @Query (solo false) ---
+    @Query("SELECT d FROM DocumentoEntity d WHERE d.proyecto.id = :proyectoId AND d.aprobado = false")
+    List<DocumentoEntity> findNoAprobadosByProyectoId(@Param("proyectoId") Long proyectoId);
+    
+    
+    @Query("""
+        SELECT d
+        FROM DocumentoEntity d
+        JOIN FETCH d.proyecto p
+        WHERE p.id = :proyectoId AND d.aprobado = false
+    """)
+   List<DocumentoEntity> findNoAprobadosByProyectoIdFetch(@Param("proyectoId") Long proyectoId);
+    
+
+    @Query("SELECT d FROM DocumentoEntity d WHERE  d.aprobado = false")
+    List<DocumentoEntity> findNoAprobados();
+
+    
+        
+    @Query("""
+        SELECT d
+        FROM DocumentoEntity d
+        JOIN FETCH d.proyecto p
+        WHERE  d.aprobado = false
+    """)
+   List<DocumentoEntity> findNoAprobadosByProyectoIdFetch();
+
+    
+    
     @Query("SELECT d FROM DocumentoEntity d WHERE d.tipo.id = :tipoId AND d.activo = true")
     List<DocumentoEntity> findActivosByTipoId(@Param("tipoId") Long tipoId);
 

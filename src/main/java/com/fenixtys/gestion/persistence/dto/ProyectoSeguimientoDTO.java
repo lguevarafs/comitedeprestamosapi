@@ -3,6 +3,7 @@ package com.fenixtys.gestion.persistence.dto;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.util.Date;
 
 /**
  *
@@ -17,7 +18,7 @@ public class ProyectoSeguimientoDTO {
     private String indicadores;
     private String observaciones;
     private BigDecimal usopresupuestal;
-    private LocalDateTime tiempoProyecto;
+    private Date tiempoProyecto;
     private Boolean seUsaAdiciona;
     private Boolean activo;
     private LocalDateTime fechaCreacion;
@@ -119,14 +120,16 @@ public class ProyectoSeguimientoDTO {
         this.fechaModificacion = fechaModificacion;
     }
 
-    public LocalDateTime getTiempoProyecto() {
+    public Date getTiempoProyecto() {
         return tiempoProyecto;
     }
 
-    public void setTiempoProyecto(LocalDateTime tiempoProyecto) {
+    public void setTiempoProyecto(Date tiempoProyecto) {
         this.tiempoProyecto = tiempoProyecto;
     }
+
     
+
     
     
 

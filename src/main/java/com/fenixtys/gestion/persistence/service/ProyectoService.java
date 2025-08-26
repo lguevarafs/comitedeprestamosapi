@@ -5,7 +5,9 @@ import com.fenixtys.gestion.persistence.dto.ProyectoDTO;
 import com.fenixtys.gestion.persistence.entity.DivipolaEntity;
 import com.fenixtys.gestion.persistence.entity.DominioEntity;
 import com.fenixtys.gestion.persistence.entity.ProyectoEntity;
+import java.time.ZoneId;
 import java.util.ArrayList;
+import java.util.Date;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -110,7 +112,8 @@ public class ProyectoService {
             reg.setEjeTema(row.getEjeTema());
             reg.setEntidadCompetenteDetallado(row.getEntidadCompetenteDetallado());
             reg.setValorPresupuestal(row.getValorPresupuestal());
-            reg.setFecha(row.getFecha());
+            Date date = Date.from(row.getFecha().atZone(ZoneId.systemDefault()).toInstant());
+            reg.setFecha(date);
             reg.setActivo(row.getActivo());
             res.add(reg);                        
         }

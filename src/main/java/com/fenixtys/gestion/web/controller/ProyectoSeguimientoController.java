@@ -25,7 +25,9 @@ import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
 import java.net.URI;
 import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -59,28 +61,35 @@ public class ProyectoSeguimientoController {
         dto.setUsopresupuestal(e.getUsopresupuestal());
         dto.setSeUsaAdiciona(e.getSeUsaAdiciona());
         dto.setActivo(e.getActivo());
+        Date date = Date.from(e.getTiempoProyecto().atZone(ZoneId.systemDefault()).toInstant());
+        dto.setTiempoProyecto(date);
         dto.setFechaCreacion(e.getFechaCreacion());
         dto.setFechaModificacion(e.getFechaModificacion());
         return dto;
     }        
     
-    public ProyectoSeguimientoEntity  toEntity(ProyectoSeguimientoDTO e) {
-        if (e == null) return null;
-        ProyectoSeguimientoEntity dto = new ProyectoSeguimientoEntity();
-        //dto.setId(e.getId());
-        dto.setIdPry(e.getIdPry());
-        dto.setIdPer(e.getIdPer());
-        dto.setSeRecogeEnPND(e.getSeRecogeEnPND());
-        dto.setIdEsPertinte(e.getIdEsPertinte());
-        dto.setIndicadores(e.getIndicadores());
-        dto.setObservaciones(e.getObservaciones());
-        dto.setUsopresupuestal(e.getUsopresupuestal());
-        dto.setSeUsaAdiciona(e.getSeUsaAdiciona());
-        dto.setActivo(e.getActivo());
-        dto.setFechaCreacion(e.getFechaCreacion());
-        dto.setFechaModificacion(e.getFechaModificacion());
-        return dto;
-    }        
+    
+    public ProyectoSeguimientoEntity toEntity(ProyectoSeguimientoDTO dto) {
+        if (dto == null) return null;
+        ProyectoSeguimientoEntity e = new ProyectoSeguimientoEntity();
+        e.setId(dto.getId());
+        e.setIdPry(dto.getIdPry());
+        e.setIdPer(dto.getIdPer());
+        e.setSeRecogeEnPND(dto.getSeRecogeEnPND());
+        e.setIdEsPertinte(dto.getIdEsPertinte());
+        e.setIndicadores(dto.getIndicadores());      // campo String en la entidad
+        e.setObservaciones(dto.getObservaciones());
+        e.setUsopresupuestal(dto.getUsopresupuestal());        
+        ZoneId zone = ZoneId.systemDefault();
+        LocalDateTime ldt = dto.getTiempoProyecto().toInstant().atZone(zone).toLocalDateTime();
+
+        e.setTiempoProyecto(ldt);
+        e.setSeUsaAdiciona(dto.getSeUsaAdiciona());
+        e.setActivo(dto.getActivo());
+        e.setFechaCreacion(dto.getFechaCreacion());
+        e.setFechaModificacion(dto.getFechaModificacion());
+        return e;
+    }
 
 
     /* =========================
@@ -145,18 +154,56 @@ public class ProyectoSeguimientoController {
             new ApiResponse<>(true, "Listado de seguimientos (DTO) paginado.", pageDTO, HttpStatus.OK.value())
         );
     }
+    
+    @PostMapping(value = "/dto/registro", produces = "application/json")
+    public ResponseEntity<ApiResponse<ProyectoSeguimientoDTO>> registrarDto(
+            @RequestBody ProyectoSeguimientoDTO body
+    ) {
+        LocalDateTime ahora = LocalDateTime.now();
+
+        ProyectoSeguimientoEntity ent = toEntity(body);
+        ent.setFechaCreacion(ahora);
+        ent.setFechaModificacion(ahora);
+        if(ent.getTiempoProyecto()==null){
+            ent.setTiempoProyecto(ahora);
+        }else{
+            if(ent.getTiempoProyecto().toString().length()<=0){
+                    ent.setTiempoProyecto(ahora);
+            }
+        }
+        ent.setId(null); 
+
+        ent = service.save(ent);
+
+        ProyectoSeguimientoDTO dto = toDTO(ent);
+
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(new ApiResponse<>(true, "Seguimiento registrado guardado.", dto, HttpStatus.CREATED.value()));
+    }
 
 
-    @PutMapping("/guardar")
+
+/*    @PostMapping("/registro")
     public ResponseEntity<ApiResponse<ProyectoSeguimientoEntity>> setAllDTOProyectoId(@RequestBody ProyectoSeguimientoDTO e) {
         LocalDateTime ahora = LocalDateTime.now();
         ProyectoSeguimientoEntity  reg = toEntity(e);
         reg.setFechaCreacion(ahora);
         reg.setFechaModificacion(ahora);
+        /*if(e.getTiempoProyecto()!=null){
+            ZoneId zone = ZoneId.systemDefault();
+            System.out.println("Tiempo"+e.getTiempoProyecto().toString());
+            LocalDateTime ldt = e.getTiempoProyecto().toInstant().atZone(zone).toLocalDateTime();
+            reg.setTiempoProyecto(ldt);
+        }else{
+            reg.setTiempoProyecto(ahora);
+        }*/
+/*        
         reg = service.save(reg);
                 
         return ResponseEntity.status(HttpStatus.CREATED)
         .body(new ApiResponse<>(true, "Seguimiento registrado guardado.", reg, HttpStatus.CREATED.value()));
     }
+*/
+
 
 }
